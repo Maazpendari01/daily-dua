@@ -57,7 +57,7 @@ export const DUAS = [
   { id: "h_ride", cat: "home", t: "Riding a vehicle or starting a journey", s: "Quran 43:13-14 · Abu Dawud 2602, Muslim 1342", g: "Quran", ph: `
 سُبْحَانَ الَّذِي سَخَّرَ لَنَا هٰذَا | Subhanal ladhi sakhkhara lana hadha | Glory be to the One who made this serve us
 وَمَا كُنَّا لَهُ مُقْرِنِينَ | wa ma kunna lahu muqrinin | we could never have done it ourselves
-وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ | wa inna ila Rabbina lamunqalibun | and to our Lord we will surely return`, note: "Say Bismillah as you get on, Alhamdulillah once seated, then these words." },
+وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ | wa inna ila Rabbina lamunqalibun | and to our Lord we will surely return`, note: "Say Bismillah as you get on and Alhamdulillah once seated, then these words. Ali then said Alhamdulillah 3 times and Allahu Akbar 3 times (Abu Dawud 2602). At the start of a journey, say Allahu Akbar 3 times before it (Muslim 1342)." },
   { id: "h_stop", cat: "home", t: "Stopping at a new place", ref: "kal", s: "Muslim 2708", g: "Sahih" },
   { id: "h_return", cat: "home", t: "Coming back from a journey", s: "Muslim 1342 · Bukhari 1797 (adds sajidun: prostrating)", g: "Sahih", ph: `
 آيِبُونَ تَائِبُونَ عَابِدُونَ | Ayibuna, ta'ibuna, 'abiduna | (We are) returning, repenting, worshipping
@@ -350,7 +350,7 @@ export const KIDS = [
     ar: "خَاتَمَ النَّبِيِّينَ", ro: "Khataman nabiyyin", s: "Quran 33:40", ask: "Who was the first prophet, and who was the last?" },
   { q: "What are the Islamic months?", a: "Muharram, Safar, Rabi al-Awwal, Rabi al-Thani, Jumada al-Ula, Jumada al-Akhirah, Rajab, Shaban, Ramadan, Shawwal, Dhul Qadah, Dhul Hijjah. Four are sacred: Muharram, Rajab, Dhul Qadah and Dhul Hijjah. A month starts when the new moon is seen.",
     ar: "إِنَّ عِدَّةَ الشُّهُورِ عِنْدَ اللّٰهِ اثْنَا عَشَرَ شَهْرًا", ro: "Inna 'iddatash shuhuri 'indallahithna 'ashara shahra", s: "Quran 9:36 · Bukhari 3197", ask: "Which month do we fast in?" },
-  { q: "Do you know some names of Allah?", a: "Ar-Rahman (the Most Merciful), Ar-Rahim (the Most Kind), Al-Malik (the King), As-Salam (Peace), Al-Ghafur (the Forgiving), Ar-Razzaq (the Provider), As-Sami' (the All-Hearing), Al-Basir (the All-Seeing). Allah has ninety-nine names.",
+  { q: "Do you know some names of Allah?", a: "Ar-Rahman (the Most Merciful), Ar-Rahim (the Most Kind), Al-Malik (the King), As-Salam (Peace), Al-Ghafur (the Forgiving), Ar-Razzaq (the Provider), As-Sami' (the All-Hearing), Al-Basir (the All-Seeing). Allah has many beautiful names, and the Prophet ﷺ said whoever learns ninety-nine of them will enter Paradise.",
     ar: "وَلِلّٰهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا", ro: "Wa lillahil asma'ul husna fad'uhu biha", s: "Quran 7:180 · Bukhari 7392", ask: "Which name of Allah means the Provider?" },
   { q: "How should we treat our parents?", a: "With kindness. Do not even say 'uff' to them, speak gently, help them and make dua for them.",
     ar: "وَبِالْوَالِدَيْنِ إِحْسَانًا", ro: "Wa bil walidayni ihsana", s: "Quran 17:23-24", ask: "What can you do today to make Mama or Baba happy?" },
@@ -382,7 +382,7 @@ export const SURAHS = [
     why: "Whoever reads Al-Kahf on Friday, a light will shine for him between the two Fridays. Whoever memorizes its first ten verses is protected from the Dajjal (Muslim 809)." },
   { id: "ikhlas", t: "Surah Al-Ikhlas", ar: "الإِخْلَاص", n: "112", ref: "ikh", when: "Morning, evening, after prayers, before sleep", g: "Sahih", s: "Bukhari 5013",
     why: "It is equal to one third of the Quran." },
-  { id: "muawwidhat", t: "Al-Falaq and An-Nas", ar: "المُعَوِّذَتَان", n: "113", refs: ["fal", "nas"], when: "Morning, evening, after prayers, before sleep", g: "Sahih", s: "Muslim 814 · Bukhari 5017",
+  { id: "muawwidhat", t: "Al-Falaq and An-Nas", ar: "المُعَوِّذَتَان", n: "113-114", refs: ["fal", "nas"], when: "Morning, evening, after prayers, before sleep", g: "Sahih", s: "Muslim 814 · Bukhari 5017",
     why: "Nothing like them has been revealed for seeking protection (Muslim 814). Before sleep the Prophet ﷺ read them with Al-Ikhlas into his hands and wiped his body (Bukhari 5017)." },
   { id: "baqarah", t: "Surah Al-Baqarah", ar: "البَقَرَة", n: "2", when: "At home, over some days", g: "Sahih", s: "Muslim 780",
     why: "Do not make your houses like graves. Satan runs away from a house in which Surah Al-Baqarah is recited." },
@@ -395,7 +395,7 @@ export const SURAHS = [
 وَلَا أَنَا عَابِدٌ مَا عَبَدْتُمْ | wa la ana 'abidum ma 'abadtum | nor will I worship what you have worshipped
 وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ | wa la antum 'abiduna ma a'bud | nor will you worship what I worship
 لَكُمْ دِينُكُمْ وَلِيَ دِينِ | lakum dinukum wa liya din | To you your religion, and to me mine`,
-    why: "The Prophet ﷺ recited Al-Kafirun and Al-Ikhlas in the two rakat before Fajr." },
+    why: "The Prophet ﷺ recited Al-Kafirun and Al-Ikhlas in the two rakat before Fajr. When teaching it: it means we never mix our worship of Allah with anything else. It does not mean being unkind to people of other faiths; Allah does not forbid kindness and fairness to them (Quran 60:8)." },
   { id: "asr", t: "Surah Al-Asr", ar: "العَصْر", n: "103", when: "Any time: short and easy to memorize", g: "Quran", s: "Quran 103", ph: `
 وَالْعَصْرِ | Wal 'asr | By time
 إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ | innal insana lafi khusr | mankind is surely in loss
@@ -423,7 +423,7 @@ export const QURAN_DAILY = [
   { id: "mulk", t: "Surah Al-Mulk before sleep", days: "all", surah: "mulk" },
   { id: "baq", t: "Last two verses of Al-Baqarah at night", days: "all", surah: "baqend" },
   { id: "kahf", t: "Surah Al-Kahf (it is Friday)", days: [5], surah: "kahf" },
-  { id: "kahfeve", t: "Friday starts at Maghrib tonight: Al-Kahf and salawat", days: [4], surah: "kahf" },
+  { id: "kahfeve", t: "Friday night starts at Maghrib: extra salawat (some scholars also start Al-Kahf tonight)", days: [4], surah: "kahf" },
 ];
 
 // The 30 paras by the names used in India and Pakistan.

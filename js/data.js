@@ -21,7 +21,7 @@ say:{t:`Sayyid al-Istighfar (master of forgiveness)`,p:3,s:`Bukhari 6306`,g:`Sah
 raz:{t:`Pleased with Allah, Islam and the Prophet ﷺ`,p:4,s:`Abu Dawud, Tirmidhi, Ibn Majah`,g:`Hasan`,chk:1,yt:`radeetu billahi rabba wa bil islami dina`,ph:`
 رَضِيتُ بِاللّٰهِ رَبًّا | Raditu billahi Rabba | I am pleased with Allah as my Lord
 وَبِالْإِسْلَامِ دِينًا | wa bil Islami dina | and with Islam as my religion
-وَبِمُحَمَّدٍ ﷺ نَبِيًّا | wa bi Muhammadin ﷺ nabiyya | and with Muhammad ﷺ as my Prophet`},
+وَبِمُحَمَّدٍ نَبِيًّا | wa bi Muhammadin nabiyya | and with Muhammad ﷺ as my Prophet`},
 kursi:{t:`Ayat al-Kursi`,p:5,s:`Quran 2:255 · Nasa'i, hasan (after prayer) · Bukhari 2311 (sleep)`,g:`Quran`,chk:1,yt:`ayatul kursi beautiful recitation`,ph:`
 اللّٰهُ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ | Allahu la ilaha illa huwal Hayyul Qayyum | Allah: there is no god but Him, the Ever-Living, the Sustainer of all
 لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ | la ta'khudhuhu sinatun wa la nawm | Neither drowsiness nor sleep overtakes Him
@@ -82,7 +82,7 @@ alim:{t:`Knower of the unseen`,s:`Abu Dawud, Tirmidhi`,g:`Sahih`,yt:`allahumma a
 أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا أَنْتَ | Ash-hadu an la ilaha illa ant | I testify that none has the right to be worshipped but You
 أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي | A'udhu bika min sharri nafsi | I seek refuge in You from the evil of my own self
 وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ | wa min sharrish shaytani wa shirkih | and from the evil of Satan and his call to shirk`,note:`Taught for morning, evening and when going to bed.`},
-afi:{t:`Health in body, hearing and sight`,s:`Abu Dawud`,g:`Hasan`,chk:1,yt:`allahumma afini fi badani fi sam'i fi basari`,ph:`
+afi:{t:`Health in body, hearing and sight`,s:`Abu Dawud 5090`,g:`Hasan`,chk:1,yt:`allahumma afini fi badani fi sam'i fi basari`,ph:`
 اللّٰهُمَّ عَافِنِي فِي بَدَنِي | Allahumma 'afini fi badani | O Allah, give me health in my body
 اللّٰهُمَّ عَافِنِي فِي سَمْعِي | Allahumma 'afini fi sam'i | O Allah, give me health in my hearing
 اللّٰهُمَّ عَافِنِي فِي بَصَرِي | Allahumma 'afini fi basari | O Allah, give me health in my sight
@@ -122,11 +122,11 @@ tasb:{t:`SubhanAllah`,s:`Muslim 596 · Bukhari, Muslim (sleep)`,g:`Sahih`,chk:1,
 tahm:{t:`Alhamdulillah`,s:`Muslim 596`,g:`Sahih`,chk:1,yt:`alhamdulillah 33 tasbeeh`,ph:`
 الْحَمْدُ لِلّٰهِ | Alhamdulillah | All praise is for Allah`},
 takb:{t:`Allahu Akbar`,s:`Muslim 596`,g:`Sahih`,chk:1,yt:`allahu akbar 34 tasbeeh`,ph:`
-اللّٰهُ أَكْبَرُ | Allahu Akbar | Allah is the Greatest`,note:`33 + 33 + 34 = 100 in total.`},
+اللّٰهُ أَكْبَرُ | Allahu Akbar | Allah is the Greatest`,note:`33 + 33 + 34 = 100 in total (Muslim 596).`},
 tahlil:{t:`Complete the 100 with Tawhid`,s:`Muslim 597`,g:`Sahih`,chk:1,yt:`la ilaha illallah wahdahu la sharika lah after prayer`,ph:`
 لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ | La ilaha illallahu wahdahu la sharika lah | None has the right to be worshipped but Allah alone, without partner
 لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ | lahul mulku wa lahul hamd | His is the dominion and His is all praise
-وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ | wa huwa 'ala kulli shay'in qadir | and He has power over everything`,note:`Reported as the way to complete 100 after the 33 + 33 + 34. Muslim says sins are forgiven even if like the foam of the sea.`},
+وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ | wa huwa 'ala kulli shay'in qadir | and He has power over everything`,note:`There are two authentic ways to make 100: 33 + 33 + 34 (Muslim 596), or 33 + 33 + 33 and then this line (Muslim 597, sins forgiven even if like the foam of the sea). Saying it after the 34 is still good dhikr.`},
 ain:{t:`Help me remember, thank and worship You`,s:`Abu Dawud 1522`,g:`Sahih`,chk:1,yt:`allahumma ainni ala dhikrika wa shukrika wa husni ibadatik`,ph:`
 اللّٰهُمَّ أَعِنِّي | Allahumma a'inni | O Allah, help me
 عَلَىٰ ذِكْرِكَ | 'ala dhikrik | to remember You
@@ -145,18 +145,18 @@ wake:{t:`When you wake up`,s:`Bukhari 6312`,g:`Sahih`,yt:`alhamdulillahil ladhi 
 الْحَمْدُ لِلّٰهِ الَّذِي أَحْيَانَا | Alhamdulillahil ladhi ahyana | All praise is for Allah who gave us life
 بَعْدَ مَا أَمَاتَنَا | ba'da ma amatana | after causing us to die
 وَإِلَيْهِ النُّشُورُ | wa ilayhin nushur | and to Him is the return`},
-min:{t:`Entering the masjid`,s:`Muslim`,g:`Sahih`,yt:`dua entering masjid allahummaf tah li abwaba rahmatik`,ph:`
-اللّٰهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ | Allahummaf tah li abwaba rahmatik | O Allah, open for me the doors of Your mercy`,note:`Step in with your right foot and send durood on the Prophet ﷺ first.`},
-mout:{t:`Leaving the masjid`,s:`Muslim`,g:`Sahih`,yt:`dua leaving masjid allahumma inni asaluka min fadlik`,ph:`
+min:{t:`Entering the masjid`,s:`Muslim 713`,g:`Sahih`,yt:`dua entering masjid allahummaf tah li abwaba rahmatik`,ph:`
+اللّٰهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ | Allahummaf tah li abwaba rahmatik | O Allah, open for me the doors of Your mercy`,note:`Step in with your right foot. Sending salam on the Prophet ﷺ before it is reported in Abu Dawud 465.`},
+mout:{t:`Leaving the masjid`,s:`Muslim 713`,g:`Sahih`,yt:`dua leaving masjid allahumma inni asaluka min fadlik`,ph:`
 اللّٰهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ | Allahumma inni as'aluka min fadlik | O Allah, I ask You for Your bounty`,note:`Step out with your left foot.`},
 dur:{t:`Durood on the Prophet ﷺ`,s:`Muslim (virtue) · the count is your own choice`,g:`Sahih (virtue)`,yt:`allahumma salli ala muhammad durood`,ph:`
 اللّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ | Allahumma salli 'ala Muhammad | O Allah, send blessings on Muhammad
 وَعَلَىٰ آلِ مُحَمَّدٍ | wa 'ala ali Muhammad | and on the family of Muhammad`,note:`Send more on Fridays.`},
 hawq:{t:`A treasure from Paradise`,s:`Bukhari 4205, Muslim 2704`,g:`Sahih`,yt:`la hawla wa la quwwata illa billah`,ph:`
-لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ | La hawla wa la quwwata illa billah | There is no power and no strength except with Allah`,note:`The count (100) is my suggestion, not from a hadith.`},
+لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ | La hawla wa la quwwata illa billah | There is no power and no strength except with Allah`,note:`The count (100) is only a suggested target, not from a hadith.`},
 subazim:{t:`Two words light on the tongue`,s:`Bukhari 6406, Muslim 2694`,g:`Sahih`,yt:`subhanallahi wa bihamdihi subhanallahil azim`,ph:`
 سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ | Subhanallahi wa bihamdih | Glory and praise be to Allah
-سُبْحَانَ اللّٰهِ الْعَظِيمِ | Subhanallahil 'Azim | Glory be to Allah, the Almighty`,note:`The count (33) is my suggestion.`},
+سُبْحَانَ اللّٰهِ الْعَظِيمِ | Subhanallahil 'Azim | Glory be to Allah, the Almighty`,note:`The count (33) is only a suggested target, not from a hadith.`},
 kahf:{t:`Surah Al-Kahf (Fridays)`,s:`Quran 18 · al-Hakim`,g:`Recommended`,yt:`surah kahf recitation`,ph:`
 سُورَةُ الْكَهْفِ | Surat al-Kahf | Read Surah Al-Kahf (18) on Friday from the Quran`,note:`Tap once when you finish.`},
 fat:{t:`Surah Al-Fatiha (ruqya)`,s:`Quran 1 · Bukhari (used as ruqya)`,g:`Quran`,yt:`surah fatiha recitation slow`,ph:`
@@ -182,7 +182,7 @@ shf:{t:`Allahumma Rabban nas (healing dua)`,s:`Bukhari 5675, Muslim 2191`,g:`Sah
 ayy:{t:`Dua of Prophet Ayyub (Job)`,s:`Quran 21:83`,g:`Quran`,yt:`dua of prophet ayyub anni massaniyad durru`,ph:`
 أَنِّي مَسَّنِيَ الضُّرُّ | anni massaniyad durr | Indeed, hardship has touched me
 وَأَنتَ أَرْحَمُ الرَّاحِمِينَ | wa anta arhamur rahimin | and You are the Most Merciful of the merciful`},
-ws:{t:`It is He who heals me`,s:`Quran 26:80 (your poster's verse)`,g:`Quran`,yt:`wa idha maridtu fahuwa yashfin`,ph:`
+ws:{t:`It is He who heals me`,s:`Quran 26:80`,g:`Quran`,yt:`wa idha maridtu fahuwa yashfin`,ph:`
 وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ | Wa idha maridtu fahuwa yashfin | And when I am ill, it is He who cures me`},
 bas:{t:`No harm, a purification`,s:`Bukhari`,g:`Sahih`,yt:`la ba'sa tahurun in sha Allah`,ph:`
 لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللّٰهُ | La ba'sa tahurun in sha Allah | No harm, it is a purification, if Allah wills`,note:`Said to a sick person, or to yourself.`},

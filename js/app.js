@@ -53,7 +53,7 @@ const gDate=(d,o)=>d.toLocaleDateString("en-GB",o||{weekday:"short",day:"numeric
 const daysText=n=>n===0?"Today":n===1?"Tomorrow":`in ${n} days`;
 const dayNo=()=>Math.floor(new Date(today()+"T00:00:00Z").getTime()/864e5);
 const gradeBadge=g=>`<span class="b ${/weak/i.test(g)?"wk":/debated/i.test(g)?"n":""}">${H(g)}</span>`;
-const quranLink=n=>"https://quran.com/"+String(n).replace(":","/");
+const quranLink=n=>{n=String(n);return "https://quran.com/"+(n.includes(":")?n.replace(":","/"):n.split("-")[0])};
 
 /* ---------- SHARED PIECES ---------- */
 function phrases(ph){
