@@ -29,13 +29,13 @@ self.addEventListener("fetch", (e) => {
   }
   if (u.origin !== location.origin) return;
   const page = e.request.mode === "navigate";
-  // Open instantly from the phone's copy, then refresh that copy in the background.
-  const net = caches.open(VERSION).then((c) => fetch(e.request).then((r) => { if (r.ok) return c.put(page ? "./index.html" : e.request, r.clone()).then(() => r); return r; }));
+  // Open from the phone's copy. All files change together only when VERSION changes (a new
+  // sw.js makes the browser install a fresh, complete set), so old and new files never mix.
   e.respondWith(caches.open(VERSION).then(async (c) => {
     const hit = await c.match(page ? "./index.html" : e.request, { ignoreSearch: true });
-    if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
+    if (hit) return hit;
     // Cache missing (first visit, or deleted by another app on this website): fill it again.
     if (page) e.waitUntil(precache().catch(() => {}));
-    return net.catch(() => (page ? c.match("./index.html") : Response.error()));
+    return fetch(e.request).catch(() => (page ? c.match("./index.html") : Response.error()));
   }));
 });

@@ -6,14 +6,19 @@ import { hijriOf, upcomingEvents, nextWeekday, addDays, MONTHS, MONTHS_AR, WEEKL
 const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const today=()=>new Date().toLocaleDateString("en-CA");
-let CFG=Object.assign({ar:32,ro:true,en:true,prac:false,core:false,theme:"auto",vib:true,hadj:0,qgoal:4},ld("ad3:cfg",{}));
-let DAY=ld("ad3:day",{d:"",c:{}});
-let MEM=ld("ad3:mem",{});
-let HIST=ld("ad3:hist",{});
-let QR=Object.assign({juz:{},khatm:0,log:{}},ld("ad3:quran",{}));
-let LRN=Object.assign({h:{},k:{}},ld("ad3:learn",{}));
+// Saved data may be old or damaged: keep only the shapes the app expects.
+const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+const pick=(v,ok,d)=>ok.includes(v)?v:d;
+const GOALS=[1,2,4,10,20],ADJ=[-2,-1,0,1],THEMES=["auto","light","dark"];
+let CFG=Object.assign({ar:32,ro:true,en:true,prac:false,core:false,theme:"auto",vib:true,hadj:0,qgoal:4},obj(ld("ad3:cfg",{})));
+CFG.ar=Math.min(56,Math.max(22,Math.round(+CFG.ar)||32));CFG.qgoal=pick(+CFG.qgoal,GOALS,4);CFG.hadj=pick(+CFG.hadj,ADJ,0);CFG.theme=pick(CFG.theme,THEMES,"auto");
+let DAY=obj(ld("ad3:day",{}));DAY.c=obj(DAY.c);
+let MEM=obj(ld("ad3:mem",{}));
+let HIST=obj(ld("ad3:hist",{}));
+let QR=obj(ld("ad3:quran",{}));QR={juz:obj(QR.juz),log:obj(QR.log),khatm:Math.max(0,Math.floor(+QR.khatm)||0)};
+let LRN=obj(ld("ad3:learn",{}));LRN={h:obj(LRN.h),k:obj(LRN.k)};
 let SLOT="Fajr";let FI=0;
-const fresh=()=>{if(DAY.d!==today()||!DAY.c)DAY={d:today(),c:{}}};
+const fresh=()=>{if(DAY.d!==today())DAY={d:today(),c:{}}};
 fresh();
 
 function applyCfg(){const r=document.documentElement;r.style.setProperty("--ar",CFG.ar+"px");r.dataset.t=CFG.theme}
@@ -243,12 +248,13 @@ function learnView(sub){
 /* ---------- FRAME ---------- */
 const TABS=[["home","🏠","Today"],["duas","🤲","Duas"],["quran","📖","Quran"],["cal","🌙","Calendar"],["learn","💡","Learn"]];
 const TITLES={duas:"Duas",quran:"Quran",cal:"Islamic calendar",learn:"Learn"};
+const isR=r=>Object.hasOwn(R,r);
 function parse(){const h=location.hash.slice(1)||"home";const [main,sub]=h.split("/");const [r,f]=main.split("-");return{h,main,sub,r,f}}
-function parentOf(p){if(R[p.r])return p.f?"#"+p.r:"#home";if(p.sub)return "#"+p.main;return "#home"}
+function parentOf(p){if(isR(p.r))return p.f?"#"+p.r:"#home";if(p.sub)return "#"+p.main;return "#home"}
 function topBar(p){
   const set=`<button class="ib" data-a="settings" aria-label="Settings">⚙️</button>`;
-  if(R[p.r])return `<button class="ib" data-a="back" aria-label="Back">←</button><h1>${R[p.r].ic} ${R[p.r].t}${p.f?" · Focus":""}<small>${R[p.r].when}</small></h1>${set}`;
-  if(TITLES[p.main]){
+  if(isR(p.r))return `<button class="ib" data-a="back" aria-label="Back">←</button><h1>${R[p.r].ic} ${R[p.r].t}${p.f?" · Focus":""}<small>${R[p.r].when}</small></h1>${set}`;
+  if(Object.hasOwn(TITLES,p.main)){
     let t=TITLES[p.main],s="";
     if(p.main==="duas"&&p.sub){const c=DUA_CATS.find(c=>c.id===p.sub);if(c){t=c.ic+" "+c.t;s="Duas"}}
     if(p.main==="quran"&&p.sub){const x=SURAHS.find(x=>x.id===p.sub);if(x){t=x.t;s="Quran"}}
@@ -261,18 +267,34 @@ function topBar(p){
 function render(keepScroll){
   fresh();
   const y=scrollY;const p=parse();
-  $("#top").innerHTML=topBar(p);
   const app=$("#app");
+  // Same screen redrawn: keep open sections, revealed lines and the focused button (phones with TalkBack, keyboards).
+  let open=[],shown=[],foc=null;
+  if(keepScroll){
+    open=[...app.querySelectorAll("details")].map(d=>d.open);
+    shown=[...app.querySelectorAll(".ph")].map(x=>x.classList.contains("rv"));
+    const a=document.activeElement;
+    if(a&&a.dataset&&a.dataset.a&&app.contains(a))foc=["a","k","id","i","n","d","s"].filter(k=>a.dataset[k]!=null).map(k=>`[data-${k}="${CSS.escape(a.dataset[k])}"]`).join("");
+  }
+  $("#top").innerHTML=topBar(p);
   app.className="w"+(CFG.prac?" prac":"")+(CFG.ro?"":" hide-ro")+(CFG.en?"":" hide-en");
-  app.innerHTML=R[p.r]?(p.f==="focus"?focusView(p.r):routineView(p.r))
+  app.innerHTML=isR(p.r)?(p.f==="focus"?focusView(p.r):routineView(p.r))
     :p.main==="duas"?duasView(p.sub):p.main==="quran"?quranView(p.sub):p.main==="cal"?calView():p.main==="learn"?learnView(p.sub):homeView();
-  const cur=R[p.r]||!TITLES[p.main]?"home":p.main;
+  if(keepScroll){
+    app.querySelectorAll("details").forEach((d,i)=>{if(open[i])d.open=true});
+    app.querySelectorAll(".ph").forEach((x,i)=>{if(shown[i])x.classList.add("rv")});
+    if(foc){const el=app.querySelector(foc);if(el)el.focus({preventScroll:true})}
+  }
+  if(CFG.prac)app.querySelectorAll(".ph").forEach(x=>{x.tabIndex=0;x.setAttribute("role","button");x.setAttribute("aria-label","Tap to show the reading and meaning")});
+  const cur=isR(p.r)||!Object.hasOwn(TITLES,p.main)?"home":p.main;
   const tabs=$("#tabs");tabs.hidden=p.f==="focus";
   tabs.innerHTML=TABS.map(([id,ic,t])=>`<a href="#${id}" class="${id===cur?"on":""}" ${id===cur?'aria-current="page"':""}><span>${ic}</span>${t}</a>`).join("");
   if(keepScroll)scrollTo(0,y);
 }
+function openSheet(){const s=$("#sheet");s.innerHTML=settingsView();s.hidden=false;const d=s.querySelector("[data-a=closeset]");if(d)d.focus()}
+function closeSheet(){const s=$("#sheet");if(s.hidden)return;s.hidden=true;render(true);const g=$("[data-a=settings]");if(g)g.focus()}
 function settingsView(){
-  return `<div role="dialog" aria-label="Settings"><h2>Settings</h2>
+  return `<div role="dialog" aria-modal="true" aria-label="Settings"><h2>Settings</h2>
   <div class="set"><div>Arabic size<small>Make the Arabic easier to read</small></div><input type="range" min="22" max="56" value="${CFG.ar}" data-i="ar" aria-label="Arabic size"></div>
   <div class="pv"><div class="ar" lang="ar" id="pvA">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</div></div>
   ${[["ro","Roman reading","Show the English-letter reading"],["en","English meaning","Show what it means"],["prac","Practice mode","Blur Roman and meaning. Tap a line to reveal it"],["core","Core only (short mode)","Hide extras on busy days"],["vib","Vibration on tap","Android phones"]].map(([k,a,b])=>`<label class="set"><div>${a}<small>${b}</small></div><input class="sw" type="checkbox" data-i="${k}" ${CFG[k]?"checked":""}></label>`).join("")}
@@ -290,6 +312,7 @@ async function share(h){
 document.addEventListener("click",e=>{
   const ph=e.target.closest(".ph");if(ph&&CFG.prac&&!e.target.closest("button,a")){ph.classList.toggle("rv");return}
   const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;const p=parse(),r=p.r,f=p.f;
+  if(DAY.d!==today()){fresh();render(true);if(["tap","undo","reset","act","resetall"].includes(a))return} // midnight passed: start the new day first
   if(a==="tap"){const k=b.dataset.k,n=+b.dataset.n,v=DAY.c[k]||0;if(v<n){DAY.c[k]=v+1;persist();const fin=v+1>=n;vib(fin?[40,60,40]:12);render(true);
       if(fin&&f==="focus"){const l=list(r,SLOT).filter(x=>!x.act);if(FI<l.length-1)setTimeout(()=>{if(location.hash.slice(1)===r+"-focus"){FI++;render();scrollTo(0,0)}},550)}}return}
   if(a==="undo"){const k=b.dataset.k;if((DAY.c[k]||0)>0){DAY.c[k]--;persist();render(true)}return}
@@ -300,33 +323,38 @@ document.addEventListener("click",e=>{
   if(a==="resetall"){list(b.dataset.r,SLOT).forEach(x=>delete DAY.c[key(b.dataset.r,SLOT,x.id)]);persist();render(true);return}
   if(a==="prev"){FI=Math.max(0,FI-1);render();scrollTo(0,0);return}
   if(a==="next"||a==="skip"){FI++;render();scrollTo(0,0);return}
-  if(a==="back"){location.hash=parentOf(p);return}
-  if(a==="settings"){const s=$("#sheet");s.innerHTML=settingsView();s.hidden=false;return}
-  if(a==="closeset"){$("#sheet").hidden=true;render(true);return}
-  if(a==="resettoday"){if(b.dataset.c){DAY={d:today(),c:{}};persist();$("#sheet").hidden=true;render(true)}else{b.dataset.c=1;b.textContent="Tap again to confirm"}return}
+  if(a==="back"){const to=parentOf(p);if(PREV===to.slice(1)||(PREV===""&&to==="#home"))history.back();else location.replace(to);return}
+  if(a==="settings"){openSheet();return}
+  if(a==="closeset"){closeSheet();return}
+  if(a==="resettoday"){if(b.dataset.c){DAY={d:today(),c:{}};persist();closeSheet()}else{b.dataset.c=1;b.textContent="Tap again to confirm"}return}
   if(a==="resetmem"){if(b.dataset.c){MEM={};sv("ad3:mem",MEM);b.textContent="Cleared"}else{b.dataset.c=1;b.textContent="Tap again to confirm"}return}
   if(a==="qpg"){const v=Math.max(0,(QR.log[today()]||0)+(+b.dataset.d));if(v)QR.log[today()]=v;else delete QR.log[today()];saveQ();vib(12);render(true);return}
-  if(a==="qgoal"){CFG.qgoal=+b.dataset.n;sv("ad3:cfg",CFG);render(true);return}
+  if(a==="qgoal"){CFG.qgoal=pick(+b.dataset.n,GOALS,4);sv("ad3:cfg",CFG);render(true);return}
   if(a==="juz"){const n=b.dataset.n;if(QR.juz[n])delete QR.juz[n];else{QR.juz[n]=1;vib(15)}saveQ();render(true);return}
   if(a==="khatm"){QR.khatm=(QR.khatm||0)+1;QR.juz={};saveQ();render(true);return}
-  if(a==="hadj"){CFG.hadj=+b.dataset.n;sv("ad3:cfg",CFG);render(true);return}
+  if(a==="hadj"){CFG.hadj=pick(+b.dataset.n,ADJ,0);sv("ad3:cfg",CFG);render(true);return}
   if(a==="lh"){const id=b.dataset.id;if(LRN.h[id])delete LRN.h[id];else LRN.h[id]=1;sv("ad3:learn",LRN);render(true);return}
   if(a==="lk"){const i=b.dataset.i;if(LRN.k[i])delete LRN.k[i];else LRN.k[i]=1;sv("ad3:learn",LRN);render(true);return}
   if(a==="share"){const h=HADITH.find(x=>x.id===b.dataset.id);if(h)share(h).then(t=>{b.textContent=t});return}
 });
-$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet"){$("#sheet").hidden=true;render(true)}});
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
 document.addEventListener("input",e=>{const i=e.target.dataset&&e.target.dataset.i;if(!i)return;
-  if(i==="ar")CFG.ar=+e.target.value;
-  else if(i==="hadj")CFG.hadj=+e.target.value;
+  if(i==="ar")CFG.ar=Math.min(56,Math.max(22,+e.target.value||32));
+  else if(i==="hadj")CFG.hadj=pick(+e.target.value,ADJ,0);
+  else if(i==="theme")CFG.theme=pick(e.target.value,THEMES,"auto");
   else if(e.target.type==="checkbox")CFG[i]=e.target.checked;
-  else CFG[i]=e.target.value;
+  else return;
   applyCfg();sv("ad3:cfg",CFG)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#sheet").hidden){$("#sheet").hidden=true;render(true)}
+document.addEventListener("keydown",e=>{
+  if(!$("#sheet").hidden){if(e.key==="Escape")closeSheet();return}
+  const ph=e.target.closest&&e.target.closest(".ph");if(ph&&CFG.prac&&(e.key==="Enter"||e.key===" ")){e.preventDefault();ph.classList.toggle("rv");return}
   const {f}=parse();if(f==="focus"){if(e.key==="ArrowRight"){FI++;render()}if(e.key==="ArrowLeft"){FI=Math.max(0,FI-1);render()}}});
-window.addEventListener("hashchange",()=>{FI=0;render();scrollTo(0,0);keepAwake()});
+let PREV="",CUR=location.hash.slice(1);
+window.addEventListener("hashchange",()=>{PREV=CUR;CUR=location.hash.slice(1);FI=0;$("#sheet").hidden=true;render();scrollTo(0,0);keepAwake()});
 let WL=null;
 async function keepAwake(){try{if(location.hash.endsWith("-focus")&&navigator.wakeLock&&!WL){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>{WL=null})}else if(!location.hash.endsWith("-focus")&&WL){await WL.release();WL=null}}catch(e){WL=null}}
 // A new day while the app sat open in the background: refresh counts and dates.
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&DAY.d!==today())render()});
+// Coming back to the app: the screen lock was released by Android, ask again.
+document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(DAY.d!==today())render();keepAwake()});
 render();keepAwake();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
