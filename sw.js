@@ -20,9 +20,10 @@ self.addEventListener("fetch", (e) => {
   if (u.hostname === "fonts.googleapis.com" || u.hostname === "fonts.gstatic.com") {
     e.respondWith(caches.open(FONTS).then(async (c) => {
       const hit = await c.match(e.request);
-      const net = fetch(e.request).then((r) => { if (r.ok || r.type === "opaque") c.put(e.request, r.clone()); return r; });
-      if (hit) { if (u.hostname === "fonts.googleapis.com") e.waitUntil(net.catch(() => {})); return hit; }
-      return net;
+      const net = () => fetch(e.request).then((r) => { if (r.ok || r.type === "opaque") c.put(e.request, r.clone()); return r; });
+      // Font files never change; the small CSS file is refreshed in the background.
+      if (hit) { if (u.hostname === "fonts.googleapis.com") e.waitUntil(net().catch(() => {})); return hit; }
+      return net();
     }));
     return;
   }

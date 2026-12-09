@@ -96,8 +96,8 @@ button{cursor:pointer}
 .tabs a.on{color:var(--br);font-weight:700;background:var(--soft)}
 .lead{color:var(--mut);font-size:15px;margin:4px 2px 12px}
 .h3{font-size:13px;font-weight:700;color:var(--mut);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em}
-.b.w{background:transparent;border:1px solid #b4542a;color:#b4542a}
-:root[data-t=dark] .b.w{border-color:#f0956a;color:#f0956a}
+.b.wk{background:transparent;border:1px solid #b4542a;color:#b4542a}
+:root[data-t=dark] .b.wk{border-color:#f0956a;color:#f0956a}
 .note.weak{background:transparent;border:1px solid var(--gold)}
 .ev-now{background:var(--sf);border-color:var(--gold)}
 a.chip{text-decoration:none}
@@ -130,3 +130,6 @@ a.chip{text-decoration:none}
 .kid details summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--ink)}
 .kid details .ph{border-top:0}
 @media (min-width:560px){.juz{grid-template-columns:repeat(5,1fr)}}
+.seg.wrap{flex-wrap:wrap;overflow:visible}
+@media (prefers-color-scheme:dark){:root[data-t=auto] .b.wk{border-color:#f0956a;color:#f0956a}}
+.sr .arname{flex:none;width:104px}

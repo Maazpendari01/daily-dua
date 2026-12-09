@@ -47,7 +47,7 @@ const hijriText=h=>`${h.d} ${MONTHS[h.m-1]} ${h.y} AH`;
 const gDate=(d,o)=>d.toLocaleDateString("en-GB",o||{weekday:"short",day:"numeric",month:"short",year:"numeric"});
 const daysText=n=>n===0?"Today":n===1?"Tomorrow":`in ${n} days`;
 const dayNo=()=>Math.floor(new Date(today()+"T00:00:00Z").getTime()/864e5);
-const gradeBadge=g=>`<span class="b ${/weak/i.test(g)?"w":/debated/i.test(g)?"n":""}">${H(g)}</span>`;
+const gradeBadge=g=>`<span class="b ${/weak/i.test(g)?"wk":/debated/i.test(g)?"n":""}">${H(g)}</span>`;
 const quranLink=n=>"https://quran.com/"+String(n).replace(":","/");
 
 /* ---------- SHARED PIECES ---------- */
@@ -161,7 +161,7 @@ function quranView(sub){
    <div class="bar" style="margin-top:10px"><i style="width:${Math.min(100,Math.round(pg/g*100))}%"></i></div>
    <div class="meta"><span>${qStreak()} day streak</span><span>${pg>=g?"Goal done ✓":""}</span></div>
    <div class="h3">Daily goal</div>
-   <div class="seg">${goals.map(([n,t])=>`<button class="chip ${g===n?"on":""}" data-a="qgoal" data-n="${n}">${t}</button>`).join("")}</div>
+   <div class="seg wrap">${goals.map(([n,t])=>`<button class="chip ${g===n?"on":""}" data-a="qgoal" data-n="${n}">${t}</button>`).join("")}</div>
    <p class="src">About 20 pages make one para. 4 pages after each of the 5 prayers is 1 para a day: the whole Quran in a month (a good Ramadan plan). 2 pages a day finishes it in about 10 months.</p>
   </div>
   <div class="h2">Special reading for today</div>
@@ -169,7 +169,7 @@ function quranView(sub){
   <div class="h2">Khatm (whole Quran) · ${done} of 30 paras${QR.khatm?` · ${QR.khatm} completed before`:""}</div>
   <div class="card" style="margin-top:0">
    <div class="bar"><i style="width:${Math.round(done/30*100)}%"></i></div>
-   <div class="meta"><span>Tap a para when you finish it.</span><span>${left?`about ${est} days left at ${g} ${g===1?"page":"pages"} a day`:""}</span></div>
+   <p class="src">Tap a para when you finish it.${left?` About ${est} days left at ${g} ${g===1?"page":"pages"} a day.`:""}</p>
    <div class="juz">${JUZ.map((j,i)=>{const n=i+1,on=!!QR.juz[n];return `<button class="${on?"on":""}" data-a="juz" data-n="${n}" aria-pressed="${on}" aria-label="Para ${n}, ${H(j.name)}"><b>${n}</b><span class="arj" lang="ar">${H(j.ar)}</span><small>${H(j.name)}</small></button>`}).join("")}</div>
    ${left===0?`<div class="card fin" style="margin:12px 0 0"><div class="ar" lang="ar">الْحَمْدُ لِلّٰهِ</div><p><b>Khatm complete!</b> Make dua now, it is a time of acceptance.</p><button class="tap" style="min-height:52px;width:100%" data-a="khatm"><b style="font-size:17px">Start a new khatm</b></button></div>`:""}
   </div>
@@ -202,7 +202,7 @@ function calView(){
    <div class="hd">${h.d} ${MONTHS[h.m-1]} ${h.y}</div>
    <div class="meta" style="justify-content:center">${gDate(now,{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</div>
    <div class="h3" style="text-align:center">Moon sighting adjustment</div>
-   <div class="seg" style="justify-content:center">${[-2,-1,0,1].map(n=>`<button class="chip ${CFG.hadj===n?"on":""}" data-a="hadj" data-n="${n}">${n>0?"+":""}${n===0?"0 (Saudi)":n} ${Math.abs(n)===1?"day":n?"days":""}</button>`).join("")}</div>
+   <div class="seg wrap" style="justify-content:center">${[-2,-1,0,1].map(n=>`<button class="chip ${CFG.hadj===n?"on":""}" data-a="hadj" data-n="${n}">${n>0?"+":""}${n===0?"0 (Saudi)":n} ${Math.abs(n)===1?"day":n?"days":""}</button>`).join("")}</div>
    <p class="src" style="text-align:center">This date is calculated (Umm al-Qura, Saudi). In India the new moon is often seen a day later, so the date can be one day behind. Follow your local masjid and set −1 if needed. An Islamic day starts at Maghrib, so its night comes before its day.</p>
   </div>
   <div class="h2">Coming up</div>
@@ -256,7 +256,7 @@ function topBar(p){
     if(p.main==="cal")s=hijriText(hijriToday());
     return `${p.sub?`<button class="ib" data-a="back" aria-label="Back">←</button>`:""}<h1>${H(t)}<small>${H(s)}</small></h1>${set}`;
   }
-  return `<div style="flex:1"><h1>Daily Dua<small>${new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})} · ${hijriText(hijriToday())}</small></h1></div>${set}`;
+  return `<div style="flex:1"><h1>Daily Dua<small>${new Date().toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})} · ${hijriText(hijriToday())}</small></h1></div>${set}`;
 }
 function render(keepScroll){
   fresh();
