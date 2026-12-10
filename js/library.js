@@ -1,5 +1,6 @@
 // Learning content. Each phrase line is:  Arabic | reading in English letters | English meaning
 // Rules: only well-known sahih / hasan narrations or the Quran, with the reference. Weak ones are labelled "Weak".
+import { D } from "./data.js";
 // `ref` points at a dua already in data.js (shown from there, so the text lives in one place).
 
 export const DUA_CATS = [
@@ -418,11 +419,103 @@ export const SURAHS = [
     why: "The saying 'whoever reads Al-Waqiah every night will never be poor' has a weak chain according to the hadith scholars. Reading it is still good, like all of the Quran, and it is a powerful reminder of the Day of Judgement." },
 ];
 
-// Today's Quran checklist. days: "all" or weekday numbers (0 = Sunday ... 5 = Friday).
+// Learn a surah for your prayers: short surahs, one at a time, easiest first.
+// Arabic is the Tanzil text (checked in test/today.test.js against test/fixtures/tanzil.json).
+const NEW_SURAHS = [
+  { n: "94", t: "Ash-Sharh", ar: "الشَّرْح", ph: `
+أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ | Alam nashrah laka sadrak | Did We not open up your heart for you,
+وَوَضَعْنَا عَنْكَ وِزْرَكَ | wa wada'na 'anka wizrak | and lift your burden from you,
+الَّذِي أَنْقَضَ ظَهْرَكَ | alladhi anqada zahrak | which weighed down your back,
+وَرَفَعْنَا لَكَ ذِكْرَكَ | wa rafa'na laka dhikrak | and raise your mention high?
+فَإِنَّ مَعَ الْعُسْرِ يُسْرًا | fa inna ma'al 'usri yusra | So surely with hardship comes ease.
+إِنَّ مَعَ الْعُسْرِ يُسْرًا | inna ma'al 'usri yusra | Surely with hardship comes ease.
+فَإِذَا فَرَغْتَ فَانْصَبْ | fa idha faraghta fansab | So when you are free, keep working hard,
+وَإِلَىٰ رَبِّكَ فَارْغَبْ | wa ila Rabbika farghab | and turn to your Lord with longing.` },
+  { n: "95", t: "At-Tin", ar: "التِّين", ph: `
+وَالتِّينِ وَالزَّيْتُونِ | Wat tini waz zaytun | By the fig and the olive,
+وَطُورِ سِينِينَ | wa turi sinin | and Mount Sinai,
+وَهَٰذَا الْبَلَدِ الْأَمِينِ | wa hadhal baladil amin | and this safe city (Makkah),
+لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي أَحْسَنِ تَقْوِيمٍ | laqad khalaqnal insana fi ahsani taqwim | We created man in the finest form,
+ثُمَّ رَدَدْنَاهُ أَسْفَلَ سَافِلِينَ | thumma radadnahu asfala safilin | then We returned him to the lowest of the low,
+إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ | illal ladhina amanu wa 'amilus salihati falahum ajrun ghayru mamnun | except those who believe and do good deeds: theirs is a reward that never ends.
+فَمَا يُكَذِّبُكَ بَعْدُ بِالدِّينِ | fama yukadhdhibuka ba'du bid din | So after this, what makes you deny the Judgement?
+أَلَيْسَ اللَّهُ بِأَحْكَمِ الْحَاكِمِينَ | alaysallahu bi ahkamil hakimin | Is Allah not the most just of judges?` },
+  { n: "97", t: "Al-Qadr", ar: "القَدْر", ph: `
+إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ | Inna anzalnahu fi laylatil qadr | We sent it (the Quran) down on the Night of Decree.
+وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ | wa ma adraka ma laylatul qadr | And what will make you know what the Night of Decree is?
+لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ أَلْفِ شَهْرٍ | laylatul qadri khayrum min alfi shahr | The Night of Decree is better than a thousand months.
+تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِمْ مِنْ كُلِّ أَمْرٍ | tanazzalul mala'ikatu war ruhu fiha bi idhni Rabbihim min kulli amr | In it the angels and the Spirit (Jibril) come down by their Lord's permission, with every matter.
+سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ | salamun hiya hatta matla'il fajr | It is peace until the rising of dawn.` },
+  { n: "99", t: "Az-Zalzalah", ar: "الزَّلْزَلَة", ph: `
+إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا | Idha zulzilatil ardu zilzalaha | When the earth is shaken with its great quake,
+وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا | wa akhrajatil ardu athqalaha | and the earth brings out its burdens,
+وَقَالَ الْإِنْسَانُ مَا لَهَا | wa qalal insanu ma laha | and man says, "What is wrong with it?"
+يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا | yawma'idhin tuhaddithu akhbaraha | on that Day it will tell its news,
+بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا | bi anna Rabbaka awha laha | because your Lord has inspired it.
+يَوْمَئِذٍ يَصْدُرُ النَّاسُ أَشْتَاتًا لِيُرَوْا أَعْمَالَهُمْ | yawma'idhiy yasdurun nasu ashtatal liyuraw a'malahum | On that Day people will come out in scattered groups to be shown their deeds.
+فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ | famay ya'mal mithqala dharratin khayray yarah | Whoever does an atom's weight of good will see it,
+وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ | wa may ya'mal mithqala dharratin sharray yarah | and whoever does an atom's weight of evil will see it.` },
+  { n: "102", t: "At-Takathur", ar: "التَّكَاثُر", ph: `
+أَلْهَاكُمُ التَّكَاثُرُ | Alhakumut takathur | Competing for more distracts you,
+حَتَّىٰ زُرْتُمُ الْمَقَابِرَ | hatta zurtumul maqabir | until you reach the graves.
+كَلَّا سَوْفَ تَعْلَمُونَ | kalla sawfa ta'lamun | No! You will soon know.
+ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ | thumma kalla sawfa ta'lamun | Again, no! You will soon know.
+كَلَّا لَوْ تَعْلَمُونَ عِلْمَ الْيَقِينِ | kalla law ta'lamuna 'ilmal yaqin | No! If only you knew with certain knowledge,
+لَتَرَوُنَّ الْجَحِيمَ | latarawunnal jahim | you will surely see the Hellfire.
+ثُمَّ لَتَرَوُنَّهَا عَيْنَ الْيَقِينِ | thumma latarawunnaha 'aynal yaqin | Then you will surely see it with the eye of certainty.
+ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعِيمِ | thumma latus'alunna yawma'idhin 'anin na'im | Then on that Day you will surely be asked about the blessings you enjoyed.` },
+  { n: "104", t: "Al-Humazah", ar: "الهُمَزَة", ph: `
+وَيْلٌ لِكُلِّ هُمَزَةٍ لُمَزَةٍ | Waylul likulli humazatil lumazah | Woe to every slanderer and mocker,
+الَّذِي جَمَعَ مَالًا وَعَدَّدَهُ | alladhi jama'a malaw wa 'addadah | who gathers wealth and keeps counting it,
+يَحْسَبُ أَنَّ مَالَهُ أَخْلَدَهُ | yahsabu anna malahu akhladah | thinking his wealth will make him live forever.
+كَلَّا ۖ لَيُنْبَذَنَّ فِي الْحُطَمَةِ | kalla layumbadhanna fil hutamah | No! He will surely be thrown into the Crusher.
+وَمَا أَدْرَاكَ مَا الْحُطَمَةُ | wa ma adraka mal hutamah | And what will make you know what the Crusher is?
+نَارُ اللَّهِ الْمُوقَدَةُ | narullahil muqadah | The fire of Allah, kept burning,
+الَّتِي تَطَّلِعُ عَلَى الْأَفْئِدَةِ | allati tattali'u 'alal af'idah | which rises over the hearts.
+إِنَّهَا عَلَيْهِمْ مُؤْصَدَةٌ | innaha 'alayhim mu'sadah | It will be closed in on them,
+فِي عَمَدٍ مُمَدَّدَةٍ | fi 'amadim mumaddadah | in long, stretched-out columns.` },
+  { n: "105", t: "Al-Fil", ar: "الفِيل", ph: `
+أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ | Alam tara kayfa fa'ala Rabbuka bi ashabil fil | Have you not seen what your Lord did to the people of the elephant?
+أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ | alam yaj'al kaydahum fi tadlil | Did He not make their plan fail?
+وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ | wa arsala 'alayhim tayran ababil | He sent against them birds in flocks,
+تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ | tarmihim bihijaratim min sijjil | striking them with stones of baked clay,
+فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ | faja'alahum ka'asfim ma'kul | and left them like chewed-up straw.` },
+  { n: "106", t: "Quraysh", ar: "قُرَيْش", ph: `
+لِإِيلَافِ قُرَيْشٍ | Li ilafi Quraysh | For the safety of Quraysh:
+إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ | ilafihim rihlatash shita'i was sayf | their safety on the winter and summer journeys.
+فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ | falya'budu Rabba hadhal bayt | So let them worship the Lord of this House (the Kabah),
+الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ | alladhi at'amahum min ju'iw wa amanahum min khawf | who fed them against hunger and made them safe from fear.` },
+  { n: "107", t: "Al-Ma'un", ar: "المَاعُون", ph: `
+أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ | Ara'aytal ladhi yukadhdhibu bid din | Have you seen the one who denies the Judgement?
+فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ | fadhalikal ladhi yadu'-'ul yatim | That is the one who pushes away the orphan,
+وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ | wa la yahuddu 'ala ta'amil miskin | and does not urge others to feed the poor.
+فَوَيْلٌ لِلْمُصَلِّينَ | fawaylul lil musallin | So woe to those who pray
+الَّذِينَ هُمْ عَنْ صَلَاتِهِمْ سَاهُونَ | alladhina hum 'an salatihim sahun | but are careless about their prayer,
+الَّذِينَ هُمْ يُرَاءُونَ | alladhina hum yura'un | those who only want to be seen,
+وَيَمْنَعُونَ الْمَاعُونَ | wa yamna'unal ma'un | and refuse even small help.` },
+  { n: "111", t: "Al-Masad", ar: "المَسَد", ph: `
+تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ | Tabbat yada Abi Lahabiw wa tabb | May the hands of Abu Lahab perish, and he has perished.
+مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ | ma aghna 'anhu maluhu wa ma kasab | His wealth and what he earned did not help him.
+سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ | sayasla naran dhata lahab | He will burn in a blazing fire,
+وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ | wamra'atuhu hammalatal hatab | and his wife too, the carrier of firewood,
+فِي جِيدِهَا حَبْلٌ مِنْ مَسَدٍ | fi jidiha hablum mim masad | with a rope of palm fibre around her neck.` },
+];
+const sur = (id) => { const s = SURAHS.find((x) => x.id === id); return { n: s.n, t: s.t, ar: s.ar, ph: s.ph }; };
+const POOL = Object.fromEntries([
+  { n: "1", t: "Al-Fatiha", ar: "الفَاتِحَة", ph: D.fat.ph },
+  { n: "112", t: "Al-Ikhlas", ar: "الإِخْلَاص", ph: D.ikh.ph },
+  { n: "113", t: "Al-Falaq", ar: "الفَلَق", ph: D.fal.ph },
+  { n: "114", t: "An-Nas", ar: "النَّاس", ph: D.nas.ph },
+  sur("kawthar"), sur("asr"), sur("nasr"), sur("kafirun"),
+  ...NEW_SURAHS,
+].map((x) => [x.n, x]));
+export const HIFZ = ["1", "112", "113", "114", "108", "103", "110", "109", "106", "111", "105", "107", "97", "102", "104", "95", "94", "99"].map((n) => POOL[n]);
+
+// Today's Quran checklist. k = the tick it shares with a routine list, so it is counted once. days: "all" or weekday numbers (0 = Sunday ... 5 = Friday).
 export const QURAN_DAILY = [
-  { id: "mulk", t: "Surah Al-Mulk before sleep", days: "all", surah: "mulk" },
-  { id: "baq", t: "Last two verses of Al-Baqarah at night", days: "all", surah: "baqend" },
-  { id: "kahf", t: "Surah Al-Kahf (it is Friday)", days: [5], surah: "kahf" },
+  { id: "mulk", t: "Surah Al-Mulk before sleep", days: "all", surah: "mulk", k: "sleep||mulk" },
+  { id: "baq", t: "Last two verses of Al-Baqarah at night", days: "all", surah: "baqend", k: "sleep||baq" },
+  { id: "kahf", t: "Surah Al-Kahf (it is Friday)", days: [5], surah: "kahf", k: "day||kahf" },
   { id: "kahfeve", t: "Friday night starts at Maghrib: extra salawat (some scholars also start Al-Kahf tonight)", days: [4], surah: "kahf" },
 ];
 

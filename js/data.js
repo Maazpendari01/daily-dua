@@ -113,6 +113,8 @@ sub100:{t:`SubhanAllahi wa bihamdih`,s:`Muslim 2692`,g:`Sahih`,chk:1,yt:`subhana
 وَبِحَمْدِهِ | wa bihamdih | and praise be to Him`},
 ist:{t:`Astaghfirullah`,s:`Muslim 591 (after prayer), Muslim 2702 (daily)`,g:`Sahih`,chk:1,yt:`astaghfirullah dhikr`,ph:`
 أَسْتَغْفِرُ اللّٰهَ | Astaghfirullah | I ask Allah for forgiveness`},
+istt:{t:`Istighfar through the day`,s:`Bukhari 6307 · Muslim 2702`,g:`Sahih`,yt:`astaghfirullah wa atubu ilayh 100 times`,ph:`
+أَسْتَغْفِرُ اللّٰهَ وَأَتُوبُ إِلَيْهِ | Astaghfirullaha wa atubu ilayh | I ask Allah's forgiveness and turn to Him in repentance`,note:`The Prophet ﷺ asked forgiveness more than 70 times a day (Bukhari 6307) and 100 times a day (Muslim 2702). This is separate from the 3 after each prayer, so it is not counted twice.`},
 salam:{t:`Allahumma antas-Salam`,s:`Muslim 591`,g:`Sahih`,chk:1,yt:`allahumma antas salam wa minkas salam`,ph:`
 اللّٰهُمَّ أَنْتَ السَّلَامُ | Allahumma antas Salam | O Allah, You are Peace
 وَمِنْكَ السَّلَامُ | wa minkas salam | and from You comes peace
@@ -139,7 +141,7 @@ bsk:{t:`In Your name I die and I live`,s:`Bukhari 6324`,g:`Sahih`,chk:1,yt:`bism
 qini:{t:`Protect me from Your punishment`,s:`Abu Dawud`,g:`Hasan`,yt:`allahumma qini adhabaka yawma tabathu ibadak`,ph:`
 اللّٰهُمَّ قِنِي عَذَابَكَ | Allahumma qini 'adhabak | O Allah, protect me from Your punishment
 يَوْمَ تَبْعَثُ عِبَادَكَ | yawma tab'athu 'ibadak | on the day You raise Your servants`},
-mulk:{t:`Surah Al-Mulk`,s:`Quran 67 · Tirmidhi 2891, 2892`,g:`Hasan`,yt:`surah mulk recitation`,ph:`
+mulk:{t:`Surah Al-Mulk`,rd:1,s:`Quran 67 · Tirmidhi 2891, 2892`,g:`Hasan`,yt:`surah mulk recitation`,ph:`
 سُورَةُ الْمُلْكِ | Surat al-Mulk | Read Surah Al-Mulk (67) from the Quran or from memory`,note:`The Prophet ﷺ would not sleep until he had recited As-Sajdah and Al-Mulk (Tirmidhi 2892). Open your Quran for it, then tap once. The Quran tab has more.`},
 wake:{t:`When you wake up`,s:`Bukhari 6312`,g:`Sahih`,yt:`alhamdulillahil ladhi ahyana ba'da ma amatana`,ph:`
 الْحَمْدُ لِلّٰهِ الَّذِي أَحْيَانَا | Alhamdulillahil ladhi ahyana | All praise is for Allah who gave us life
@@ -157,7 +159,7 @@ hawq:{t:`A treasure from Paradise`,s:`Bukhari 4205, Muslim 2704`,g:`Sahih`,yt:`l
 subazim:{t:`Two words light on the tongue`,s:`Bukhari 6406, Muslim 2694`,g:`Sahih`,yt:`subhanallahi wa bihamdihi subhanallahil azim`,ph:`
 سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ | Subhanallahi wa bihamdih | Glory and praise be to Allah
 سُبْحَانَ اللّٰهِ الْعَظِيمِ | Subhanallahil 'Azim | Glory be to Allah, the Almighty`,note:`The count (33) is only a suggested target, not from a hadith.`},
-kahf:{t:`Surah Al-Kahf (Fridays)`,s:`Quran 18 · al-Hakim`,g:`Recommended`,yt:`surah kahf recitation`,ph:`
+kahf:{t:`Surah Al-Kahf (Fridays)`,rd:1,s:`Quran 18 · al-Hakim`,g:`Recommended`,yt:`surah kahf recitation`,ph:`
 سُورَةُ الْكَهْفِ | Surat al-Kahf | Read Surah Al-Kahf (18) on Friday from the Quran`,note:`Tap once when you finish.`},
 fat:{t:`Surah Al-Fatiha (ruqya)`,s:`Quran 1 · Bukhari (used as ruqya)`,g:`Quran`,yt:`surah fatiha recitation slow`,ph:`
 بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ | Bismillahir Rahmanir Rahim | In the name of Allah, the Most Merciful, the Most Compassionate
@@ -210,7 +212,7 @@ morning:{t:"Morning",ic:"🌅",when:"After Fajr until sunrise",items:MORN,tips:[
 evening:{t:"Evening",ic:"🌇",when:"After Asr until Maghrib",items:MORN.filter(x=>!/^(lail|ilm|bikaam)/.test(x)).concat(["bikapm:1:0"]).sort((a,b)=>0),tips:["Best time: after Asr until Maghrib, and still fine into the early night.","Same as the morning list, except #1 (100 times, which your poster gives for after Fajr only).","Core = poster items. Extra = optional additions."]},
 pray:{t:"After prayer",ic:"🕌",when:"After every fard prayer",items:["ist:3:1","salam:1:1","tasb:33:1","tahm:33:1","takb:34:1","tahlil:1:1","kursi:1:1","ain:1:1","ikh:1:0:3","fal:1:0:3","nas:1:0:3"],slots:PR,tips:["Say these quietly after the salam. You do not have to leave your place.","Pick the prayer you just finished. Each prayer keeps its own count.","The three Quls: once after Dhuhr, Asr and Isha. Three times after Fajr and Maghrib.","Use Focus mode in the masjid: it moves to the next dua by itself when the count is done."]},
 sleep:{t:"Before sleep",ic:"🌙",when:"When you lie down",items:["sleepq:3:1","kursi:1:1","baq:1:1","tasb:33:1","tahm:33:1","takb:34:1","bsk:1:1","alim:1:0","qini:3:0","mulk:1:0"],tips:["Make wudu, dust your bed three times with the edge of a cloth saying Bismillah, and lie on your right side.","Last thing you say should be the sleeping dua (Bismika Allahumma amutu wa ahya)."]},
-day:{t:"Through the day",ic:"☀️",when:"Any time",items:["wake:1:1","min:1:1","mout:1:1","ist:100:1","dur:100:0","hawq:100:0","subazim:33:0"],tips:["These are for specific moments (waking, entering and leaving the masjid) and for spare minutes: in the car, queue or walking.","Counts for durood, La hawla and Subhanallahil Azim are my suggestions. Change your target to what you can keep up."]},
+day:{t:"Through the day",ic:"☀️",when:"Any time",items:["wake:1:1","min:1:1","mout:1:1","istt:100:1","dur:100:0","hawq:100:0","subazim:33:0"],tips:["These are for specific moments (waking, entering and leaving the masjid) and for spare minutes: in the car, queue or walking.","Counts for durood, La hawla and Subhanallahil Azim are only suggested targets. After-prayer dhikr is on its own list, so nothing here repeats it."]},
 sick:{t:"When sick or in pain",ic:"🤲",when:"Whenever you are unwell",items:["fat:1:1","bsm:3:1","udh:7:1","shf:1:1","ayy:1:0","ws:1:0","bas:1:0","visit:7:0"],tips:["These are done together with medical treatment, never instead of it.","Put your hand on the painful spot for Bismillah and the 7-times dua.","'When visiting a sick person' is for someone else, not yourself."]},
 father:{t:"Love for my father",ic:"🤍",when:"Daily",items:["p1724:3:1","p1441:3:1","allif:1:0"],acts:["Greet him first with salam","Serve him something: tea, water or a meal","Ask about his day or his past, and just listen","Call or visit him","Make dua for him by name"],tips:["Islam commands good treatment of parents whether or not you feel love. Feelings usually follow actions, so do the small acts below every day.","Quran 17:23: do not even say 'uff' to them, and speak to them gently."]}
 };
