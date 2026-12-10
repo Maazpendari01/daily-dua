@@ -1,5 +1,6 @@
-import { D, R, PR, ORDER } from "./data.js";
-import { DUA_CATS, DUAS, HADITH, KIDS, SURAHS, JUZ, QURAN_DAILY } from "./library.js";
+import { D, R, PR } from "./data.js";
+import { DUA_CATS, DUAS, HADITH, KIDS, SURAHS, JUZ, QURAN_DAILY, HIFZ } from "./library.js";
+import { items, key, dayTally, surahPlan, SLOTS } from "./today.js";
 import { hijriOf, upcomingEvents, nextWeekday, addDays, MONTHS, MONTHS_AR, WEEKLY } from "./hijri.js";
 
 /* ---------- STATE (every key starts with "ad3:"; other apps share this website's storage) ---------- */
@@ -17,6 +18,7 @@ let MEM=obj(ld("ad3:mem",{}));
 let HIST=obj(ld("ad3:hist",{}));
 let QR=obj(ld("ad3:quran",{}));QR={juz:obj(QR.juz),log:obj(QR.log),khatm:Math.max(0,Math.floor(+QR.khatm)||0)};
 let LRN=obj(ld("ad3:learn",{}));LRN={h:obj(LRN.h),k:obj(LRN.k)};
+let HZ=obj(ld("ad3:hifz",{}));
 let SLOT="Fajr";let FI=0;
 const fresh=()=>{if(DAY.d!==today())DAY={d:today(),c:{}}};
 fresh();
@@ -28,25 +30,26 @@ applyCfg();
 const $=s=>document.querySelector(s);
 const H=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const isFri=()=>new Date().getDay()===5;
-function list(r,slot){
-  const def=R[r];let a=def.items.slice();
-  if(r==="day"&&isFri())a.push("kahf:1:1");
-  let out=a.map(s=>{const [id,n,c,fm]=s.split(":");let cnt=+n;if(fm&&(slot==="Fajr"||slot==="Maghrib"))cnt=+fm;return{id,n:cnt,core:c==="1"}});
-  if(CFG.core)out=out.filter(x=>x.core);
-  if(def.acts)def.acts.forEach((t,i)=>out.push({act:1,id:"a"+i,text:t,n:1,core:true}));
-  return out;
-}
-const key=(r,slot,id)=>r+"|"+(r==="pray"?slot:"")+"|"+id;
+const list=(r,slot)=>items(R,r,slot,{core:CFG.core,fri:isFri()});
 const cnt=(r,slot,x)=>DAY.c[key(r,slot,x.id)]||0;
 const isDone=(r,slot,x)=>cnt(r,slot,x)>=x.n;
 function pct(r,slot){const l=list(r,slot);if(!l.length)return 0;return l.filter(x=>isDone(r,slot,x)).length/l.length}
 function rpct(r){return r==="pray"?PR.reduce((s,p)=>s+pct("pray",p),0)/PR.length:pct(r,"")}
-function overall(){const a=["morning","evening","pray","sleep"].map(rpct);return a.reduce((x,y)=>x+y,0)/a.length}
+// Surah to learn: one at a time, it stays until marked learned (logic in today.js).
+function hz(){const p=surahPlan(HIFZ,HZ,today());if(JSON.stringify(p.st)!==JSON.stringify(HZ)){HZ=p.st;sv("ad3:hifz",HZ)}return p}
+// The whole day once: each list, each prayer, Quran pages and the surah practice.
+function tally(){
+  const pg=QR.log[today()]||0,g=CFG.qgoal,p=hz();
+  const extra=[{id:"quran",pct:Math.min(1,pg/g),full:pg>=g}];
+  if(p.cur)extra.push({id:"hifz",pct:p.practised?1:0,full:p.practised});
+  return dayTally(R,D,DAY.c,{core:CFG.core,fri:isFri()},extra);
+}
+function overall(){return tally().pct}
 function persist(){HIST[today()]=Math.round(overall()*100);const ks=Object.keys(HIST).sort().slice(-30);const h={};ks.forEach(k=>h[k]=HIST[k]);HIST=h;sv("ad3:day",DAY);sv("ad3:hist",HIST)}
 function saveQ(){const ks=Object.keys(QR.log).sort().slice(-60);const l={};ks.forEach(k=>l[k]=QR.log[k]);QR.log=l;sv("ad3:quran",QR)}
 function vib(p){if(CFG.vib)try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function ring(p,ic){const C=2*Math.PI*20;return `<div class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="var(--soft)" stroke-width="5"/><circle cx="24" cy="24" r="20" fill="none" stroke="var(--br)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}"/></svg><i>${ic}</i></div>`}
-function nowRoutine(){const h=new Date().getHours();if(h>=4&&h<10)return"morning";if(h>=10&&h<15)return"day";if(h>=15&&h<19)return"evening";if(h>=19&&h<21)return"pray";return"sleep"}
+function nowRoutine(){const h=new Date().getHours();if(h>=4&&h<10)return"morning";if(h>=10&&h<15)return"day";if(h>=15&&h<20)return"evening";return"sleep"}
 const hijriToday=()=>hijriOf(new Date(),CFG.hadj);
 const hijriText=h=>`${h.d} ${MONTHS[h.m-1]} ${h.y} AH`;
 const gDate=(d,o)=>d.toLocaleDateString("en-GB",o||{weekday:"short",day:"numeric",month:"short",year:"numeric"});
@@ -85,7 +88,7 @@ function routineView(r){
   return `${pray?`<div class="seg">${PR.map(s=>`<button class="chip ${s===SLOT?"on":""}" data-a="slot" data-s="${s}">${pct("pray",s)>=1?"✓ ":""}${s}</button>`).join("")}</div>`:""}
   <div class="bar"><i style="width:${Math.round(p*100)}%"></i></div>
   <div class="meta"><span>${dn} of ${l.length} complete${CFG.core?" (Core only)":""}</span><span>${def.when}</span></div>
-  <div class="row" style="margin:8px 0"><a class="go" style="margin:0;flex:1;text-align:center;text-decoration:none" href="#${r}-focus">▶ Focus mode (one at a time)</a></div>
+  <div class="row" style="margin:8px 0"><a class="go" style="margin:0;flex:1;text-align:center;text-decoration:none" href="#${r}-focus${pray?"/"+SLOT:""}">▶ Focus mode (one at a time)</a></div>
   <details class="tip"><summary>How and when</summary><ul>${def.tips.map(t=>`<li>${H(t)}</li>`).join("")}</ul></details>
   ${l.map(x=>card(r,SLOT,x)).join("")}
   <div class="row"><button class="sm" style="flex:1;min-height:44px" data-a="resetall" data-r="${r}">Reset this list</button></div>`;
@@ -105,27 +108,41 @@ function focusView(r){
 }
 
 /* ---------- TODAY ---------- */
+const fmt=n=>n.toLocaleString("en-IN");
+function tkRow(href,ic,title,sub,full,pct){return `<a class="tk ${full?"on":""}" href="${href}"><i aria-hidden="true">${full?"✓":""}</i><div><b>${ic} ${H(title)}</b><span>${sub}</span></div><em>${full?"Done":Math.round(pct*100)+"%"}</em></a>`}
 function homeView(){
   const nr=nowRoutine(),def=R[nr];
-  const mt=Object.keys(MEM).length;
+  const t=tally(),p=hz();
   const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.toLocaleDateString("en-CA");days.push([d.toLocaleDateString(undefined,{weekday:"narrow"}),HIST[k]||0,k===today()])}
   const next=upcomingEvents(new Date(),CFG.hadj,60).find(e=>e.id!=="white"&&e.days<=45);
   const hd=HADITH[dayNo()%HADITH.length];
-  const pg=QR.log[today()]||0;
-  return `<div class="hero"><div class="ar" lang="ar">وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ</div><p>"And when I am ill, it is He who cures me." (26:80)</p></div>
-  ${isFri()?`<div class="note" style="margin:0 0 12px">🕌 It is Friday: read Surah Al-Kahf and send extra durood.</div>`:""}
-  ${next?`<a class="now ev-now" href="#cal"><span class="big">${next.ic}</span><div><b>${H(next.title)}</b><span>${daysText(next.days)} · ${gDate(next.date,{day:"numeric",month:"short"})} · tap to prepare</span></div></a>`:""}
+  const pg=QR.log[today()]||0,g=CFG.qgoal;
+  const rowsBy=Object.fromEntries(t.rows.map(x=>[x.r,x]));
+  const rr=r=>{const x=rowsBy[r];if(!x)return "";const L=R[r];return tkRow("#"+r,L.ic,L.t,`${x.done} of ${x.items}${x.dt?` · ${fmt(x.dz)} / ${fmt(x.dt)} dhikr`:""}`,x.full,x.pct)};
+  const prz=t.pray.reduce((s,x)=>s+x.dz,0),prt=t.pray.reduce((s,x)=>s+x.dt,0),prd=t.pray.filter(x=>x.full).length;
+  return `${isFri()?`<div class="note" style="margin:0 0 12px">🕌 It is Friday: read Surah Al-Kahf and send extra durood.</div>`:""}
   <a class="now" href="#${nr}"><span class="big">${def.ic}</span><div><b>Now: ${def.t}</b><span>${def.when}</span></div><span class="go">Start</span></a>
-  <div class="h2">Your routines</div>
-  <div class="grid">${ORDER.map(r=>{const p=rpct(r),L=R[r];const tot=r==="pray"?5:list(r,"").length;const dn=r==="pray"?PR.filter(s=>pct("pray",s)>=1).length:list(r,"").filter(x=>isDone(r,"",x)).length;return `<a class="tile" href="#${r}">${ring(p,L.ic)}<div><b>${L.t}</b><span>${dn} of ${tot} ${r==="pray"?"prayers":"done"}</span></div></a>`}).join("")}
-   <a class="tile" href="#quran">${ring(Math.min(1,pg/CFG.qgoal),"📖")}<div><b>Quran</b><span>${pg} of ${CFG.qgoal} pages</span></div></a></div>
+  <section class="card tl" aria-label="Today's list">
+   <div class="tsum"><div><b>${t.done} of ${t.total}</b><span>done today</span></div><div><b>${fmt(t.dz)}</b><span>of ${fmt(t.dt)} dhikr</span></div></div>
+   <div class="bar"><i style="width:${Math.round(t.pct*100)}%"></i></div>
+   ${rr("morning")}${rr("day")}${rr("evening")}${rr("sleep")}
+   ${tkRow("#quran","📖","Quran reading",`${pg} of ${g} ${g===1?"page":"pages"}`,pg>=g,Math.min(1,pg/g))}
+   ${p.cur?tkRow("#quran/hifz","🧠","Learn: "+p.cur.t,`Surah ${p.idx+1} of ${p.total} · day ${p.day}${p.practised?" · practised":p.missed?" · carried over":""}`,p.practised,p.practised?1:0):""}
+   ${rr("father")}
+  </section>
+  <div class="h2">After each prayer · ${prd} of 5 · ${fmt(prz)} / ${fmt(prt)} dhikr</div>
+  <div class="pgrid">${t.pray.map(x=>`<a class="pb ${x.full?"on":""}" href="#pray/${x.slot}" aria-label="After ${x.slot}: ${x.done} of ${x.items} done"><b>${x.slot}</b><span>${x.full?"✓ Done":x.done+" / "+x.items}</span><i style="width:${Math.round(x.pct*100)}%"></i></a>`).join("")}</div>
+  <p class="src" style="margin:6px 2px 0">Counted on their own, once per prayer. Nothing from this list is repeated in "Through the day".</p>
+  ${next?`<a class="now ev-now" style="margin-top:14px" href="#cal"><span class="big">${next.ic}</span><div><b>${H(next.title)}</b><span>${daysText(next.days)} · ${gDate(next.date,{day:"numeric",month:"short"})} · tap to prepare</span></div></a>`:""}
   <div class="h2">Hadith of the day</div>
   ${hadithCard(hd,true)}
-  <div class="h2">Last 7 days (morning, evening, prayer, sleep)</div>
+  <div class="hero"><div class="ar" lang="ar">وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ</div><p>"And when I am ill, it is He who cures me." (26:80)</p></div>
+  <a class="tile" href="#sick" style="margin:0 0 12px">${ring(rpct("sick"),R.sick.ic)}<div><b>${R.sick.t}</b><span>Only when needed, not counted in today's list</span></div></a>
+  <div class="h2">Last 7 days (today's list)</div>
   <div class="card" style="margin-top:0"><div class="hist">${days.map(([l,v,t])=>`<div><i style="height:${Math.max(4,v*0.5)}px;${t?"background:var(--gold)":""}"></i>${l}</div>`).join("")}</div></div>
   <div class="h2">Learning</div>
-  <div class="card" style="margin-top:0"><b>${mt} duas memorized · ${Object.keys(LRN.h).length} of ${HADITH.length} hadith learned · ${Object.keys(LRN.k).length} of ${KIDS.length} kids cards done</b><div class="meta" style="margin-top:4px"><span>Open Settings and turn on <b>Practice mode</b> to blur the Roman and English lines. Say the dua from memory, then tap the line to check yourself.</span></div></div>
-  <p class="foot">Counts reset every day and are saved on this device only. Everything here is recommended (sunnah), not obligatory, except the five daily prayers and the fast of Ramadan.</p>`;
+  <div class="card" style="margin-top:0"><b>${p.learned} of ${p.total} surahs learned · ${Object.keys(MEM).length} duas memorized · ${Object.keys(LRN.h).length} of ${HADITH.length} hadith learned · ${Object.keys(LRN.k).length} of ${KIDS.length} kids cards done</b><div class="meta" style="margin-top:4px"><span>Open Settings and turn on <b>Practice mode</b> to blur the Roman and English lines. Say it from memory, then tap the line to check yourself.</span></div></div>
+  <p class="foot">Counts start fresh every day and are saved on this device only. The surah you are learning stays until you mark it learned. Everything here is recommended (sunnah), not obligatory, except the five daily prayers and the fast of Ramadan.</p>`;
 }
 
 /* ---------- DUAS ---------- */
@@ -152,10 +169,11 @@ function duasView(cat){
 /* ---------- QURAN ---------- */
 function qStreak(){let n=0;for(let i=0;i<400;i++){const k=addDays(new Date(),-i).toLocaleDateString("en-CA");if(QR.log[k]>0)n++;else if(i>0)break}return n}
 function quranView(sub){
+  if(sub==="hifz")return hifzView();
   if(sub){const s=SURAHS.find(x=>x.id===sub);if(s)return surahView(s)}
   const pg=QR.log[today()]||0,g=CFG.qgoal,done=Object.keys(QR.juz).length,left=30-done;
   const wd=new Date().getDay();
-  const todayList=QURAN_DAILY.filter(q=>q.days==="all"||q.days.includes(wd));
+  const todayList=QURAN_DAILY.filter(q=>(q.days==="all"||q.days.includes(wd))&&(!q.k||list(q.k.split("|")[0],"").some(x=>x.id===q.id)));
   const est=left?Math.ceil(left*20/g):0;
   const goals=[[1,"1 page"],[2,"2 pages"],[4,"4 pages"],[10,"10 pages"],[20,"1 para"]];
   return `<div class="card">
@@ -167,10 +185,12 @@ function quranView(sub){
    <div class="meta"><span>${qStreak()} day streak</span><span>${pg>=g?"Goal done ✓":""}</span></div>
    <div class="h3">Daily goal</div>
    <div class="seg wrap">${goals.map(([n,t])=>`<button class="chip ${g===n?"on":""}" data-a="qgoal" data-n="${n}">${t}</button>`).join("")}</div>
-   <p class="src">About 20 pages make one para. 4 pages after each of the 5 prayers is 1 para a day: the whole Quran in a month (a good Ramadan plan). 2 pages a day finishes it in about 10 months.</p>
+   <p class="src">Al-Mulk, the end of Al-Baqarah and Al-Kahf share one tick with the Before sleep and Through the day lists, so they count once. About 20 pages make one para. 4 pages after each of the 5 prayers is 1 para a day: the whole Quran in a month (a good Ramadan plan). 2 pages a day finishes it in about 10 months.</p>
   </div>
+  <div class="h2">Learn a surah for your prayers</div>
+  ${(()=>{const p=hz();return p.cur?`<a class="now" href="#quran/hifz"><span class="big">🧠</span><div><b>${H(p.cur.t)} · day ${p.day}</b><span>Surah ${p.idx+1} of ${p.total}${p.practised?" · practised today ✓":" · stays until you learn it"}</span></div><span class="go">Learn</span></a>`:`<a class="now" href="#quran/hifz"><span class="big">🧠</span><div><b>All ${p.total} surahs learned</b><span>Review them</span></div></a>`})()}
   <div class="h2">Special reading for today</div>
-  ${todayList.map(q=>{const k="quran||"+q.id,on=!!DAY.c[k];return `<div class="qd"><button class="act ${on?"on":""}" data-a="act" data-k="${H(k)}"><i>${on?"✓":""}</i><span>${H(q.t)}</span></button><a class="yt" href="#quran/${q.surah}">Why</a></div>`}).join("")}
+  ${todayList.map(q=>{const k=q.k||"quran||"+q.id,on=!!DAY.c[k];return `<div class="qd"><button class="act ${on?"on":""}" data-a="act" data-k="${H(k)}"><i>${on?"✓":""}</i><span>${H(q.t)}</span></button><a class="yt" href="#quran/${q.surah}">Why</a></div>`}).join("")}
   <div class="h2">Khatm (whole Quran) · ${done} of 30 paras${QR.khatm?` · ${QR.khatm} completed before`:""}</div>
   <div class="card" style="margin-top:0">
    <div class="bar"><i style="width:${Math.round(done/30*100)}%"></i></div>
@@ -181,6 +201,32 @@ function quranView(sub){
   <div class="h2">What to read and when</div>
   ${SURAHS.map(s=>`<a class="sr" href="#quran/${s.id}"><div class="ar arname" lang="ar">${H(s.ar)}</div><div><b>${H(s.t)}</b><span>${H(s.when)}</span></div>${gradeBadge(s.g)}</a>`).join("")}
   <p class="foot">Grades: Quran and Sahih are certain. Hasan is good and reliable. Weak means the special reward is not proven, but reading the Quran is always good.</p>`;
+}
+function hifzView(){
+  const p=hz();
+  const all=`<div class="h2">All ${p.total} surahs · ${p.learned} learned</div>
+  <div class="hl">${HIFZ.map((h,i)=>{const on=!!p.st.done[h.n],c=!!p.cur&&p.cur.n===h.n;return `<button class="hz ${on?"on":""} ${c?"c":""}" data-a="hzt" data-n="${H(h.n)}" aria-pressed="${on}"><i aria-hidden="true">${on?"✓":i+1}</i><span>${H(h.t)}${c?" · learning now":""}</span><span class="arj" lang="ar">${H(h.ar)}</span></button>`}).join("")}</div>
+  <p class="src">Already know some? Tap them to mark them learned and the next one comes up. Tap again to learn it again.</p>`;
+  if(!p.cur)return `<div class="card fin"><div class="ar" lang="ar">مَا شَاءَ اللّٰهُ</div><p><b>All ${p.total} learned.</b> Keep them fresh: recite a different one in each prayer.</p></div>${all}`;
+  const c=p.cur;
+  return `<section class="card">
+   <div class="bd" style="justify-content:center"><span class="b core">Surah ${p.idx+1} of ${p.total}</span><span class="b n">Day ${p.day}</span><span class="b n">Quran ${H(c.n)}</span></div>
+   <div class="ar" lang="ar" style="font-size:calc(var(--ar) + 4px);line-height:1.7">${H(c.ar)}</div>
+   <div class="ct" style="text-align:center;margin-top:0">${H(c.t)}</div>
+   ${p.missed?`<div class="note">Not practised yesterday. It is still here, so just carry on today. No need to start again.</div>`:""}
+   <details class="tip"><summary>How to learn it (10 minutes a day)</summary><ol>
+    <li>Listen to it 3 times while reading along.</li>
+    <li>Take one line. Read it 5 times, then say it without looking.</li>
+    <li>Add the next line and say both together. Keep going to the end.</li>
+    <li>Say the whole surah from memory once, then recite it in a sunnah prayer today.</li>
+    <li>Turn on Practice mode in Settings to blur the reading and meaning while you test yourself.</li></ol></details>
+   ${phrases(c.ph)}
+   <div class="row"><button class="tap ${p.practised?"d":""}" data-a="hzp" aria-pressed="${p.practised}"><b style="font-size:20px">${p.practised?"✓ ":""}I practised today</b><span>${p.practised?"Done for today":"Not done today? It stays for tomorrow"}</span></button></div>
+   <div class="row"><button class="sm" style="flex:1;min-height:48px" data-a="hzl">I know it by heart · next surah →</button></div>
+   <div class="links">${ytLink("surah "+c.t+" recitation slow")}<a class="yt" target="_blank" rel="noopener" href="${quranLink(c.n)}">📖 Read on quran.com</a></div>
+  </section>
+  <div class="tip"><b>In your prayer:</b> in the first two rakat, after Al-Fatiha, recite a surah you know. The Prophet ﷺ recited Al-Fatiha and a surah in each of the first two rakat of Dhuhr (Bukhari 776). Use the one you are learning in your sunnah prayers so it sticks.</div>
+  ${all}`;
 }
 function surahView(s){
   const ph=s.ph||(s.ref?D[s.ref].ph:s.refs?s.refs.map(r=>D[r].ph.trim()).join("\n"):"");
@@ -250,14 +296,14 @@ const TABS=[["home","🏠","Today"],["duas","🤲","Duas"],["quran","📖","Qura
 const TITLES={duas:"Duas",quran:"Quran",cal:"Islamic calendar",learn:"Learn"};
 const isR=r=>Object.hasOwn(R,r);
 function parse(){const h=location.hash.slice(1)||"home";const [main,sub]=h.split("/");const [r,f]=main.split("-");return{h,main,sub,r,f}}
-function parentOf(p){if(isR(p.r))return p.f?"#"+p.r:"#home";if(p.sub)return "#"+p.main;return "#home"}
+function parentOf(p){if(isR(p.r))return p.f?"#"+p.r+(p.sub?"/"+p.sub:""):"#home";if(p.sub)return "#"+p.main;return "#home"}
 function topBar(p){
   const set=`<button class="ib" data-a="settings" aria-label="Settings">⚙️</button>`;
   if(isR(p.r))return `<button class="ib" data-a="back" aria-label="Back">←</button><h1>${R[p.r].ic} ${R[p.r].t}${p.f?" · Focus":""}<small>${R[p.r].when}</small></h1>${set}`;
   if(Object.hasOwn(TITLES,p.main)){
     let t=TITLES[p.main],s="";
     if(p.main==="duas"&&p.sub){const c=DUA_CATS.find(c=>c.id===p.sub);if(c){t=c.ic+" "+c.t;s="Duas"}}
-    if(p.main==="quran"&&p.sub){const x=SURAHS.find(x=>x.id===p.sub);if(x){t=x.t;s="Quran"}}
+    if(p.main==="quran"&&p.sub){const x=SURAHS.find(x=>x.id===p.sub);if(x){t=x.t;s="Quran"}if(p.sub==="hifz"){t="Learn a surah";s="For your prayers · one at a time"}}
     if(p.main==="learn")s=p.sub==="kids"?"Teach your kids":"Hadith for daily life";
     if(p.main==="cal")s=hijriText(hijriToday());
     return `${p.sub?`<button class="ib" data-a="back" aria-label="Back">←</button>`:""}<h1>${H(t)}<small>${H(s)}</small></h1>${set}`;
@@ -312,9 +358,9 @@ async function share(h){
 document.addEventListener("click",e=>{
   const ph=e.target.closest(".ph");if(ph&&CFG.prac&&!e.target.closest("button,a")){ph.classList.toggle("rv");return}
   const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;const p=parse(),r=p.r,f=p.f;
-  if(DAY.d!==today()){fresh();render(true);if(["tap","undo","reset","act","resetall"].includes(a))return} // midnight passed: start the new day first
+  if(DAY.d!==today()){fresh();render(true);if(["tap","undo","reset","act","resetall","hzp","qpg"].includes(a))return} // midnight passed: start the new day first
   if(a==="tap"){const k=b.dataset.k,n=+b.dataset.n,v=DAY.c[k]||0;if(v<n){DAY.c[k]=v+1;persist();const fin=v+1>=n;vib(fin?[40,60,40]:12);render(true);
-      if(fin&&f==="focus"){const l=list(r,SLOT).filter(x=>!x.act);if(FI<l.length-1)setTimeout(()=>{if(location.hash.slice(1)===r+"-focus"){FI++;render();scrollTo(0,0)}},550)}}return}
+      if(fin&&f==="focus"){const l=list(r,SLOT).filter(x=>!x.act);if(FI<l.length-1)setTimeout(()=>{{const q=parse();if(q.r===r&&q.f==="focus"){FI++;render();scrollTo(0,0)}}},550)}}return}
   if(a==="undo"){const k=b.dataset.k;if((DAY.c[k]||0)>0){DAY.c[k]--;persist();render(true)}return}
   if(a==="reset"){delete DAY.c[b.dataset.k];persist();render(true);return}
   if(a==="act"){const k=b.dataset.k;if(DAY.c[k])delete DAY.c[k];else{DAY.c[k]=1;vib(15)}persist();render(true);return}
@@ -328,8 +374,11 @@ document.addEventListener("click",e=>{
   if(a==="closeset"){closeSheet();return}
   if(a==="resettoday"){if(b.dataset.c){DAY={d:today(),c:{}};persist();closeSheet()}else{b.dataset.c=1;b.textContent="Tap again to confirm"}return}
   if(a==="resetmem"){if(b.dataset.c){MEM={};sv("ad3:mem",MEM);b.textContent="Cleared"}else{b.dataset.c=1;b.textContent="Tap again to confirm"}return}
-  if(a==="qpg"){const v=Math.max(0,(QR.log[today()]||0)+(+b.dataset.d));if(v)QR.log[today()]=v;else delete QR.log[today()];saveQ();vib(12);render(true);return}
-  if(a==="qgoal"){CFG.qgoal=pick(+b.dataset.n,GOALS,4);sv("ad3:cfg",CFG);render(true);return}
+  if(a==="qpg"){const v=Math.max(0,(QR.log[today()]||0)+(+b.dataset.d));if(v)QR.log[today()]=v;else delete QR.log[today()];saveQ();persist();vib(12);render(true);return}
+  if(a==="hzp"){hz();const d=today();if(HZ.log[d])delete HZ.log[d];else{HZ.log[d]=1;vib(15)}sv("ad3:hifz",HZ);persist();render(true);return}
+  if(a==="hzl"){if(!b.dataset.c){b.dataset.c=1;b.textContent="Sure? Tap again to move to the next surah";return}const q=hz();if(q.cur){HZ.done[q.cur.n]=1;sv("ad3:hifz",HZ);vib([40,60,40])}persist();render();scrollTo(0,0);return}
+  if(a==="hzt"){hz();const n=b.dataset.n;if(!HIFZ.some(h=>h.n===n))return;if(HZ.done[n])delete HZ.done[n];else HZ.done[n]=1;sv("ad3:hifz",HZ);persist();render(true);return}
+  if(a==="qgoal"){CFG.qgoal=pick(+b.dataset.n,GOALS,4);sv("ad3:cfg",CFG);persist();render(true);return}
   if(a==="juz"){const n=b.dataset.n;if(QR.juz[n])delete QR.juz[n];else{QR.juz[n]=1;vib(15)}saveQ();render(true);return}
   if(a==="khatm"){QR.khatm=(QR.khatm||0)+1;QR.juz={};saveQ();render(true);return}
   if(a==="hadj"){CFG.hadj=pick(+b.dataset.n,ADJ,0);sv("ad3:cfg",CFG);render(true);return}
@@ -344,17 +393,18 @@ document.addEventListener("input",e=>{const i=e.target.dataset&&e.target.dataset
   else if(i==="theme")CFG.theme=pick(e.target.value,THEMES,"auto");
   else if(e.target.type==="checkbox")CFG[i]=e.target.checked;
   else return;
-  applyCfg();sv("ad3:cfg",CFG)});
+  applyCfg();sv("ad3:cfg",CFG);if(i==="core")persist()});
 document.addEventListener("keydown",e=>{
   if(!$("#sheet").hidden){if(e.key==="Escape")closeSheet();return}
   const ph=e.target.closest&&e.target.closest(".ph");if(ph&&CFG.prac&&(e.key==="Enter"||e.key===" ")){e.preventDefault();ph.classList.toggle("rv");return}
   const {f}=parse();if(f==="focus"){if(e.key==="ArrowRight"){FI++;render()}if(e.key==="ArrowLeft"){FI=Math.max(0,FI-1);render()}}});
+function pickSlot(){const p=parse();if(p.r!=="pray")return;if(SLOTS.includes(p.sub))SLOT=p.sub;else{const i=tally().pray.findIndex(x=>!x.full);SLOT=SLOTS[i<0?0:i]}}
 let PREV="",CUR=location.hash.slice(1);
-window.addEventListener("hashchange",()=>{PREV=CUR;CUR=location.hash.slice(1);FI=0;$("#sheet").hidden=true;render();scrollTo(0,0);keepAwake()});
+window.addEventListener("hashchange",()=>{PREV=CUR;CUR=location.hash.slice(1);FI=0;pickSlot();$("#sheet").hidden=true;render();scrollTo(0,0);keepAwake()});
 let WL=null;
-async function keepAwake(){try{if(location.hash.endsWith("-focus")&&navigator.wakeLock&&!WL){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>{WL=null})}else if(!location.hash.endsWith("-focus")&&WL){await WL.release();WL=null}}catch(e){WL=null}}
+async function keepAwake(){const fm=parse().f==="focus";try{if(fm&&navigator.wakeLock&&!WL){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>{WL=null})}else if(!fm&&WL){await WL.release();WL=null}}catch(e){WL=null}}
 // A new day while the app sat open in the background: refresh counts and dates.
 // Coming back to the app: the screen lock was released by Android, ask again.
 document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(DAY.d!==today())render();keepAwake()});
-render();keepAwake();
+pickSlot();render();keepAwake();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});

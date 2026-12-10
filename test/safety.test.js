@@ -26,7 +26,7 @@ test("service worker only manages its own caches and lists real files", () => {
   assert.match(sw, /startsWith\("daily-dua-"\)/, "activate only deletes daily-dua caches");
   const files = [...sw.match(/const FILES = \[([\s\S]*?)\]/)[1].matchAll(/"\.\/([^"]*)"/g)].map((m) => m[1]);
   for (const f of files) assert.ok(f === "" || existsSync(join(root, f)), "exists: " + f);
-  for (const f of ["index.html", "css/app.css", "js/app.js", "js/data.js", "js/library.js", "js/hijri.js", "manifest.webmanifest"])
+  for (const f of ["index.html", "css/app.css", "manifest.webmanifest", ...js.map(([f]) => "js/" + f)])
     assert.ok(files.includes(f), "cached: " + f);
 });
 
