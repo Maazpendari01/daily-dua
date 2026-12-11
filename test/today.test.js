@@ -35,11 +35,11 @@ test("Quran tab reuses the routine tick instead of a second checkbox", () => {
 test("empty day: totals for tasks and dhikr", () => {
   const t = dayTally(R, D, {});
   assert.equal(t.done, 0);
-  assert.equal(t.total, 5 + 5); // morning, day, evening, sleep, father + 5 prayers
+  assert.equal(t.total, 6 + 5); // morning, shop, day, evening, sleep, father + 5 prayers
   const by = Object.fromEntries(t.rows.map((x) => [x.r, x.dt]));
-  assert.deepEqual(by, { morning: 237, day: 336, evening: 136, sleep: 110, father: 7 });
+  assert.deepEqual(by, { morning: 237, shop: 6, day: 336, evening: 136, sleep: 110, father: 7 });
   assert.deepEqual(t.pray.map((x) => x.dt), [116, 110, 110, 116, 110]);
-  assert.equal(t.dt, 237 + 336 + 136 + 110 + 7 + 562);
+  assert.equal(t.dt, 237 + 6 + 336 + 136 + 110 + 7 + 562);
   assert.equal(t.dz, 0);
 });
 
@@ -57,11 +57,11 @@ test("counting: a finished prayer counts once, extra taps are capped", () => {
 
 test("everything done: all tasks and all dhikr", () => {
   const c = {};
-  for (const r of ["morning", "day", "evening", "sleep", "father"]) for (const x of items(R, r, "")) c[key(r, "", x.id)] = x.n;
+  for (const r of ["morning", "shop", "day", "evening", "sleep", "father"]) for (const x of items(R, r, "")) c[key(r, "", x.id)] = x.n;
   for (const s of SLOTS) for (const x of items(R, "pray", s)) c[key("pray", s, x.id)] = x.n;
   const t = dayTally(R, D, c, {}, [{ id: "quran", pct: 1, full: true }]);
   assert.equal(t.done, t.total);
-  assert.equal(t.total, 11);
+  assert.equal(t.total, 12);
   assert.equal(t.dz, t.dt);
   assert.equal(t.pct, 1);
 });

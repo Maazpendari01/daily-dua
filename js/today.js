@@ -1,7 +1,7 @@
 /* Pure logic for the Today checklist and the surah-learning plan. No screen, no storage: unit-tested. */
 export const SLOTS = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
 // The daily lists, in the order of the day. After-prayer is counted on its own, once per prayer.
-export const DAILY = ["morning", "day", "evening", "sleep", "father"];
+export const DAILY = ["morning", "shop", "day", "evening", "sleep", "father"];
 
 export const key = (r, slot, id) => r + "|" + (r === "pray" ? slot : "") + "|" + id;
 
@@ -48,6 +48,15 @@ export function dayTally(R, D, c, o = {}, extra = []) {
     dz: sum("dz"), dt: sum("dt"),
     pct: all.length ? all.reduce((s, x) => s + x.pct, 0) / all.length : 0,
   };
+}
+
+/* ---------- free tasbih counter: n = this round, total = today ---------- */
+export const TASBIH_GOALS = [33, 100, 1000];
+export function tasbih(raw, today) {
+  const o = obj(raw);
+  const goal = TASBIH_GOALS.includes(o.goal) ? o.goal : 33;
+  if (o.d !== today) return { d: today, n: 0, goal, total: 0 };
+  return { d: today, n: Math.min(num(o.n), goal - 1), goal, total: num(o.total) };
 }
 
 /* ---------- surah to learn: one at a time, it stays until you mark it learned ---------- */

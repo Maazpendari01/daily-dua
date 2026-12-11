@@ -12,6 +12,7 @@ export const DUA_CATS = [
   { id: "forgive", ic: "💧", t: "Forgiveness", sub: "Istighfar and tawbah, Laylat al-Qadr" },
   { id: "family", ic: "👨‍👩‍👧", t: "Parents and children", sub: "For parents, for good children, protecting kids" },
   { id: "learn", ic: "📖", t: "Knowledge and guidance", sub: "Learning, decisions (istikhara), firm faith" },
+  { id: "work", ic: "🍲", t: "Business and provision", sub: "Halal income, barakah, your shop and customers" },
   { id: "manners", ic: "🤝", t: "Manners and moments", sub: "Salam, sneezing, anger, thanks, iftar, new moon" },
 ];
 
@@ -49,10 +50,19 @@ export const DUAS = [
 اللّٰهُمَّ أَطْعِمْ مَنْ أَطْعَمَنِي | Allahumma at'im man at'amani | O Allah, feed the one who fed me
 وَاسْقِ مَنْ سَقَانِي | wasqi man saqani | and give drink to the one who gave me drink` },
 
+  // ---------- business and provision ----------
+  { id: "w_kifaya", cat: "work", t: "Halal provision that is enough", ref: "kifaya", s: "Tirmidhi 3563", g: "Hasan" },
+  { id: "w_musa", cat: "work", t: "Dua of Prophet Musa for provision", ref: "musa", s: "Quran 28:24", g: "Quran" },
+  { id: "w_taqwa", cat: "work", t: "Provision from where you do not expect", ref: "taqwa", s: "Quran 65:2-3", g: "Quran" },
+  { id: "w_nuh", cat: "work", t: "Istighfar brings provision", ref: "nuh", s: "Quran 71:10-12", g: "Quran" },
+  { id: "w_shukr", cat: "work", t: "Be grateful and Allah gives more", ref: "shukr", s: "Quran 14:7", g: "Quran" },
+  { id: "w_debt", cat: "work", t: "Worry and debt", ref: "ham", s: "Bukhari 6369", g: "Sahih" },
+  { id: "w_guest", cat: "work", t: "The guest's dua for the host (for your customers)", s: "Muslim 2042", g: "Sahih", ph: `
+اللّٰهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ | Allahumma barik lahum fima razaqtahum | O Allah, bless them in what You have provided for them
+وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ | waghfir lahum warhamhum | and forgive them and have mercy on them`, note: "The Prophet ﷺ said this after eating at a family's home. Say it for anyone who feeds you. You may display it so people who eat at your shop can make this dua for you." },
+
   // ---------- home and travel ----------
-  { id: "h_leave", cat: "home", t: "Leaving the house", s: "Abu Dawud 5095, Tirmidhi 3426", g: "Sahih", ph: `
-بِسْمِ اللّٰهِ تَوَكَّلْتُ عَلَى اللّٰهِ | Bismillahi tawakkaltu 'alallah | In the name of Allah, I put my trust in Allah
-لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ | la hawla wa la quwwata illa billah | there is no power and no strength except with Allah`, note: "It is said to him: you are guided, provided for and protected, and Satan turns away from him." },
+  { id: "h_leave", cat: "home", t: "Leaving the house", ref: "leave", s: "Abu Dawud 5095, Tirmidhi 3426", g: "Sahih" },
   { id: "h_enter", cat: "home", t: "Entering the house", s: "Muslim 2018 · salam: Quran 24:61", g: "Sahih", ph: `
 بِسْمِ اللّٰهِ | Bismillah | In the name of Allah`, note: "When a person mentions Allah on entering and at the meal, Satan says to his companions: no place to stay and no dinner for you. Then greet your family with salam." },
   { id: "h_ride", cat: "home", t: "Riding a vehicle or starting a journey", s: "Quran 43:13-14 · Abu Dawud 2602, Muslim 1342", g: "Quran", ph: `
@@ -188,6 +198,34 @@ export const DUAS = [
 
 // Short hadith for daily life. ar = the Prophet's ﷺ words (the key sentence), do = how to live it today.
 export const HADITH = [
+  { id: "feed", topic: "Business", g: "Sahih", s: "Bukhari 12, Muslim 39",
+    ar: "أَيُّ الْإِسْلَامِ خَيْرٌ؟ قَالَ: تُطْعِمُ الطَّعَامَ، وَتَقْرَأُ السَّلَامَ عَلَىٰ مَنْ عَرَفْتَ وَمَنْ لَمْ تَعْرِفْ", ro: "Ayyul Islami khayr? Qal: tut'imut ta'am, wa taqra'us salama 'ala man 'arafta wa man lam ta'rif",
+    en: "Which deed in Islam is best? He said: Feeding people, and greeting with salam those you know and those you do not know.",
+    do: "Your work is feeding people. Intend it for Allah, and greet every customer with salam." },
+  { id: "honest", topic: "Business", g: "Sahih", s: "Bukhari 2079, Muslim 1532",
+    ar: "فَإِنْ صَدَقَا وَبَيَّنَا بُورِكَ لَهُمَا فِي بَيْعِهِمَا، وَإِنْ كَتَمَا وَكَذَبَا مُحِقَتْ بَرَكَةُ بَيْعِهِمَا", ro: "Fa in sadaqa wa bayyana burika lahuma fi bay'ihima, wa in katama wa kadhaba muhiqat barakatu bay'ihima",
+    en: "If the buyer and seller are truthful and make things clear, their deal is blessed. If they hide things and lie, the barakah of their deal is wiped out.",
+    do: "Never hide a fault: yesterday's food is not sold as fresh, the price on the board is the real price, the portion is full." },
+  { id: "samh", topic: "Business", g: "Sahih", s: "Bukhari 2076",
+    ar: "رَحِمَ اللّٰهُ رَجُلًا سَمْحًا إِذَا بَاعَ، وَإِذَا اشْتَرَىٰ، وَإِذَا اقْتَضَىٰ", ro: "Rahimallahu rajulan samhan idha ba', wa idhashtara, wa idhaqtada",
+    en: "May Allah have mercy on a man who is easy-going when he sells, when he buys and when he asks for what he is owed.",
+    do: "Be gentle with customers, suppliers and anyone who owes you money." },
+  { id: "sadaqa", topic: "Business", g: "Sahih", s: "Muslim 2588",
+    ar: "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ", ro: "Ma naqasat sadaqatun min mal",
+    en: "Charity never decreases wealth.",
+    do: "Give one plate today to someone who cannot pay." },
+  { id: "share", topic: "Business", g: "Sahih", s: "Bukhari 5392",
+    ar: "طَعَامُ الِاثْنَيْنِ كَافِي الثَّلَاثَةِ، وَطَعَامُ الثَّلَاثَةِ كَافِي الْأَرْبَعَةِ", ro: "Ta'amul ithnayni kafith thalathah, wa ta'amuth thalathati kafil arba'ah",
+    en: "Food for two is enough for three, and food for three is enough for four.",
+    do: "Share food generously. Barakah is in sharing, not in holding back." },
+  { id: "birds", topic: "Business", g: "Sahih", s: "Tirmidhi 2344 (hasan sahih) · similar in Ibn Majah 4164",
+    ar: "لَوْ أَنَّكُمْ تَوَكَّلْتُمْ عَلَى اللّٰهِ حَقَّ تَوَكُّلِهِ لَرَزَقَكُمْ كَمَا يَرْزُقُ الطَّيْرَ، تَغْدُو خِمَاصًا وَتَرُوحُ بِطَانًا", ro: "Law annakum tawakkaltum 'alallahi haqqa tawakkulihi larazaqakum kama yarzuqut tayr, taghdu khimasan wa taruhu bitana",
+    en: "If you relied on Allah as He truly deserves, He would provide for you as He provides for the birds: they go out hungry in the morning and come back full in the evening.",
+    do: "The birds still leave the nest every morning. Open on time, work well, then leave the result to Allah." },
+  { id: "middle", topic: "Business", g: "Sahih", s: "Tirmidhi 1805 (hasan sahih), Ibn Majah 3277",
+    ar: "الْبَرَكَةُ تَنْزِلُ وَسَطَ الطَّعَامِ، فَكُلُوا مِنْ حَافَتَيْهِ وَلَا تَأْكُلُوا مِنْ وَسَطِهِ", ro: "Al-barakatu tanzilu wasatat ta'am, fakulu min hafatayhi wa la ta'kulu min wasatih",
+    en: "Barakah comes down in the middle of the food, so eat from its sides and not from its middle.",
+    do: "When a dish of biryani or gheema is shared, start from the edge, not the middle. Teach it to your staff and family." },
   { id: "niyyah", topic: "Intention", g: "Sahih", s: "Bukhari 1, Muslim 1907",
     ar: "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَىٰ", ro: "Innamal a'malu bin niyyat, wa innama li kullimri'in ma nawa",
     en: "Actions are judged only by intentions, and every person gets only what they intended.",

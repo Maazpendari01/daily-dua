@@ -1,0 +1,149 @@
+{
+ "source": "api.aladhan.com, method 1 (Karachi, Fajr and Isha 18 degrees), school 1 (Hanafi Asr), Asia/Kolkata. Used only to check js/times.js.",
+ "cases": [
+  {
+   "city": "del",
+   "date": "11-12-2026",
+   "lat": 28.6139,
+   "lng": 77.209,
+   "method": "University of Islamic Sciences, Karachi",
+   "school": "HANAFI",
+   "t": {
+    "fajr": "05:39",
+    "sunrise": "07:03",
+    "dhuhr": "12:14",
+    "asr": "15:49",
+    "maghrib": "17:25",
+    "isha": "18:49"
+   }
+  },
+  {
+   "city": "del",
+   "date": "21-03-2026",
+   "lat": 28.6139,
+   "lng": 77.209,
+   "method": "University of Islamic Sciences, Karachi",
+   "school": "HANAFI",
+   "t": {
+    "fajr": "05:06",
+    "sunrise": "06:24",
+    "dhuhr": "12:28",
+    "asr": "16:50",
+    "maghrib": "18:33",
+    "isha": "19:52"
+   }
+  },
+  {
+   "city": "del",
+   "date": "21-06-2026",
+   "lat": 28.6139,
+   "lng": 77.209,
+   "method": "University of Islamic Sciences, Karachi",
+   "school": "HANAFI",
+   "t": {
+    "fajr": "03:50",
+    "sunrise": "05:24",
+    "dhuhr": "12:23",
+    "asr": "17:13",
+    "maghrib": "19:22",
+    "isha": "20:56"
+   }
+  },
+  {
+   "city": "hyd",
+   "date": "11-12-2026",
+   "lat": 17.385,
+   "lng": 78.4867,
+   "method": "University of Islamic Sciences, Karachi",
+   "school": "HANAFI",
+   "t": {
+    "fajr": "05:18",
+    "sunrise": "06:36",
+    "dhuhr": "12:09",
+    "asr": "16:07",
+    "maghrib": "17:43",
+    "isha": "19:00"
+   }
+  },
+  {
+   "city": "hyd",
+   "date": "21-03-2026",
+   "lat": 17.385,
+   "lng": 78.4867,
+   "method": "University of Islamic Sciences, Karachi",
+   "school": "HANAFI",
+   "t": {
+    "fajr": "05:08",
+    "sunrise": "06:20",
+    "dhuhr": "12:23",
+    "asr": "16:45",
+    "maghrib": "18:27",
+    "isha": "19:39"
+   }
+  },
+  {
+   "city": "hyd",
+   "date": "21-06-2026",
+   "lat": 17.385,
+   "lng": 78.4867,
+   "method": "University of Islamic Sciences, Karachi",
+   "school": "HANAFI",
+   "t": {
+    "fajr": "04:21",
+    "sunrise": "05:43",
+    "dhuhr": "12:18",
+    "asr": "16:55",
+    "maghrib": "18:53",
+    "isha": "20:15"
+   }
+  },
+  {
+   "city": "mum",
+   "date": "11-12-2026",
+   "lat": 19.076,
+   "lng": 72.8777,
+   "method": "University of Islamic Sciences, Karachi",
+   "school": "HANAFI",
+   "t": {
+    "fajr": "05:43",
+    "sunrise": "07:01",
+    "dhuhr": "12:32",
+    "asr": "16:26",
+    "maghrib": "18:02",
+    "isha": "19:20"
+   }
+  },
+  {
+   "city": "mum",
+   "date": "21-03-2026",
+   "lat": 19.076,
+   "lng": 72.8777,
+   "method": "University of Islamic Sciences, Karachi",
+   "school": "HANAFI",
+   "t": {
+    "fajr": "05:29",
+    "sunrise": "06:42",
+    "dhuhr": "12:46",
+    "asr": "17:08",
+    "maghrib": "18:50",
+    "isha": "20:03"
+   }
+  },
+  {
+   "city": "mum",
+   "date": "21-06-2026",
+   "lat": 19.076,
+   "lng": 72.8777,
+   "method": "University of Islamic Sciences, Karachi",
+   "school": "HANAFI",
+   "t": {
+    "fajr": "04:39",
+    "sunrise": "06:02",
+    "dhuhr": "12:40",
+    "asr": "17:18",
+    "maghrib": "19:19",
+    "isha": "20:42"
+   }
+  }
+ ]
+}
