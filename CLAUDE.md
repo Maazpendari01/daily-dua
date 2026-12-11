@@ -1,6 +1,6 @@
 # Daily Dua
 
-Islamic learning and routine app: a Today checklist (tasks done and dhikr said vs the daily target, after-prayer counted separately per prayer), morning/evening/prayer/sleep adhkar with counters, a learn-a-surah plan (one short surah at a time, carried over until learned), a dua library, short hadith for daily life, a Quran plan (daily pages, 30-para khatm tracker, what to read when), a Hijri calendar with upcoming events and preparation tips, and "teach your kids" cards.
+Islamic learning and routine app: a Today checklist (tasks done and dhikr said vs the daily target, after-prayer counted separately per prayer), morning/evening/prayer/sleep adhkar with counters, a learn-a-surah plan (one short surah at a time, carried over until learned), a Shop opening routine for the owner's restaurant (7 am to 1 pm), a free tasbih counter, a My day timetable with offline prayer times, a dua library, short hadith for daily life, a Quran plan (daily pages, 30-para khatm tracker, what to read when), a Hijri calendar with upcoming events and preparation tips, and "teach your kids" cards.
 Installable PWA for an Android phone (Chrome). Live at https://maazpendari01.github.io/daily-dua/ (GitHub Pages, public repo `Maazpendari01/daily-dua`, branch `main`, root folder).
 
 ## Stack
@@ -10,6 +10,7 @@ Plain HTML, CSS and ES modules. No build step, no npm dependencies. Node 20+ onl
 - `js/data.js` the original adhkar and routines (each phrase line: `Arabic | reading | meaning`)
 - `js/library.js` duas, hadith, Quran guide, para names, kids cards
 - `js/today.js` the Today checklist totals and the surah plan. Pure, unit-tested.
+- `js/times.js` prayer times (Karachi 18 degrees, Hanafi or Shafi'i Asr) and the My day timetable. Pure, tested against `test/fixtures/prayer-times.json`.
 - `js/hijri.js` Hijri date (Intl `islamic-umalqura`, offline) and the events list. Pure, unit-tested.
 - `sw.js` offline cache. Bump `VERSION` on every release; every `js/` file must be in `FILES` (tested).
 - `scripts/make-icons.js` draws `icons/*.png` (`npm run icons`)
@@ -22,7 +23,7 @@ Plain HTML, CSS and ES modules. No build step, no npm dependencies. Node 20+ onl
 ## Rules
 - Religious content: only Quran or well-known sahih/hasan hadith, each with its reference and grade. Weak narrations are labelled "Weak" with an honest note. Never invent or paraphrase a hadith as if quoted. Accuracy beats volume.
 - The money tracker app shares the origin `maazpendari01.github.io`. Storage keys here start with `ad3:` only. Never call `localStorage.clear()` or touch other keys. The service worker only deletes caches named `daily-dua-*`.
-- A dua is never counted twice: the through-the-day list shares nothing with after-prayer, and Quran-tab ticks that are also on a routine use that routine key (`k` in QURAN_DAILY). Tests enforce both.
+- A dua is never counted twice: the through-the-day list shares nothing with after-prayer, and Quran-tab ticks that are also on a routine use that routine key (`k` in QURAN_DAILY). Tests enforce both, and that the shop list repeats nothing from the other lists.
 - Quran text for the surah plan comes from Tanzil (`test/fixtures/tanzil.json`); the test compares every surah against it.
 - Escape everything put into HTML with `H()` in app.js.
 - Release: bump `VERSION` in sw.js, `npm test`, commit, `git push`.

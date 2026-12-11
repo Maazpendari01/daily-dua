@@ -1,9 +1,9 @@
 // Offline support. Bump VERSION whenever you upload changed files so phones pick them up.
 // Other apps live on the same website (maazpendari01.github.io), so this worker only ever
 // touches caches whose names start with "daily-dua-".
-const VERSION = "daily-dua-v2";
+const VERSION = "daily-dua-v3";
 const FONTS = "daily-dua-fonts";
-const FILES = ["./", "./index.html", "./css/app.css", "./js/app.js", "./js/data.js", "./js/library.js", "./js/hijri.js", "./js/today.js",
+const FILES = ["./", "./index.html", "./css/app.css", "./js/app.js", "./js/data.js", "./js/library.js", "./js/hijri.js", "./js/today.js", "./js/times.js",
   "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 const precache = () => caches.open(VERSION).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" }))));
 
