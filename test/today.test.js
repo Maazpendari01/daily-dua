@@ -37,9 +37,9 @@ test("empty day: totals for tasks and dhikr", () => {
   assert.equal(t.done, 0);
   assert.equal(t.total, 6 + 5); // morning, shop, day, evening, sleep, father + 5 prayers
   const by = Object.fromEntries(t.rows.map((x) => [x.r, x.dt]));
-  assert.deepEqual(by, { morning: 237, shop: 6, day: 336, evening: 136, sleep: 110, father: 7 });
+  assert.deepEqual(by, { morning: 237, shop: 7, day: 336, evening: 136, sleep: 110, father: 7 });
   assert.deepEqual(t.pray.map((x) => x.dt), [116, 110, 110, 116, 110]);
-  assert.equal(t.dt, 237 + 6 + 336 + 136 + 110 + 7 + 562);
+  assert.equal(t.dt, 237 + 7 + 336 + 136 + 110 + 7 + 562);
   assert.equal(t.dz, 0);
 });
 

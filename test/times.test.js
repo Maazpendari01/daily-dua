@@ -32,12 +32,14 @@ test("hm formats minutes as a 12-hour time", () => {
 
 const T = prayerTimes(2026, 12, 11, 17.385, 78.4867, 5.5, "hanafi");
 
-test("my day: in time order, every step links somewhere, shop duas before opening", () => {
+test("my day: in time order, every step links somewhere, shop duas in shop hours", () => {
   const p = dayPlan(T, { open: 420, close: 780, wd: 2 });
   for (let i = 1; i < p.length; i++) assert.ok(p[i].at >= p[i - 1].at, "sorted at " + p[i].t);
   for (const r of p) assert.ok(r.href.startsWith("#") && r.t && r.sub, r.t);
   const shop = p.find((r) => r.id === "shop");
-  assert.ok(shop.at < 420);
+  assert.ok(shop.at >= 420 && shop.to <= 780, "shop duas are during shop hours");
+  assert.match(shop.t, /shop/i);
+  assert.doesNotMatch(shop.t + shop.sub, /open/i, "the shop is already running: no 'opening'");
   const ev = p.find((r) => r.id === "evening");
   assert.ok(ev.at >= T.asr && ev.to <= T.maghrib);
   for (const s of ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]) assert.ok(p.some((r) => r.href === "#pray/" + s), s);
@@ -53,7 +55,7 @@ test("my day: Friday adds Al-Kahf and Jumuah, Thursday night reminds of Friday",
   assert.ok(thu.some((r) => r.id === "frinight"));
 });
 
-test("my day: shop opening is never before Fajr", () => {
+test("my day: shop duas are never before Fajr", () => {
   const p = dayPlan(T, { open: 240, close: 600, wd: 1 });
   assert.ok(p.find((r) => r.id === "shop").at >= T.fajr);
 });

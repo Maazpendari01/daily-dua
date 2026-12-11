@@ -9,8 +9,10 @@ const fx = JSON.parse(readFileSync(new URL("./fixtures/tanzil.json", import.meta
 const norm = (s) => s.replace(/﻿/g, "").replace(/[ً-ٰٟۖ-ۭـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/\s+/g, "");
 const arOf = (ph) => ph.trim().split("\n").map((l) => l.split(" | ")[0]).join(" ");
 
-test("shop opening list exists, is daily, and repeats nothing from the other lists", () => {
+test("at-my-shop list exists, is daily, and repeats nothing from the other lists", () => {
   assert.ok(R.shop, "R.shop");
+  assert.doesNotMatch(R.shop.t + R.shop.when, /open/i, "the shop is already running: not an opening");
+  assert.ok(items(R, "shop", "").some((x) => x.id === "quraysh"), "a surah to recite in the shop");
   assert.ok(DAILY.includes("shop"));
   const shop = items(R, "shop", "").filter((x) => !x.act).map((x) => x.id);
   assert.ok(shop.length >= 5, "at least 5 duas and verses");

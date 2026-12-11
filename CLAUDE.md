@@ -1,6 +1,6 @@
 # Daily Dua
 
-Islamic learning and routine app: a Today checklist (tasks done and dhikr said vs the daily target, after-prayer counted separately per prayer), morning/evening/prayer/sleep adhkar with counters, a learn-a-surah plan (one short surah at a time, carried over until learned), a Shop opening routine for the owner's restaurant (7 am to 1 pm), a free tasbih counter, a My day timetable with offline prayer times, a dua library, short hadith for daily life, a Quran plan (daily pages, 30-para khatm tracker, what to read when), a Hijri calendar with upcoming events and preparation tips, and "teach your kids" cards.
+Islamic learning and routine app: a Today checklist (tasks done and dhikr said vs the daily target, after-prayer counted separately per prayer), morning/evening/prayer/sleep adhkar with counters, a learn-a-surah plan (one short surah at a time, carried over until learned), an At my shop list (duas and a surah to recite in the owner's restaurant, 7 am to 1 pm), a free tasbih counter, a My day timetable with offline prayer times, a dua library, short hadith for daily life, a Quran plan (daily pages, 30-para khatm tracker, what to read when), a Hijri calendar with upcoming events and preparation tips, and "teach your kids" cards.
 Installable PWA for an Android phone (Chrome). Live at https://maazpendari01.github.io/daily-dua/ (GitHub Pages, public repo `Maazpendari01/daily-dua`, branch `main`, root folder).
 
 ## Stack

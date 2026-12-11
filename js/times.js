@@ -56,13 +56,13 @@ export const hm = (mins) => {
 // The day in order. t = prayerTimes(...); o = { open, close (minutes), wd (0 = Sunday ... 5 = Friday) }.
 export function dayPlan(t, o) {
   const fri = o.wd === 5, thu = o.wd === 4;
-  const open = Math.max(o.open, t.fajr + 30), close = Math.max(o.close, open + 60);
+  const open = Math.max(o.open, t.fajr + 45), close = Math.max(o.close, open + 60);
   const rows = [
     { id: "fajr", at: t.fajr, href: "#pray/Fajr", t: "Fajr prayer, then the after-prayer dhikr", sub: "The 3 Quls 3 times after Fajr" },
     { id: "morning", at: t.fajr + 15, to: t.sunrise, href: "#morning", t: "Morning adhkar", sub: "After Fajr, before sunrise if you can" },
     { id: "hifz", at: t.fajr + 30, href: "#quran/hifz", t: "Learn your surah (10 minutes)", sub: "The mind is fresh after Fajr" },
-    { id: "shop", at: open - 20, to: open, href: "#shop", t: "Shop opening duas and intention", sub: "On the way or before the shutter goes up" },
-    { id: "day", at: open, to: close, href: "#day", t: "While the shop is open", sub: "Istighfar, durood and La hawla on the tasbih while you work" },
+    { id: "shop", at: open, to: Math.min(open + 60, close), href: "#shop", t: "At the shop: duas and surah for barakah", sub: "Sit and recite them in the first hour" },
+    { id: "day", at: open + 1, to: close, href: "#day", t: "While the shop is open", sub: "Istighfar, durood and La hawla on the tasbih while you work" },
     { id: "dhuhr", at: t.dhuhr, href: "#pray/Dhuhr", t: fri ? "Jumu'ah prayer, then the after-prayer dhikr" : "Dhuhr prayer, then the after-prayer dhikr", sub: fri ? "Go early, extra durood today" : "Ayat al-Kursi and 33 + 33 + 34" },
     { id: "quran", at: Math.min(close + 30, t.isha + 60), href: "#quran", t: "Quran reading (your daily pages)", sub: "A quiet time after the shop closes" },
     { id: "asr", at: t.asr, href: "#pray/Asr", t: "Asr prayer, then the after-prayer dhikr", sub: "Ayat al-Kursi and 33 + 33 + 34" },

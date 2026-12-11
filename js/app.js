@@ -92,6 +92,8 @@ function shopExtra(){
   const g=DUAS.find(d=>d.id==="w_guest");
   return `<div class="h2">For your customers</div>${g?duaCard(g):""}
   <div class="h2">Barakah in your business</div>${HADITH.filter(h=>h.topic==="Business").map(h=>hadithCard(h)).join("")}
+  <div class="h2">Another surah people read for provision</div>
+  ${SURAHS.filter(x=>x.id==="waqiah").map(x=>`<a class="sr" href="#quran/${x.id}"><div class="ar arname" lang="ar">${H(x.ar)}</div><div><b>${H(x.t)}</b><span>The hadith promising provision is weak, so do not rely on it as a promise. Reading any surah is rewarded. Tap for the honest note.</span></div>${gradeBadge(x.g)}</a>`).join("")}
   <div class="tip">More duas for provision and debt: Duas → Business and provision.</div>`;
 }
 function routineView(r){
@@ -140,7 +142,7 @@ function homeView(){
   <a class="now" href="#${nr}"><span class="big">${def.ic}</span><div><b>Now: ${def.t}</b><span>${def.when}</span></div><span class="go">Start</span></a>
   <div class="quick">
    <a class="qb" href="#plan"><span>🕒</span><b>My day</b><small>${(()=>{const P=todayPlan();return P?(P.next?"Next "+hm(P.next.at):"All done ✓"):"Set your city"})()}</small></a>
-   <a class="qb ${sh&&sh.full?"on":""}" href="#shop"><span>🍲</span><b>Shop opening</b><small>${sh?(sh.full?"✓ Done":sh.done+" of "+sh.items):""}</small></a>
+   <a class="qb ${sh&&sh.full?"on":""}" href="#shop"><span>🍲</span><b>At my shop</b><small>${sh?(sh.full?"✓ Done":sh.done+" of "+sh.items):""}</small></a>
    <a class="qb" href="#tasbih"><span>📿</span><b>Tasbih</b><small>${fmt(tbx.total)} today</small></a>
   </div>
   <section class="card tl" aria-label="Today's list">
@@ -186,8 +188,8 @@ function planView(){
   const setup=`<details class="tip" ${L?"":"open"}><summary>${L?"Change city, Asr or shop hours":"Choose your city for exact times"}</summary>
    <div class="seg wrap" style="margin-top:8px">${CITIES.map((c,i)=>`<button class="chip ${L&&L.name===c[0]?"on":""}" data-a="city" data-n="${i}">${c[0]}</button>`).join("")}<button class="chip ${L&&L.name==="My location"?"on":""}" data-a="geo">📍 Use my location</button></div>
    <div class="set"><div>Asr time<small>Most masjids in India follow Hanafi</small></div><select data-i="asr" aria-label="Asr time"><option value="hanafi" ${CFG.asr==="hanafi"?"selected":""}>Hanafi</option><option value="shafi" ${CFG.asr==="shafi"?"selected":""}>Shafi'i</option></select></div>
-   <div class="set"><div>Shop opens</div><select data-i="open" aria-label="Shop opens">${hrs(OPENS,CFG.open)}</select></div>
-   <div class="set"><div>Shop closes</div><select data-i="close" aria-label="Shop closes">${hrs(CLOSES,CFG.close)}</select></div>
+   <div class="set"><div>Shop hours from</div><select data-i="open" aria-label="Shop hours from">${hrs(OPENS,CFG.open)}</select></div>
+   <div class="set"><div>Shop hours until</div><select data-i="close" aria-label="Shop hours until">${hrs(CLOSES,CFG.close)}</select></div>
    <p class="src">Prayer times are worked out on your phone (Karachi method, 18 degrees). Your location never leaves the phone. Pray with your masjid: its jamaat is usually a little after these start times.</p></details>`;
   if(!P)return `<p class="lead">Pick your city once. Then this page shows every prayer time and exactly when to do each list of duas, from Fajr to sleep.</p>${setup}`;
   const {t,rows,st,next}=P;

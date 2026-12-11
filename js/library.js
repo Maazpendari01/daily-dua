@@ -519,10 +519,10 @@ const NEW_SURAHS = [
 تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ | tarmihim bihijaratim min sijjil | striking them with stones of baked clay,
 فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ | faja'alahum ka'asfim ma'kul | and left them like chewed-up straw.` },
   { n: "106", t: "Quraysh", ar: "قُرَيْش", ph: `
-لِإِيلَافِ قُرَيْشٍ | Li ilafi Quraysh | For the safety of Quraysh:
-إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ | ilafihim rihlatash shita'i was sayf | their safety on the winter and summer journeys.
+لِإِيلَافِ قُرَيْشٍ | Li ilafi Quraysh | For the security Quraysh were used to:
+إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ | ilafihim rihlatash shita'i was sayf | their security on the winter and summer trade journeys.
 فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ | falya'budu Rabba hadhal bayt | So let them worship the Lord of this House (the Kabah),
-الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ | alladhi at'amahum min ju'iw wa amanahum min khawf | who fed them against hunger and made them safe from fear.` },
+الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ | alladhi at'amahum min ju'in wa amanahum min khawf | who fed them, saving them from hunger, and made them safe from fear.` },
   { n: "107", t: "Al-Ma'un", ar: "المَاعُون", ph: `
 أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ | Ara'aytal ladhi yukadhdhibu bid din | Have you seen the one who denies the Judgement?
 فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ | fadhalikal ladhi yadu'-'ul yatim | That is the one who pushes away the orphan,
