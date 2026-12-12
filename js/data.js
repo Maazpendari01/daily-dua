@@ -11,13 +11,13 @@ bis:{t:`Protection from all harm`,p:2,s:`Abu Dawud 5088, Tirmidhi 3388`,g:`Sahih
 فِي الْأَرْضِ وَلَا فِي السَّمَاءِ | fil ardi wa la fis sama'i | on the earth or in the heavens
 وَهُوَ السَّمِيعُ الْعَلِيمُ | wa huwas Sami'ul 'Alim | and He is the All-Hearing, the All-Knowing`,note:`Promise: nothing sudden will harm you until evening (if said in the morning), or until morning (if said in the evening).`},
 say:{t:`Sayyid al-Istighfar (master of forgiveness)`,p:3,s:`Bukhari 6306`,g:`Sahih`,chk:1,yt:`sayyidul istighfar allahumma anta rabbi la ilaha illa ant`,ph:`
-اللّٰهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ | Allahumma anta Rabbi la ilaha illa ant | O Allah, You are my Lord, none has the right to be worshipped but You
-خَلَقْتَنِي وَأَنَا عَبْدُكَ | khalaqtani wa ana 'abduk | You created me and I am Your servant
-وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ | wa ana 'ala 'ahdika wa wa'dika mastata'tu | I keep Your covenant and promise as best I can
-أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ | a'udhu bika min sharri ma sana'tu | I seek refuge in You from the evil of what I have done
-أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ | abu'u laka bini'matika 'alayya | I admit Your favour upon me
-وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي | wa abu'u laka bidhanbi faghfir li | and I admit my sin, so forgive me
-فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ | fa innahu la yaghfirudh dhunuba illa ant | for none forgives sins except You`,note:`Read it with understanding and conviction. It is the most emphasized dua of forgiveness.`},
+اللّٰهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ | Allahumma anta Rabbi la ilaha illa ant | O Allah, You are my Lord, none has the right to be worshipped but You | Aye Allah, Tu mera Rab hai, Tere siwa koi ma'bood nahin
+خَلَقْتَنِي وَأَنَا عَبْدُكَ | khalaqtani wa ana 'abduk | You created me and I am Your servant | Tu ne mujhe paida kiya aur main Tera banda hoon
+وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ | wa ana 'ala 'ahdika wa wa'dika mastata'tu | I keep Your covenant and promise as best I can | aur main apni taaqat bhar Tere ahd aur waade par qaaim hoon
+أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ | a'udhu bika min sharri ma sana'tu | I seek refuge in You from the evil of what I have done | main apne kiye hue ki buraai se Teri panaah maangta hoon
+أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ | abu'u laka bini'matika 'alayya | I admit Your favour upon me | main apne upar Teri ne'maton ka iqraar karta hoon
+وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي | wa abu'u laka bidhanbi faghfir li | and I admit my sin, so forgive me | aur apne gunaah ka iqraar karta hoon, to mujhe bakhsh de
+فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ | fa innahu la yaghfirudh dhunuba illa ant | for none forgives sins except You | kyunki Tere siwa koi gunaahon ko maaf nahin karta`,note:`Read it with understanding and conviction. It is the most emphasized dua of forgiveness.`},
 raz:{t:`Pleased with Allah, Islam and the Prophet ﷺ`,p:4,s:`Abu Dawud, Tirmidhi, Ibn Majah`,g:`Hasan`,chk:1,yt:`radeetu billahi rabba wa bil islami dina`,ph:`
 رَضِيتُ بِاللّٰهِ رَبًّا | Raditu billahi Rabba | I am pleased with Allah as my Lord
 وَبِالْإِسْلَامِ دِينًا | wa bil Islami dina | and with Islam as my religion
@@ -45,10 +45,10 @@ baq:{t:`Last two verses of Surah Al-Baqarah`,p:6,s:`Quran 2:285-286 · Bukhari 5
 وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا | wa'fu 'anna waghfir lana warhamna | Pardon us, forgive us and have mercy on us
 أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ | anta mawlana fansurna 'alal qawmil kafirin | You are our Protector, so help us against the disbelieving people`,note:`"Whoever recites them at night, they will suffice him." (Bukhari, Muslim)`},
 ikh:{t:`Surah Al-Ikhlas`,p:7,s:`Quran 112 · Bukhari 5017`,g:`Quran`,chk:1,yt:`surah ikhlas recitation slow`,ph:`
-قُلْ هُوَ اللّٰهُ أَحَدٌ | Qul huwa Allahu ahad | Say: He is Allah, the One
-اللّٰهُ الصَّمَدُ | Allahus Samad | Allah, the Eternal Refuge
-لَمْ يَلِدْ وَلَمْ يُولَدْ | lam yalid wa lam yulad | He has no child and was not born
-وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ | wa lam yakun lahu kufuwan ahad | and there is none equal to Him`},
+قُلْ هُوَ اللّٰهُ أَحَدٌ | Qul huwa Allahu ahad | Say: He is Allah, the One | Kaho: woh Allah ek hai
+اللّٰهُ الصَّمَدُ | Allahus Samad | Allah, the Eternal Refuge | Allah be-niyaaz hai, sab us ke mohtaaj hain
+لَمْ يَلِدْ وَلَمْ يُولَدْ | lam yalid wa lam yulad | He has no child and was not born | na us ki koi aulaad hai aur na woh kisi ki aulaad
+وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ | wa lam yakun lahu kufuwan ahad | and there is none equal to Him | aur koi us ke baraabar nahin`},
 fal:{t:`Surah Al-Falaq`,p:8,s:`Quran 113 · Bukhari 5017`,g:`Quran`,chk:1,yt:`surah falaq recitation slow`,ph:`
 قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ | Qul a'udhu bi Rabbil falaq | Say: I seek refuge in the Lord of daybreak
 مِن شَرِّ مَا خَلَقَ | min sharri ma khalaq | from the evil of what He created
@@ -162,14 +162,14 @@ subazim:{t:`Two words light on the tongue`,s:`Bukhari 6406, Muslim 2694`,g:`Sahi
 kahf:{t:`Surah Al-Kahf (Fridays)`,rd:1,s:`Quran 18 · al-Hakim`,g:`Recommended`,yt:`surah kahf recitation`,ph:`
 سُورَةُ الْكَهْفِ | Surat al-Kahf | Read Surah Al-Kahf (18) on Friday from the Quran`,note:`Tap once when you finish.`},
 fat:{t:`Surah Al-Fatiha (ruqya)`,s:`Quran 1 · Bukhari (used as ruqya)`,g:`Quran`,yt:`surah fatiha recitation slow`,ph:`
-بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ | Bismillahir Rahmanir Rahim | In the name of Allah, the Most Merciful, the Most Compassionate
-الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ | Alhamdu lillahi Rabbil 'alamin | All praise is for Allah, Lord of all worlds
-الرَّحْمٰنِ الرَّحِيمِ | Ar-Rahmanir Rahim | the Most Merciful, the Most Compassionate
-مَالِكِ يَوْمِ الدِّينِ | Maliki yawmid din | Master of the Day of Judgement
-إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ | Iyyaka na'budu wa iyyaka nasta'in | You alone we worship and You alone we ask for help
-اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ | Ihdinas siratal mustaqim | Guide us to the straight path
-صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ | Siratal ladhina an'amta 'alayhim | the path of those You have blessed
-غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ | ghayril maghdubi 'alayhim wa lad dallin | not of those who earned anger, nor those who went astray`},
+بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ | Bismillahir Rahmanir Rahim | In the name of Allah, the Most Merciful, the Most Compassionate | Allah ke naam se jo bada meharbaan, nihayat reham wala hai
+الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ | Alhamdu lillahi Rabbil 'alamin | All praise is for Allah, Lord of all worlds | Sab tareef Allah ke liye hai jo saare jahaanon ka Rab hai
+الرَّحْمٰنِ الرَّحِيمِ | Ar-Rahmanir Rahim | the Most Merciful, the Most Compassionate | bada meharbaan, nihayat reham wala
+مَالِكِ يَوْمِ الدِّينِ | Maliki yawmid din | Master of the Day of Judgement | badle ke din ka maalik
+إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ | Iyyaka na'budu wa iyyaka nasta'in | You alone we worship and You alone we ask for help | hum Teri hi ibadat karte hain aur Tujh hi se madad maangte hain
+اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ | Ihdinas siratal mustaqim | Guide us to the straight path | hamein seedha raasta dikha
+صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ | Siratal ladhina an'amta 'alayhim | the path of those You have blessed | un logon ka raasta jin par Tu ne inaam kiya
+غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ | ghayril maghdubi 'alayhim wa lad dallin | not of those who earned anger, nor those who went astray | na un ka jin par ghazab hua aur na gumraahon ka`},
 bsm:{t:`Hand on the pain: Bismillah`,s:`Muslim 2202`,g:`Sahih`,chk:1,yt:`ruqya for pain bismillah 3 times audhu billahi wa qudratihi`,ph:`
 بِسْمِ اللّٰهِ | Bismillah | In the name of Allah`,note:`Place your hand on the spot that hurts and say it 3 times. Then do the next dua.`},
 udh:{t:`Refuge from the pain I feel and fear`,s:`Muslim 2202, Abu Dawud 3891`,g:`Sahih`,chk:1,yt:`audhu billahi wa qudratihi min sharri ma ajidu wa uhadhir`,ph:`
@@ -227,7 +227,40 @@ p1441:{t:`Forgive me and my parents`,s:`Quran 14:41`,g:`Quran`,yt:`rabbanagh fir
 وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ | wa lil mu'minina yawma yaqumul hisab | and the believers, on the Day the account is established`},
 allif:{t:`Join our hearts together`,s:`Abu Dawud (grading debated, a general dua)`,g:`Debated`,yt:`allahumma allif bayna qulubina wa aslih dhata baynina`,ph:`
 اللّٰهُمَّ أَلِّفْ بَيْنَ قُلُوبِنَا | Allahumma allif bayna qulubina | O Allah, join our hearts together
-وَأَصْلِحْ ذَاتَ بَيْنِنَا | wa aslih dhata baynina | and set right what is between us`,note:`Ask Allah in your own words to put love for your father in your heart. Allah is the One who joins hearts (Quran 8:63).`}
+وَأَصْلِحْ ذَاتَ بَيْنِنَا | wa aslih dhata baynina | and set right what is between us`,note:`Ask Allah in your own words to put love for your father in your heart. Allah is the One who joins hearts (Quran 8:63).`},
+/* ---------- forgiveness (tawbah): Arabic | reading | English | Urdu ---------- */
+abubakr:{t:`I have wronged myself (taught to Abu Bakr)`,s:`Bukhari 834, Muslim 2705`,g:`Sahih`,yt:`allahumma inni zalamtu nafsi zulman kathira`,ph:`
+اللّٰهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا | Allahumma inni zalamtu nafsi zulman kathira | O Allah, I have wronged myself greatly | Aye Allah, main ne apni jaan par bahut zulm kiya
+وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ | wa la yaghfirudh dhunuba illa ant | and none forgives sins except You | aur Tere siwa koi gunaahon ko maaf nahin karta
+فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي | faghfir li maghfiratan min 'indika warhamni | so forgive me with forgiveness from You, and have mercy on me | to apni taraf se mujhe khaas maafi de aur mujh par reham farma
+إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ | innaka antal Ghafurur Rahim | You are the Forgiving, the Merciful | beshak Tu hi bakhshne wala, reham karne wala hai`,note:`Abu Bakr asked for a dua to say in his prayer, and was taught this. Say it after the tashahhud, before the salam, and any time you remember a sin.`},
+adam:{t:`Dua of Adam: we have wronged ourselves`,s:`Quran 7:23`,g:`Quran`,qv:["7:23"],yt:`rabbana zalamna anfusana`,ph:`
+رَبَّنَا ظَلَمْنَا أَنْفُسَنَا | Rabbana zalamna anfusana | Our Lord, we have wronged ourselves | Aye hamare Rab, hum ne apni jaanon par zulm kiya
+وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا | wa in lam taghfir lana wa tarhamna | and if You do not forgive us and have mercy on us | aur agar Tu ne hamein maaf na kiya aur hum par reham na kiya
+لَنَكُونَنَّ مِنَ الْخَاسِرِينَ | lanakunanna minal khasirin | we will surely be among the losers | to hum zaroor nuqsaan uthane walon mein se ho jayenge`,note:`Adam and Hawwa said this after their mistake. They admitted it, and Allah accepted their repentance (Quran 2:37).`},
+musa16:{t:`Dua of Musa: I have wronged myself`,s:`Quran 28:16`,g:`Quran`,qv:["28:16"],yt:`rabbi inni zalamtu nafsi faghfir li`,ph:`
+رَبِّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي | Rabbi inni zalamtu nafsi faghfir li | My Lord, I have wronged myself, so forgive me | Aye mere Rab, main ne apni jaan par zulm kiya, to mujhe bakhsh de`,note:`Musa said this after a mistake, and the verse goes on: so He forgave him. He is the Forgiving, the Merciful.`},
+yunus:{t:`Dua of Yunus`,s:`Quran 21:87 · Tirmidhi 3505`,g:`Quran`,qv:["21:87"],yt:`la ilaha illa anta subhanaka inni kuntu minaz zalimin`,ph:`
+لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ | La ilaha illa anta subhanak | There is no god but You, glory be to You | Tere siwa koi ma'bood nahin, Tu paak hai
+إِنِّي كُنْتُ مِنَ الظَّالِمِينَ | inni kuntu minaz zalimin | I have been one of the wrongdoers | beshak main zaalimon mein se tha`,note:`Yunus said it inside the whale. No Muslim calls with it for anything except that Allah answers him (Tirmidhi 3505, sahih).`},
+istqayyum:{t:`Istighfar with Al-Hayy Al-Qayyum`,s:`Abu Dawud 1517, Tirmidhi 3577`,g:`Sahih`,yt:`astaghfirullahal ladhi la ilaha illa huwal hayyul qayyumu wa atubu ilayh`,ph:`
+أَسْتَغْفِرُ اللّٰهَ الَّذِي لَا إِلٰهَ إِلَّا هُوَ | Astaghfirullahal ladhi la ilaha illa huwa | I ask forgiveness of Allah, there is no god but He | Main us Allah se maafi maangta hoon jis ke siwa koi ma'bood nahin
+الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ | al-Hayyul Qayyumu wa atubu ilayh | the Ever-Living, the Sustainer of all, and I turn to Him | jo hamesha zinda hai, sab ko qaaim rakhne wala hai, aur main us ki taraf tauba karta hoon`,note:`The Prophet ﷺ said whoever says this is forgiven, even if he had fled from the battlefield (Abu Dawud 1517). Some narrations say it three times.`},
+kullahu:{t:`Forgive all my sins, small and big`,s:`Muslim 483`,g:`Sahih`,yt:`allahummaghfir li dhanbi kullahu diqqahu wa jillahu`,ph:`
+اللّٰهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ | Allahummaghfir li dhanbi kullahu | O Allah, forgive me all my sins | Aye Allah, mere saare gunaah maaf farma
+دِقَّهُ وَجِلَّهُ | diqqahu wa jillahu | the small and the great | chhote bhi aur bade bhi
+وَأَوَّلَهُ وَآخِرَهُ | wa awwalahu wa akhirahu | the first and the last | pehle bhi aur pichhle bhi
+وَعَلَانِيَتَهُ وَسِرَّهُ | wa 'alaniyatahu wa sirrahu | the open and the secret | khule bhi aur chhupe bhi`,note:`The Prophet ﷺ said this in his sajdah (Muslim 483). In the Hanafi way, say it in the sajdah of nafl prayers, or after the salam.`},
+q193:{t:`Forgive our sins, take us with the righteous`,s:`Quran 3:193`,g:`Quran`,qv:["3:193"],yt:`rabbana faghfir lana dhunubana wa kaffir anna sayyiatina`,ph:`
+رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا | Rabbana faghfir lana dhunubana | Our Lord, forgive us our sins | Aye hamare Rab, hamare gunaah bakhsh de
+وَكَفِّرْ عَنَّا سَيِّئَاتِنَا | wa kaffir 'anna sayyi'atina | remove from us our bad deeds | aur hamari buraiyan hum se door kar de
+وَتَوَفَّنَا مَعَ الْأَبْرَارِ | wa tawaffana ma'al abrar | and take our souls with the righteous | aur hamein nek logon ke saath maut de`},
+tawb:{t:`Forgive me and accept my repentance`,s:`Abu Dawud 1516, Tirmidhi 3434`,g:`Sahih`,yt:`rabbighfir li wa tub alayya innaka antat tawwabur rahim`,ph:`
+رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ | Rabbighfir li wa tub 'alayya | My Lord, forgive me and accept my repentance | Aye mere Rab, mujhe bakhsh de aur meri tauba qubool farma
+إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ | innaka antat Tawwabur Rahim | You are the Accepter of repentance, the Most Merciful | beshak Tu hi tauba qubool karne wala, reham karne wala hai`,note:`Ibn Umar counted the Prophet ﷺ saying this 100 times in one sitting.`},
+afuw:{t:`O Allah, You love to pardon, so pardon me`,s:`Tirmidhi 3513, Ibn Majah 3850`,g:`Sahih`,yt:`allahumma innaka afuwwun tuhibbul afwa fafu anni`,ph:`
+اللّٰهُمَّ إِنَّكَ عَفُوٌّ | Allahumma innaka 'afuwwun | O Allah, You are the One who pardons | Aye Allah, Tu bahut maaf karne wala hai
+تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي | tuhibbul 'afwa fa'fu 'anni | You love to pardon, so pardon me | maaf karna pasand karta hai, to mujhe maaf farma de`,note:`Aishah asked what to say if she found Laylat al-Qadr, and was taught this. You can say it any night. The word 'karim' that some add is not in the reliable narrations.`}
 };
 D.sleepq.ph=[D.ikh.ph,D.fal.ph,D.nas.ph].map(s=>s.trim()).join("\n");
 
@@ -237,11 +270,12 @@ const MORN=["lail:100:1","bis:3:1","say:1:1","raz:3:1","kursi:1:1","baq:1:1","ik
 export const R={
 morning:{t:"Morning",ic:"🌅",when:"After Fajr until sunrise",items:MORN,tips:["Best time: after Fajr until sunrise. If you miss it, do it later in the morning.","Core = your Maulana's poster (#1 to #10). Extra = optional additions.","Tap Focus mode to go one dua at a time with a big counter."]},
 evening:{t:"Evening",ic:"🌇",when:"After Asr until Maghrib",items:MORN.filter(x=>!/^(lail|ilm|bikaam)/.test(x)).concat(["bikapm:1:0"]).sort((a,b)=>0),tips:["Best time: after Asr until Maghrib, and still fine into the early night.","Same as the morning list, except #1 (100 times, which your poster gives for after Fajr only).","Core = poster items. Extra = optional additions."]},
-pray:{t:"After prayer",ic:"🕌",when:"After every fard prayer",items:["ist:3:1","salam:1:1","tasb:33:1","tahm:33:1","takb:34:1","tahlil:1:1","kursi:1:1","ain:1:1","ikh:1:0:3","fal:1:0:3","nas:1:0:3"],slots:PR,tips:["Say these quietly after the salam. You do not have to leave your place.","Pick the prayer you just finished. Each prayer keeps its own count.","The three Quls: once after Dhuhr, Asr and Isha. Three times after Fajr and Maghrib.","Use Focus mode in the masjid: it moves to the next dua by itself when the count is done."]},
+pray:{t:"After prayer",ic:"🕌",when:"After every fard prayer",items:["ist:3:1","salam:1:1","tasb:33:1","tahm:33:1","takb:34:1","tahlil:1:1","kursi:1:1","ain:1:1","ikh:1:0","fal:1:0","nas:1:0"],slots:PR,tips:["Say these quietly after the salam. You do not have to leave your place.","Pick the prayer you just finished. Each prayer keeps its own count.","The three Quls once after each prayer (Abu Dawud 1523). Three times is for morning and evening, on those lists.","After Fajr, La ilaha illallahu wahdahu, Ayat al-Kursi and the Quls are not listed here: you say them in the Morning list right after. After Asr, Ayat al-Kursi and the Quls are left out for the same reason: they are in the Evening list. Nothing is repeated.","Use Focus mode in the masjid: it moves to the next dua by itself when the count is done."]},
 sleep:{t:"Before sleep",ic:"🌙",when:"When you lie down",items:["sleepq:3:1","kursi:1:1","baq:1:1","tasb:33:1","tahm:33:1","takb:34:1","bsk:1:1","alim:1:0","qini:3:0","mulk:1:0"],tips:["Make wudu, dust your bed three times with the edge of a cloth saying Bismillah, and lie on your right side.","Last thing you say should be the sleeping dua (Bismika Allahumma amutu wa ahya)."]},
 day:{t:"Through the day",ic:"☀️",when:"Any time",items:["wake:1:1","min:1:1","mout:1:1","istt:100:1","dur:100:0","hawq:100:0","subazim:33:0"],tips:["These are for specific moments (waking, entering and leaving the masjid) and for spare minutes: in the car, queue or walking.","Counts for durood, La hawla and Subhanallahil Azim are only suggested targets. After-prayer dhikr is on its own list, so nothing here repeats it."]},
 sick:{t:"When sick or in pain",ic:"🤲",when:"Whenever you are unwell",items:["fat:1:1","bsm:3:1","udh:7:1","shf:1:1","ayy:1:0","ws:1:0","bas:1:0","visit:7:0"],tips:["These are done together with medical treatment, never instead of it.","Put your hand on the painful spot for Bismillah and the 7-times dua.","'When visiting a sick person' is for someone else, not yourself."]},
 shop:{t:"At my shop",ic:"🍲",when:"Recite while you sit in the shop",items:["kifaya:1:1","musa:1:1","taqwa:1:1","quraysh:1:1","nuh:1:0","shukr:1:0","leave:1:0"],acts:["Intention: I feed people for Allah. Feeding people is among the best deeds (Bukhari 12)","Be at the shop early: the Prophet ﷺ prayed for barakah in the early morning (Abu Dawud 2606)","Say Bismillah when the first pot goes on and the first plate is served","Between customers, keep your tongue busy with dhikr on the tasbih (Tirmidhi 3375)","Honest weight, fresh food, the real price on the board (Bukhari 2079)","Set aside one meal today for someone who cannot pay (Muslim 2588)","Greet every customer with salam (Bukhari 12) and a smile (Tirmidhi 1956)","When you close: Alhamdulillah for today's provision, busy or slow"],tips:["Sit in your shop, recite these slowly with their meaning, and ask Allah for barakah in your own words too. About 10 minutes.","The leaving-home dua is for the walk to the shop each day.","Your morning adhkar and Ayat al-Kursi stay on the Morning list, and the 100 istighfar on Through the day, so nothing repeats here.","Barakah comes with honesty, charity and thanks. The acts are part of the routine, tick them as you do them.","Provision is from Allah: do your best work, then trust Him with the result."]},
+tawbah:{t:"Asking Allah's forgiveness",ic:"💧",when:"In the masjid after prayer, or at night",items:["say:1:1","abubakr:1:1","adam:1:1","yunus:1:1","istqayyum:3:1","musa16:1:0","kullahu:1:0","q193:1:0","afuw:1:0","tawb:100:0"],acts:["Admit the sin to Allah alone, in your own words. Do not tell people about it (Bukhari 6069)","Feel real regret: regret is repentance (Ibn Majah 4252)","Stop the sin now, and decide never to go back to it","If it hurt a person or took their right, give it back or ask their pardon (Bukhari 2449)","Pray two rakat of tawbah (not at a makruh time), then ask forgiveness (Tirmidhi 406, Abu Dawud 1521)","Follow the bad deed with a good deed: it wipes it out (Tirmidhi 1987)"],tips:["Sit facing the qibla after your prayer, raise your hands, start with praise of Allah and durood, then read these slowly with their meaning.","Between them, talk to Allah in Urdu about your sins, one by one. Nobody needs to hear you. Allah forgives the one who admits his sin and repents (Bukhari 4141, Muslim 2770).","This list is for whenever your heart wants it. It is not added to today's total.","Below the list: how to make dua, the best times for dua, and Allah's promises to the one who repents."]},
 father:{t:"Love for my father",ic:"🤍",when:"Daily",items:["p1724:3:1","p1441:3:1","allif:1:0"],acts:["Greet him first with salam","Serve him something: tea, water or a meal","Ask about his day or his past, and just listen","Call or visit him","Make dua for him by name"],tips:["Islam commands good treatment of parents whether or not you feel love. Feelings usually follow actions, so do the small acts below every day.","Quran 17:23: do not even say 'uff' to them, and speak to them gently."]}
 };
-export const ORDER=["morning","shop","evening","pray","sleep","day","sick","father"];
+export const ORDER=["morning","shop","evening","pray","sleep","day","sick","father","tawbah"];

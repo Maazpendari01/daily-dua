@@ -3,6 +3,12 @@ export const SLOTS = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
 // The daily lists, in the order of the day. After-prayer is counted on its own, once per prayer.
 export const DAILY = ["morning", "shop", "day", "evening", "sleep", "father"];
 
+// Said in the Morning list straight after Fajr, and in the Evening list straight after Asr,
+// so not repeated in those after-prayer lists: La ilaha illallahu wahdahu (100 in the morning),
+// Ayat al-Kursi and the three Quls (3 times morning and evening).
+export const FAJR_IN_MORNING = ["tahlil", "kursi", "ikh", "fal", "nas"];
+export const ASR_IN_EVENING = ["kursi", "ikh", "fal", "nas"];
+
 export const key = (r, slot, id) => r + "|" + (r === "pray" ? slot : "") + "|" + id;
 
 // Items of one list: "id:count:core(1/0):countAtFajrAndMaghrib". o = { core, fri }.
@@ -16,6 +22,8 @@ export function items(R, r, slot, o = {}) {
     if (fm && (slot === "Fajr" || slot === "Maghrib")) cnt = +fm;
     return { id, n: cnt, core: c === "1" };
   });
+  if (r === "pray" && slot === "Fajr") out = out.filter((x) => !FAJR_IN_MORNING.includes(x.id));
+  if (r === "pray" && slot === "Asr") out = out.filter((x) => !ASR_IN_EVENING.includes(x.id));
   if (o.core) out = out.filter((x) => x.core);
   if (def.acts) def.acts.forEach((t, i) => out.push({ act: 1, id: "a" + i, text: t, n: 1, core: true }));
   return out;

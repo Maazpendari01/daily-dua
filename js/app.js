@@ -1,5 +1,6 @@
 import { D, R, PR } from "./data.js";
-import { DUA_CATS, DUAS, HADITH, KIDS, SURAHS, JUZ, QURAN_DAILY, HIFZ } from "./library.js";
+import { DUA_CATS, DUAS, HADITH, KIDS, SURAHS, JUZ, QURAN_DAILY, HIFZ, DUA_HOW, DUA_TIMES, TAWBAH_HOPE } from "./library.js";
+import { STEPS, POSES, BEFORE, RAKAT, KINDS, LATER, WITR, SAHW, WOMEN, REFS } from "./namaz.js";
 import { items, key, dayTally, surahPlan, SLOTS, tasbih, TASBIH_GOALS } from "./today.js";
 import { prayerTimes, dayPlan, hm } from "./times.js";
 import { hijriOf, upcomingEvents, nextWeekday, addDays, MONTHS, MONTHS_AR, WEEKLY } from "./hijri.js";
@@ -15,7 +16,7 @@ const GOALS=[1,2,4,10,20],ADJ=[-2,-1,0,1],THEMES=["auto","light","dark"],ASR=["h
 const OPENS=[4,5,6,7,8,9,10,11].map(h=>h*60),CLOSES=[10,11,12,13,14,15,16,17,18,19,20,21,22,23].map(h=>h*60);
 // Your city, for prayer times. Kept on this phone only.
 const cleanLoc=v=>{v=obj(v);const la=v.lat,lo=v.lng;return typeof la==="number"&&typeof lo==="number"&&Number.isFinite(la)&&Number.isFinite(lo)&&Math.abs(la)<=48&&Math.abs(lo)<=180?{lat:Math.round(la*100)/100,lng:Math.round(lo*100)/100,name:String(v.name||"My location").slice(0,40)}:null};
-let CFG=Object.assign({ar:32,ro:true,en:true,prac:false,core:false,theme:"auto",vib:true,hadj:0,qgoal:4,asr:"hanafi",open:420,close:780,loc:null},obj(ld("ad3:cfg",{})));
+let CFG=Object.assign({ar:32,ro:true,en:true,ur:true,prac:false,core:false,theme:"auto",vib:true,hadj:0,qgoal:4,asr:"hanafi",open:420,close:780,loc:null},obj(ld("ad3:cfg",{})));
 CFG.ar=Math.min(56,Math.max(22,Math.round(+CFG.ar)||32));CFG.qgoal=pick(+CFG.qgoal,GOALS,4);CFG.hadj=pick(+CFG.hadj,ADJ,0);CFG.theme=pick(CFG.theme,THEMES,"auto");
 CFG.asr=pick(CFG.asr,ASR,"hanafi");CFG.open=pick(+CFG.open,OPENS,420);CFG.close=pick(+CFG.close,CLOSES,780);CFG.loc=cleanLoc(CFG.loc);
 let DAY=obj(ld("ad3:day",{}));DAY.c=obj(DAY.c);
@@ -66,7 +67,7 @@ const quranLink=n=>{n=String(n);return "https://quran.com/"+(n.includes(":")?n.r
 
 /* ---------- SHARED PIECES ---------- */
 function phrases(ph){
-  return ph.trim().split("\n").map(l=>{const [a,r,e]=l.split(" | ");return `<div class="ph"><div class="ar" lang="ar" dir="rtl">${H(a)}</div><div class="ro">${H(r)}</div><div class="en">${H(e)}</div></div>`}).join("");
+  return ph.trim().split("\n").map(l=>{const [a,r,e,u]=l.split(" | ");return `<div class="ph"><div class="ar" lang="ar" dir="rtl">${H(a)}</div><div class="ro">${H(r)}</div><div class="en">${H(e)}</div>${u?`<div class="ur"><i>Urdu</i> ${H(u)}</div>`:""}</div>`}).join("");
 }
 const ytLink=q=>`<a class="yt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}">▶ Listen on YouTube</a>`;
 const memBtn=id=>{const m=!!MEM[id];return `<button class="sm ${m?"on":""}" style="min-height:36px" data-a="mem" data-id="${H(id)}">${m?"✓ Memorized":"Mark memorized"}</button>`};
@@ -106,7 +107,42 @@ function routineView(r){
   <details class="tip"><summary>How and when</summary><ul>${def.tips.map(t=>`<li>${H(t)}</li>`).join("")}</ul></details>
   ${l.map(x=>card(r,SLOT,x)).join("")}
   <div class="row"><button class="sm" style="flex:1;min-height:44px" data-a="resetall" data-r="${r}">Reset this list</button></div>
-  ${r==="shop"?shopExtra():""}`;
+  ${r==="shop"?shopExtra():r==="tawbah"?tawbahExtra():r==="pray"?`<a class="sr" href="#namaz"><span class="big">🕌</span><div><b>How to pray, step by step</b><span>Every position, and what to say in it, with Urdu meaning</span></div></a>`:""}`;
+}
+/* ---------- FORGIVENESS AND DUA ---------- */
+const guide=x=>`<section class="card gd"><div class="ct">${H(x.t)}</div><p>${H(x.en)}</p><p class="ur">${H(x.ur)}</p><p class="src">${H(x.s)}</p></section>`;
+function tawbahExtra(){
+  return `<div class="h2">How to talk to Allah (dua)</div>${DUA_HOW.map(guide).join("")}
+  <div class="h2">Best times for dua</div>${DUA_TIMES.map(guide).join("")}
+  <div class="h2">Allah's promise to the one who repents</div>${TAWBAH_HOPE.map(guide).join("")}`;
+}
+/* ---------- HOW TO PRAY (Hanafi) ---------- */
+const NSEG=[["","Step by step"],["rakat","Rakat of each prayer"],["more","Witr and more"]];
+const twoLists=(en,ur)=>`<ul class="how">${en.map((x,i)=>`<li>${H(x)}${ur[i]?`<span class="ur">${H(ur[i])}</span>`:""}</li>`).join("")}</ul>`;
+function stepCard(s){
+  const ph=s.ref?D[s.ref].ph:s.ph;
+  return `<section class="card step" id="n-${H(s.id)}">
+  <div class="sh">${POSES[s.pos]}<div class="ct">${H(s.t)}</div></div>
+  ${twoLists(s.how,s.ur)}
+  ${ph?`<div class="say">Say${s.n?` · ${s.n} times or more`:""}</div>${phrases(ph)}`:""}
+  <p class="src">${H(s.s)}</p></section>`;
+}
+function namazView(sub){
+  const seg=`<div class="seg">${NSEG.map(([k,t])=>`<a class="chip ${(sub||"")===k?"on":""}" href="#namaz${k?"/"+k:""}">${t}</a>`).join("")}</div>`;
+  if(sub==="rakat")return `${seg}<p class="lead">How many rakat in each prayer, in order. The Hanafi way, as most masjids in India pray.</p>
+  ${RAKAT.map(r=>`<section class="card rk"><div class="ct">${H(r.p)}</div><div class="rkp">${r.parts.map(x=>`<span class="k-${x.k}"><b>${x.n}</b>${H(KINDS[x.k][0])}</span>`).join("")}</div></section>`).join("")}
+  <section class="card">${Object.values(KINDS).map(([a,b],i)=>`<p class="lg"><span class="k-${Object.keys(KINDS)[i]}">${H(a)}</span> ${H(b)}</p>`).join("")}</section>
+  <div class="h2">The 3rd and 4th rakat</div><section class="card">${twoLists(LATER.map(x=>x.en),LATER.map(x=>x.ur))}</section>`;
+  if(sub==="more")return `${seg}<div class="h2">Witr (3 rakat after Isha)</div>
+  <section class="card step"><div class="sh">${POSES.takbir}<div class="ct">Dua al-Qunut in the 3rd rakat</div></div>${twoLists(WITR.how,WITR.ur)}<div class="say">Say</div>${phrases(WITR.ph)}<p class="src">${H(WITR.s)}</p></section>
+  <div class="h2">If you make a mistake: sajdah sahw</div><section class="card">${twoLists(SAHW.how,SAHW.ur)}<p class="src">${H(SAHW.s)}</p></section>
+  <div class="h2">For women</div><section class="card">${twoLists(WOMEN.map(x=>x.en),WOMEN.map(x=>x.ur))}<p class="src">Hanafi fiqh</p></section>
+  <div class="h2">References</div><section class="card">${REFS.map(x=>`<p>${H(x)}</p>`).join("")}</section>`;
+  return `${seg}<p class="lead">A 2 rakat prayer from start to end, the Hanafi way. Each step shows the position, what to do, and what to say with its meaning in English and Urdu.</p>
+  <section class="card"><div class="ct">Before you start</div>${twoLists(BEFORE.map(x=>x.en),BEFORE.map(x=>x.ur))}</section>
+  ${STEPS.map(stepCard).join("")}
+  <a class="sr" href="#pray"><span class="big">📿</span><div><b>After the salam</b><span>Open the after-prayer dhikr</span></div></a>
+  <div class="tip">For 3 and 4 rakat prayers see "Rakat of each prayer". Witr and sajdah sahw are in "Witr and more".</div>`;
 }
 function focusView(r){
   const l=list(r,SLOT).filter(x=>!x.act);
@@ -144,6 +180,10 @@ function homeView(){
    <a class="qb" href="#plan"><span>🕒</span><b>My day</b><small>${(()=>{const P=todayPlan();return P?(P.next?"Next "+hm(P.next.at):"All done ✓"):"Set your city"})()}</small></a>
    <a class="qb ${sh&&sh.full?"on":""}" href="#shop"><span>🍲</span><b>At my shop</b><small>${sh?(sh.full?"✓ Done":sh.done+" of "+sh.items):""}</small></a>
    <a class="qb" href="#tasbih"><span>📿</span><b>Tasbih</b><small>${fmt(tbx.total)} today</small></a>
+  </div>
+  <div class="quick two">
+   <a class="qb" href="#namaz"><span>🕌</span><b>How to pray</b><small>Step by step</small></a>
+   <a class="qb" href="#tawbah"><span>💧</span><b>Forgiveness</b><small>Tawbah and dua</small></a>
   </div>
   <section class="card tl" aria-label="Today's list">
    <div class="tsum"><div><b>${t.done} of ${t.total}</b><span>done today</span></div><div><b>${fmt(t.dz)}</b><span>of ${fmt(t.dt)} dhikr${tbx.total?` · +${fmt(tbx.total)} tasbih`:""}</span></div></div>
@@ -230,7 +270,7 @@ function duaCard(d){
 }
 function duasView(cat){
   if(cat){const c=DUA_CATS.find(c=>c.id===cat);if(!c)return duasView();
-    return `<p class="lead">${H(c.sub)}</p>${DUAS.filter(d=>d.cat===cat).map(duaCard).join("")}
+    return `<p class="lead">${H(c.sub)}</p>${cat==="forgive"?`<a class="sr" href="#tawbah"><span class="big">💧</span><div><b>Forgiveness list for the masjid</b><span>Duas with Urdu meaning, how to make dua and the best times</span></div></a>`:""}${DUAS.filter(d=>d.cat===cat).map(duaCard).join("")}
     <p class="foot">Learn one at a time. Say it at its moment for a week, then mark it memorized.</p>`}
   return `<p class="lead">Short duas for the moments of every day, from the Quran and authentic hadith. Learn them so you say them without the app.</p>
   <div class="grid">${DUA_CATS.map(c=>{const ds=DUAS.filter(d=>d.cat===c.id);const m=ds.filter(d=>MEM[d.ref||d.id]).length;
@@ -365,8 +405,8 @@ function learnView(sub){
 
 /* ---------- FRAME ---------- */
 const TABS=[["home","🏠","Today"],["duas","🤲","Duas"],["quran","📖","Quran"],["cal","🌙","Calendar"],["learn","💡","Learn"]];
-const TITLES={duas:"Duas",quran:"Quran",cal:"Islamic calendar",learn:"Learn",tasbih:"Tasbih counter",plan:"My day"};
-const SOLO=["tasbih","plan"]; // pages opened from Today, with a back arrow
+const TITLES={duas:"Duas",quran:"Quran",cal:"Islamic calendar",learn:"Learn",tasbih:"Tasbih counter",plan:"My day",namaz:"How to pray"};
+const SOLO=["tasbih","plan","namaz"]; // pages opened from Today, with a back arrow
 const isR=r=>Object.hasOwn(R,r);
 function parse(){const h=location.hash.slice(1)||"home";const [main,sub]=h.split("/");const [r,f]=main.split("-");return{h,main,sub,r,f}}
 function parentOf(p){if(isR(p.r))return p.f?"#"+p.r+(p.sub?"/"+p.sub:""):"#home";if(p.sub)return "#"+p.main;return "#home"}
@@ -381,6 +421,7 @@ function topBar(p){
     if(p.main==="cal")s=hijriText(hijriToday());
     if(p.main==="tasbih")s="Count any dhikr";
     if(p.main==="plan")s=planSub();
+    if(p.main==="namaz")s="Namaz step by step · Hanafi";
     return `${p.sub||SOLO.includes(p.main)?`<button class="ib" data-a="back" aria-label="Back">←</button>`:""}<h1>${H(t)}<small>${H(s)}</small></h1>${set}`;
   }
   return `<div style="flex:1"><h1>Daily Dua<small>${new Date().toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})} · ${hijriText(hijriToday())}</small></h1></div>${set}`;
@@ -398,9 +439,9 @@ function render(keepScroll){
     if(a&&a.dataset&&a.dataset.a&&app.contains(a))foc=["a","k","id","i","n","d","s"].filter(k=>a.dataset[k]!=null).map(k=>`[data-${k}="${CSS.escape(a.dataset[k])}"]`).join("");
   }
   $("#top").innerHTML=topBar(p);
-  app.className="w"+(CFG.prac?" prac":"")+(CFG.ro?"":" hide-ro")+(CFG.en?"":" hide-en");
+  app.className="w"+(CFG.prac?" prac":"")+(CFG.ro?"":" hide-ro")+(CFG.en?"":" hide-en")+(CFG.ur?"":" hide-ur");
   app.innerHTML=isR(p.r)?(p.f==="focus"?focusView(p.r):routineView(p.r))
-    :p.main==="duas"?duasView(p.sub):p.main==="quran"?quranView(p.sub):p.main==="cal"?calView():p.main==="learn"?learnView(p.sub):p.main==="tasbih"?tasbihView():p.main==="plan"?planView():homeView();
+    :p.main==="duas"?duasView(p.sub):p.main==="quran"?quranView(p.sub):p.main==="cal"?calView():p.main==="learn"?learnView(p.sub):p.main==="tasbih"?tasbihView():p.main==="plan"?planView():p.main==="namaz"?namazView(p.sub):homeView();
   if(keepScroll){
     app.querySelectorAll("details").forEach((d,i)=>{if(open[i])d.open=true});
     app.querySelectorAll(".ph").forEach((x,i)=>{if(shown[i])x.classList.add("rv")});
@@ -418,7 +459,7 @@ function settingsView(){
   return `<div role="dialog" aria-modal="true" aria-label="Settings"><h2>Settings</h2>
   <div class="set"><div>Arabic size<small>Make the Arabic easier to read</small></div><input type="range" min="22" max="56" value="${CFG.ar}" data-i="ar" aria-label="Arabic size"></div>
   <div class="pv"><div class="ar" lang="ar" id="pvA">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</div></div>
-  ${[["ro","Roman reading","Show the English-letter reading"],["en","English meaning","Show what it means"],["prac","Practice mode","Blur Roman and meaning. Tap a line to reveal it"],["core","Core only (short mode)","Hide extras on busy days"],["vib","Vibration on tap","Android phones"]].map(([k,a,b])=>`<label class="set"><div>${a}<small>${b}</small></div><input class="sw" type="checkbox" data-i="${k}" ${CFG[k]?"checked":""}></label>`).join("")}
+  ${[["ro","Roman reading","Show the English-letter reading"],["en","English meaning","Show what it means"],["ur","Urdu","Show Urdu (in English letters) in duas and the namaz guide"],["prac","Practice mode","Blur Roman and meaning. Tap a line to reveal it"],["core","Core only (short mode)","Hide extras on busy days"],["vib","Vibration on tap","Android phones"]].map(([k,a,b])=>`<label class="set"><div>${a}<small>${b}</small></div><input class="sw" type="checkbox" data-i="${k}" ${CFG[k]?"checked":""}></label>`).join("")}
   <div class="set"><div>Theme</div><select data-i="theme" aria-label="Theme"><option value="auto" ${CFG.theme==="auto"?"selected":""}>Match phone</option><option value="light" ${CFG.theme==="light"?"selected":""}>Light</option><option value="dark" ${CFG.theme==="dark"?"selected":""}>Dark</option></select></div>
   <div class="set"><div>Hijri date<small>Set −1 if your masjid is a day behind</small></div><select data-i="hadj" aria-label="Hijri date adjustment">${[-2,-1,0,1].map(n=>`<option value="${n}" ${CFG.hadj===n?"selected":""}>${n>0?"+":""}${n} ${Math.abs(n)===1?"day":"days"}</option>`).join("")}</select></div>
   <div class="links" style="margin-top:14px"><button class="sm" style="min-height:44px" data-a="resettoday">Reset today's counts</button><button class="sm" style="min-height:44px" data-a="resetmem">Clear memorized marks</button></div>
@@ -444,7 +485,7 @@ document.addEventListener("click",e=>{
   if(a==="resetall"){list(b.dataset.r,SLOT).forEach(x=>delete DAY.c[key(b.dataset.r,SLOT,x.id)]);persist();render(true);return}
   if(a==="prev"){FI=Math.max(0,FI-1);render();scrollTo(0,0);return}
   if(a==="next"||a==="skip"){FI++;render();scrollTo(0,0);return}
-  if(a==="back"){const to=parentOf(p);if(PREV===to.slice(1)||(PREV===""&&to==="#home"))history.back();else location.replace(to);return}
+  if(a==="back"){const to=parentOf(p);if(PREV&&((p.main==="namaz"&&!p.sub)||(p.r==="tawbah"&&!p.f))){history.back();return}if(PREV===to.slice(1)||(PREV===""&&to==="#home"))history.back();else location.replace(to);return}
   if(a==="settings"){openSheet();return}
   if(a==="closeset"){closeSheet();return}
   if(a==="resettoday"){if(b.dataset.c){DAY={d:today(),c:{}};persist();closeSheet()}else{b.dataset.c=1;b.textContent="Tap again to confirm"}return}

@@ -58,16 +58,16 @@ export function dayPlan(t, o) {
   const fri = o.wd === 5, thu = o.wd === 4;
   const open = Math.max(o.open, t.fajr + 45), close = Math.max(o.close, open + 60);
   const rows = [
-    { id: "fajr", at: t.fajr, href: "#pray/Fajr", t: "Fajr prayer, then the after-prayer dhikr", sub: "The 3 Quls 3 times after Fajr" },
+    { id: "fajr", at: t.fajr, href: "#pray/Fajr", t: "Fajr prayer, then the after-prayer dhikr", sub: "Then go straight on to the Morning adhkar" },
     { id: "morning", at: t.fajr + 15, to: t.sunrise, href: "#morning", t: "Morning adhkar", sub: "After Fajr, before sunrise if you can" },
     { id: "hifz", at: t.fajr + 30, href: "#quran/hifz", t: "Learn your surah (10 minutes)", sub: "The mind is fresh after Fajr" },
     { id: "shop", at: open, to: Math.min(open + 60, close), href: "#shop", t: "At the shop: duas and surah for barakah", sub: "Sit and recite them in the first hour" },
     { id: "day", at: open + 1, to: close, href: "#day", t: "While the shop is open", sub: "Istighfar, durood and La hawla on the tasbih while you work" },
     { id: "dhuhr", at: t.dhuhr, href: "#pray/Dhuhr", t: fri ? "Jumu'ah prayer, then the after-prayer dhikr" : "Dhuhr prayer, then the after-prayer dhikr", sub: fri ? "Go early, extra durood today" : "Ayat al-Kursi and 33 + 33 + 34" },
     { id: "quran", at: Math.min(close + 30, t.isha + 60), href: "#quran", t: "Quran reading (your daily pages)", sub: "A quiet time after the shop closes" },
-    { id: "asr", at: t.asr, href: "#pray/Asr", t: "Asr prayer, then the after-prayer dhikr", sub: "Ayat al-Kursi and 33 + 33 + 34" },
+    { id: "asr", at: t.asr, href: "#pray/Asr", t: "Asr prayer, then the after-prayer dhikr", sub: "33 + 33 + 34, then the Evening adhkar" },
     { id: "evening", at: t.asr + 15, to: t.maghrib, href: "#evening", t: "Evening adhkar", sub: "After Asr, before Maghrib" },
-    { id: "maghrib", at: t.maghrib, href: "#pray/Maghrib", t: "Maghrib prayer, then the after-prayer dhikr", sub: "The 3 Quls 3 times after Maghrib" },
+    { id: "maghrib", at: t.maghrib, href: "#pray/Maghrib", t: "Maghrib prayer, then the after-prayer dhikr", sub: "Ayat al-Kursi, 33 + 33 + 34 and the Quls" },
     { id: "father", at: t.maghrib + 30, href: "#father", t: "Time with your father", sub: "Salam, serve him, listen, make dua for him" },
     { id: "isha", at: t.isha, href: "#pray/Isha", t: "Isha prayer, then the after-prayer dhikr", sub: "Witr before you sleep, unless you will wake for tahajjud" },
     { id: "sleep", at: t.isha + 90, href: "#sleep", t: "Before sleep", sub: "Ayat al-Kursi, end of Al-Baqarah, Al-Mulk, the 3 Quls" },

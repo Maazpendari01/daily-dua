@@ -11,8 +11,9 @@ function checkPhrases(ph, where) {
   assert.ok(lines.length > 0, where + " has lines");
   for (const l of lines) {
     const parts = l.split(" | ");
-    assert.equal(parts.length, 3, `${where}: "Arabic | reading | meaning" in: ${l}`);
-    const [a, r, e] = parts.map((s) => s.trim());
+    assert.ok(parts.length === 3 || parts.length === 4, `${where}: "Arabic | reading | meaning | Urdu (optional)" in: ${l}`);
+    const [a, r, e, u] = parts.map((s) => s.trim());
+    if (parts.length === 4) assert.ok(u && !AR.test(u), `${where}: Urdu meaning is in English letters: ${l}`);
     assert.ok(AR.test(a), `${where}: Arabic column has Arabic: ${l}`);
     assert.ok(r && !AR.test(r.replace(/ﷺ/g, "")), `${where}: reading is in English letters: ${l}`);
     assert.ok(e && !AR.test(e.replace(/ﷺ/g, "")), `${where}: meaning is in English: ${l}`);

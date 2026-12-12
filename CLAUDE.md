@@ -11,6 +11,7 @@ Plain HTML, CSS and ES modules. No build step, no npm dependencies. Node 20+ onl
 - `js/library.js` duas, hadith, Quran guide, para names, kids cards
 - `js/today.js` the Today checklist totals and the surah plan. Pure, unit-tested.
 - `js/times.js` prayer times (Karachi 18 degrees, Hanafi or Shafi'i Asr) and the My day timetable. Pure, tested against `test/fixtures/prayer-times.json`.
+- `js/namaz.js` How to pray, the Hanafi way (as in Deeniyat maktab books): steps with position pictures, rakat table, witr, sajdah sahw. Tested in `test/namaz.test.js`.
 - `js/hijri.js` Hijri date (Intl `islamic-umalqura`, offline) and the events list. Pure, unit-tested.
 - `sw.js` offline cache. Bump `VERSION` on every release; every `js/` file must be in `FILES` (tested).
 - `scripts/make-icons.js` draws `icons/*.png` (`npm run icons`)
@@ -24,6 +25,8 @@ Plain HTML, CSS and ES modules. No build step, no npm dependencies. Node 20+ onl
 - Religious content: only Quran or well-known sahih/hasan hadith, each with its reference and grade. Weak narrations are labelled "Weak" with an honest note. Never invent or paraphrase a hadith as if quoted. Accuracy beats volume.
 - The money tracker app shares the origin `maazpendari01.github.io`. Storage keys here start with `ad3:` only. Never call `localStorage.clear()` or touch other keys. The service worker only deletes caches named `daily-dua-*`.
 - A dua is never counted twice: the through-the-day list shares nothing with after-prayer, and Quran-tab ticks that are also on a routine use that routine key (`k` in QURAN_DAILY). Tests enforce both, and that the shop list repeats nothing from the other lists.
+- After Fajr, the items the Morning list repeats (tahlil, Ayat al-Kursi, the Quls) are left out (`FAJR_IN_MORNING` in today.js). The Forgiveness list (`R.tawbah`) is on demand and not in the daily total.
+- Phrase lines are `Arabic | reading | English` with an optional 4th column: Urdu meaning in English letters.
 - Quran text for the surah plan comes from Tanzil (`test/fixtures/tanzil.json`); the test compares every surah against it.
 - Escape everything put into HTML with `H()` in app.js.
 - Release: bump `VERSION` in sw.js, `npm test`, commit, `git push`.

@@ -86,9 +86,7 @@ export const DUAS = [
 وَشَرِّ مَا فِيهَا وَشَرِّ مَا أُرْسِلَتْ بِهِ | wa sharri ma fiha wa sharri ma ursilat bih | the evil in it and the evil it was sent with` },
 
   // ---------- hardship ----------
-  { id: "x_yunus", cat: "hard", t: "Dua of Prophet Yunus (in distress)", s: "Quran 21:87 · Tirmidhi 3505", g: "Quran", ph: `
-لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ | La ilaha illa anta subhanak | There is no god but You, glory be to You
-إِنِّي كُنْتُ مِنَ الظَّالِمِينَ | inni kuntu minaz zalimin | I have been one of the wrongdoers`, note: "Yunus said it inside the whale. No Muslim calls with it for anything except that Allah answers him (Tirmidhi 3505, sahih)." },
+  { id: "x_yunus", cat: "hard", t: "Dua of Prophet Yunus (in distress)", ref: "yunus", s: "Quran 21:87 · Tirmidhi 3505", g: "Quran" },
   { id: "x_karb", cat: "hard", t: "Dua in great distress", s: "Bukhari 6346, Muslim 2730", g: "Sahih", ph: `
 لَا إِلٰهَ إِلَّا اللّٰهُ الْعَظِيمُ الْحَلِيمُ | La ilaha illallahul 'Azimul Halim | There is no god but Allah, the Mighty, the Forbearing
 لَا إِلٰهَ إِلَّا اللّٰهُ رَبُّ الْعَرْشِ الْعَظِيمِ | La ilaha illallahu Rabbul 'Arshil 'Azim | There is no god but Allah, Lord of the Mighty Throne
@@ -104,20 +102,12 @@ export const DUAS = [
   { id: "x_shf", cat: "hard", t: "Healing dua (for someone sick)", ref: "shf", s: "Bukhari 5675, Muslim 2191", g: "Sahih" },
 
   // ---------- forgiveness ----------
-  { id: "g_tawbah", cat: "forgive", t: "Forgive me and accept my repentance", s: "Abu Dawud 1516, Tirmidhi 3434", g: "Sahih", ph: `
-رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ | Rabbighfir li wa tub 'alayya | My Lord, forgive me and accept my repentance
-إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ | innaka antat Tawwabur Rahim | You are the Accepter of repentance, the Most Merciful`, note: "Ibn Umar counted the Prophet ﷺ saying this 100 times in one sitting." },
+  { id: "g_tawbah", cat: "forgive", t: "Forgive me and accept my repentance", ref: "tawb", s: "Abu Dawud 1516, Tirmidhi 3434", g: "Sahih" },
   { id: "g_atub", cat: "forgive", t: "Astaghfirullah wa atubu ilayh", s: "Bukhari 6307", g: "Sahih", ph: `
 أَسْتَغْفِرُ اللّٰهَ وَأَتُوبُ إِلَيْهِ | Astaghfirullaha wa atubu ilayh | I ask Allah to forgive me and I turn to Him in repentance`, note: "The Prophet ﷺ said he asked Allah's forgiveness and repented to Him more than seventy times a day." },
   { id: "g_say", cat: "forgive", t: "Sayyid al-Istighfar (master of forgiveness)", ref: "say", s: "Bukhari 6306", g: "Sahih" },
-  { id: "g_abubakr", cat: "forgive", t: "I have wronged myself (taught to Abu Bakr)", s: "Bukhari 834, Muslim 2705", g: "Sahih", ph: `
-اللّٰهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا | Allahumma inni zalamtu nafsi zulman kathira | O Allah, I have wronged myself greatly
-وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ | wa la yaghfirudh dhunuba illa ant | and none forgives sins except You
-فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي | faghfir li maghfiratan min 'indika warhamni | so forgive me with forgiveness from You, and have mercy on me
-إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ | innaka antal Ghafurur Rahim | You are the Forgiving, the Merciful`, note: "Abu Bakr asked for a dua to say in his prayer, and was taught this. Say it after the tashahhud, before the salam." },
-  { id: "g_qadr", cat: "forgive", t: "Dua for Laylat al-Qadr", s: "Tirmidhi 3513, Ibn Majah 3850", g: "Sahih", ph: `
-اللّٰهُمَّ إِنَّكَ عَفُوٌّ | Allahumma innaka 'afuwwun | O Allah, You are the One who pardons
-تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي | tuhibbul 'afwa fa'fu 'anni | You love to pardon, so pardon me`, note: "Aishah asked what to say if she found Laylat al-Qadr, and was taught this. The word 'karim' that some add is not in the reliable narrations." },
+  { id: "g_abubakr", cat: "forgive", t: "I have wronged myself (taught to Abu Bakr)", ref: "abubakr", s: "Bukhari 834, Muslim 2705", g: "Sahih" },
+  { id: "g_qadr", cat: "forgive", t: "Dua for Laylat al-Qadr", ref: "afuw", s: "Tirmidhi 3513, Ibn Majah 3850", g: "Sahih" },
 
   // ---------- family ----------
   { id: "p_mercy", cat: "family", t: "Mercy for your parents", ref: "p1724", s: "Quran 17:24", g: "Quran" },
@@ -568,3 +558,38 @@ export const JUZ = [
   ["Ilayhi Yuraddu", "إِلَيْهِ يُرَدُّ"], ["Ha Mim", "حٰمٓ"], ["Qala Fama Khatbukum", "قَالَ فَمَا خَطْبُكُمْ"], ["Qad Sami'allah", "قَدْ سَمِعَ اللّٰهُ"],
   ["Tabarakalladhi", "تَبَارَكَ الَّذِي"], ["Amma", "عَمَّ"],
 ].map(([name, ar]) => ({ name, ar }));
+
+// ---------- Talking to Allah: how to make dua, its best times, and hope for the one who repents ----------
+// en: English, ur: Urdu in English letters, s: source.
+export const DUA_HOW = [
+  { t: "Begin with praise and durood", en: "Start by praising Allah, then send durood on the Prophet ﷺ. A man who made dua without them was told: he hurried.", ur: "Pehle Allah ki hamd karein, phir Nabi ﷺ par durood bhejein, phir dua maangein.", s: "Tirmidhi 3477 (sahih)" },
+  { t: "Raise your hands", en: "Face the qibla if you can and raise your hands, palms up. Allah is too generous to send back empty the hands raised to Him.", ur: "Ho sake to qible ki taraf munh karein aur haath uthayen. Allah karim hai, utthe haathon ko khaali nahin lautata.", s: "Abu Dawud 1488, Tirmidhi 3556 (sahih)" },
+  { t: "Admit your sin, then ask", en: "Tell Allah plainly what you did wrong and that you regret it. When a servant admits his sin and repents, Allah turns to him.", ur: "Allah ke saamne saaf saaf apna gunaah maanein aur sharminda hon. Jo banda gunaah maan kar tauba kare, Allah us ki tauba qubool karta hai.", s: "Bukhari 4141, Muslim 2770" },
+  { t: "Talk in your own language", en: "Outside the fard prayer you can talk to Allah in Urdu or any language, in your own words. He knows every language and what is in your heart.", ur: "Namaz ke baad apni zubaan mein, apne alfaaz mein Allah se baat karein. Woh har zubaan aur dil ki baat jaanta hai.", s: "Call on Me, I will answer you (Quran 40:60)" },
+  { t: "Ask with certainty", en: "Ask while sure that Allah will answer, with a present heart. Do not say 'if You wish', ask firmly.", ur: "Yaqeen ke saath maangein ke Allah qubool karega, dil haazir rakhein. 'Agar Tu chahe' na kahein, pakke iraade se maangein.", s: "Tirmidhi 3479 (hasan) · Bukhari 6339" },
+  { t: "Repeat it, and do not give up", en: "The Prophet ﷺ repeated his dua three times. Do not say 'I prayed and was not answered': the answer comes now, later, or as protection from a harm.", ur: "Dua teen baar dohrayen. Yeh na kahein ke maangi thi, qubool nahin hui: jawaab abhi, baad mein, ya kisi musibat se hifazat ki shakl mein milta hai.", s: "Muslim 1794 · Bukhari 6340 · Ahmad 11133" },
+  { t: "Keep your income halal", en: "Halal earning and halal food help your dua. The Prophet ﷺ spoke of a man raising his hands while his food was haram: how could he be answered?", ur: "Halaal kamaai aur halaal khaana dua ki qubooliyat mein madad karte hain.", s: "Muslim 1015" },
+  { t: "End with durood and Ameen", en: "Close with durood on the Prophet ﷺ and say Ameen. Umar said a dua stays between the sky and the earth until durood is sent.", ur: "Aakhir mein durood padhein aur Aameen kahein.", s: "Tirmidhi 486 (words of Umar)" },
+];
+
+export const DUA_TIMES = [
+  { t: "In sajdah", en: "A servant is closest to his Lord in sajdah, so make much dua there. In the Hanafi way, in nafl prayers and with Arabic duas.", ur: "Banda sajde mein Allah ke sab se qareeb hota hai. Nafl namaz ke sajde mein Arabi duaen zyada maangein.", s: "Muslim 482" },
+  { t: "Last third of the night", en: "Every night in its last third Allah says: who is calling Me so I may answer, who is asking forgiveness so I may forgive? Wake a little before Fajr, pray tahajjud, then ask.", ur: "Raat ke aakhri tihaai hisse mein Allah farmata hai: kaun hai jo maafi maange ke main maaf karoon? Fajr se pehle uth kar tahajjud padh kar maangein.", s: "Bukhari 1145, Muslim 758" },
+  { t: "After the fard prayers", en: "Asked which dua is heard most, the Prophet ﷺ said: in the last part of the night, and after the fard prayers.", ur: "Farz namazon ke baad ki dua zyada suni jaati hai.", s: "Tirmidhi 3499 (Tirmidhi: hasan; some scholars weaken it)" },
+  { t: "Between adhan and iqamah", en: "A dua between the adhan and the iqamah is not rejected. Reach the masjid early and use this time.", ur: "Azaan aur iqamat ke darmiyan ki dua radd nahin hoti. Masjid jaldi pahunch kar yeh waqt istemaal karein.", s: "Abu Dawud 521, Tirmidhi 212 (sahih)" },
+  { t: "Friday, the last hour before Maghrib", en: "There is an hour on Friday when a Muslim asks Allah for good and is given it. Many scholars hold it is the last hour after Asr.", ur: "Jumme ke din ek ghadi aisi hai jis mein dua qubool hoti hai. Bahut se ulama ke nazdeek woh Asr ke baad aakhri ghadi hai.", s: "Bukhari 935 · Abu Dawud 1048" },
+  { t: "While fasting and at iftar", en: "The dua of a fasting person is not rejected.", ur: "Rozedaar ki dua radd nahin hoti, khaas kar iftaar ke waqt.", s: "Tirmidhi 3598 (graded hasan by some, its chain has some weakness)" },
+  { t: "As a traveller, a parent, or when wronged", en: "Three duas are answered without doubt: of the one who is wronged, of the traveller, and of a father for his child.", ur: "Teen duaen zaroor qubool hoti hain: mazloom ki, musaafir ki, aur baap ki apni aulaad ke liye.", s: "Tirmidhi 1905, Abu Dawud 1536 (hasan)" },
+  { t: "Laylat al-Qadr", en: "In the last ten nights of Ramadan, especially the odd nights, say: Allahumma innaka 'afuwwun tuhibbul 'afwa fa'fu 'anni.", ur: "Ramzan ki aakhri das raaton mein, khaas kar taaq raaton mein, yeh dua padhein.", s: "Tirmidhi 3513" },
+  { t: "The day of Arafah", en: "The best dua is the dua on the day of Arafah, even when you are not on Hajj.", ur: "Sab se behtar dua Arafah ke din ki dua hai, chahe aap Hajj par na hon.", s: "Tirmidhi 3585 (hasan)" },
+];
+
+export const TAWBAH_HOPE = [
+  { t: "Do not lose hope", en: "Say: O My servants who have wronged themselves, do not despair of Allah's mercy. Allah forgives all sins. He is the Forgiving, the Merciful.", ur: "Aye mere bando jinhon ne apni jaanon par zulm kiya, Allah ki rehmat se na-ummeed na ho. Allah saare gunaah maaf kar deta hai.", s: "Quran 39:53" },
+  { t: "Allah is happier than you can imagine", en: "Allah is more pleased with His servant's repentance than a man in the desert who lost his camel with all his food, and then found it.", ur: "Allah bande ki tauba se us musaafir se bhi zyada khush hota hai jis ka khoya hua oont registaan mein mil jaye.", s: "Bukhari 6309, Muslim 2747" },
+  { t: "His hand is stretched out", en: "Allah stretches out His hand at night so the one who sinned by day can repent, and by day so the one who sinned at night can repent.", ur: "Allah raat ko haath phailata hai ke din ka gunaahgaar tauba kare, aur din ko ke raat ka gunaahgaar tauba kare.", s: "Muslim 2759" },
+  { t: "Even if sins reach the sky", en: "O son of Adam, as long as you call on Me and hope in Me, I forgive you. Even if your sins reached the clouds and you asked My forgiveness, I would forgive you.", ur: "Aye ibn-e-Adam, jab tak tu Mujhe pukaarta aur Mujh se ummeed rakhta hai, main maaf karta rahoonga, chahe tere gunaah aasmaan tak pahunch jayen.", s: "Tirmidhi 3540 (hasan)" },
+  { t: "The best sinners", en: "Every child of Adam sins, and the best of those who sin are those who repent.", ur: "Har insaan khata karta hai, aur behtareen khatakaar woh hain jo tauba karte hain.", s: "Tirmidhi 2499 (hasan)" },
+  { t: "Like someone with no sin", en: "The one who repents from a sin is like one who has no sin.", ur: "Gunaah se tauba karne wala aisa hai jaise us ka koi gunaah hi nahin.", s: "Ibn Majah 4250 (hasan)" },
+  { t: "Do not wait", en: "Allah accepts a servant's repentance until the death rattle. Repent today, not tomorrow.", ur: "Allah maut ki ghargharahat se pehle tak tauba qubool karta hai. Aaj tauba karein, kal par na chhodein.", s: "Tirmidhi 3537 (hasan)" },
+];

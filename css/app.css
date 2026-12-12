@@ -50,8 +50,8 @@ button{cursor:pointer}
 .ph:first-of-type{border-top:0}
 .ro{text-align:center;color:var(--br);font-style:italic;font-size:17px;line-height:1.5;margin-top:-4px}
 .en{text-align:center;color:var(--mut);font-size:15px;line-height:1.45;margin-top:2px}
-.prac .ph:not(.rv) .ro,.prac .ph:not(.rv) .en{filter:blur(7px);cursor:pointer;user-select:none}
-.hide-ro .ro{display:none}.hide-en .en{display:none}
+.prac .ph:not(.rv) .ro,.prac .ph:not(.rv) .en,.prac .ph:not(.rv) .ur{filter:blur(7px);cursor:pointer;user-select:none}
+.hide-ro .ro{display:none}.hide-en .en{display:none}.hide-ur .ur{display:none}
 .src{font-size:12.5px;color:var(--mut);margin:8px 0 0}
 .note{font-size:14px;margin:8px 0 0;background:var(--soft);border-radius:12px;padding:8px 12px}
 .row{display:flex;gap:8px;align-items:stretch;margin-top:12px}
@@ -178,3 +178,23 @@ a.chip{text-decoration:none}
 .pl>i{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--ln);display:grid;place-items:center;font-style:normal;color:var(--on);font-weight:700}
 .pl.on{opacity:.75}.pl.on>i{background:var(--br);border-color:var(--br)}
 .pl.nx{border:2px solid var(--gold);background:var(--soft)}
+
+/* Urdu meaning, how to pray, forgiveness */
+.ur{color:var(--ink);font-size:14.5px;line-height:1.45;margin-top:3px;text-align:center}
+.ur i{font-style:normal;font-size:11px;font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:0 6px;margin-right:4px;vertical-align:1px}
+.quick.two{grid-template-columns:repeat(2,1fr);margin:8px 0 4px}.quick.two .qb{min-height:64px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-content:center;text-align:left;padding:10px 12px}
+.quick.two .qb>span{font-size:26px;grid-row:1/3;align-self:center}
+.step .sh{display:flex;align-items:center;gap:12px}
+.pose{flex:none;width:68px;height:68px;color:var(--br);background:var(--soft);border-radius:16px;padding:4px}
+.how{margin:10px 0 4px;padding-left:20px;font-size:15px;line-height:1.5}.how li{margin:6px 0}
+.how .ur{display:block;text-align:left;color:var(--mut);font-size:14px;margin-top:2px}
+.say{margin:12px 0 0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.gd p{margin:6px 0 0;font-size:15px;line-height:1.5}.gd p.ur{text-align:left;color:var(--mut);font-size:14px}.gd .src{font-size:12.5px}
+.rkp{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rkp span,.lg span{display:inline-flex;align-items:center;gap:5px;border-radius:10px;padding:5px 10px;font-size:14px;border:1px solid var(--ln)}
+.rkp b{font-size:18px}
+.k-fard{background:var(--br);color:var(--on);border-color:var(--br)!important}.k-witr{border-color:var(--gold)!important;color:var(--gold)}
+.k-sunnah{background:var(--soft);color:var(--br)}.k-sunnah-g{color:var(--br)}.k-nafl{color:var(--mut);border-style:dashed!important}
+.lg{margin:6px 0;font-size:14px;color:var(--mut)}
+.sr .big{font-size:30px;color:inherit;flex:none}
+.step .say+.ph{border-top:0}.step .sh .ct{min-width:0}.ro{overflow-wrap:anywhere}

@@ -13,6 +13,17 @@ test("after-prayer and through-the-day lists share nothing", () => {
   for (const id of items(R, "day", "", { fri: true }).map((x) => x.id)) assert.ok(!pray.has(id), id);
 });
 
+test("after Fajr nothing repeats the Morning list that follows it", () => {
+  const fajr = ids("pray", "Fajr"), morning = new Set(ids("morning"));
+  for (const id of fajr) assert.ok(!morning.has(id), "said twice after Fajr: " + id);
+  assert.ok(!fajr.includes("tahlil"), "La ilaha illallahu wahdahu is in the Morning 100");
+  const dhuhr = ids("pray", "Dhuhr");
+  for (const id of ["tahlil", "kursi", "ikh", "fal", "nas"]) assert.ok(dhuhr.includes(id), "still after Dhuhr: " + id);
+  const asr = ids("pray", "Asr"), evening = new Set(ids("evening"));
+  for (const id of asr) assert.ok(!evening.has(id), "said twice after Asr: " + id);
+  for (const x of items(R, "pray", "Maghrib")) if (["ikh", "fal", "nas"].includes(x.id)) assert.equal(x.n, 1, "Quls once after each prayer (Abu Dawud 1523)");
+});
+
 test("no list has the same dua twice", () => {
   for (const r of Object.keys(R)) {
     const l = ids(r, "Fajr");
@@ -38,8 +49,8 @@ test("empty day: totals for tasks and dhikr", () => {
   assert.equal(t.total, 6 + 5); // morning, shop, day, evening, sleep, father + 5 prayers
   const by = Object.fromEntries(t.rows.map((x) => [x.r, x.dt]));
   assert.deepEqual(by, { morning: 237, shop: 7, day: 336, evening: 136, sleep: 110, father: 7 });
-  assert.deepEqual(t.pray.map((x) => x.dt), [116, 110, 110, 116, 110]);
-  assert.equal(t.dt, 237 + 7 + 336 + 136 + 110 + 7 + 562);
+  assert.deepEqual(t.pray.map((x) => x.dt), [105, 110, 106, 110, 110]);
+  assert.equal(t.dt, 237 + 7 + 336 + 136 + 110 + 7 + 541);
   assert.equal(t.dz, 0);
 });
 
@@ -52,7 +63,7 @@ test("counting: a finished prayer counts once, extra taps are capped", () => {
   assert.equal(t.done, 1);
   assert.equal(t.pray[0].full, true);
   assert.equal(t.pray[1].full, false);
-  assert.equal(t.dz, 116 + 33 + 40);
+  assert.equal(t.dz, 105 + 33 + 40);
 });
 
 test("everything done: all tasks and all dhikr", () => {
@@ -87,7 +98,7 @@ test("surah path: short surahs, each with full text that matches the Quran", () 
   assert.equal(new Set(HIFZ.map((h) => h.n)).size, HIFZ.length);
   for (const h of HIFZ) {
     assert.ok(h.t && /[؀-ۿ]/.test(h.ar), h.n + " name");
-    assert.ok(h.ph && h.ph.trim().split("\n").every((l) => l.split(" | ").length === 3), h.n + " lines");
+    assert.ok(h.ph && h.ph.trim().split("\n").every((l) => [3, 4].includes(l.split(" | ").length)), h.n + " lines");
     const ar = h.ph.trim().split("\n").map((l) => l.split(" | ")[0]).join(" ");
     assert.equal(norm(ar), norm(fx[h.n].ayahs.join(" ")), "Surah " + h.n + " Arabic matches Tanzil");
   }
