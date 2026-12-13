@@ -51,7 +51,7 @@ button{cursor:pointer}
 .ro{text-align:center;color:var(--br);font-style:italic;font-size:17px;line-height:1.5;margin-top:-4px}
 .en{text-align:center;color:var(--mut);font-size:15px;line-height:1.45;margin-top:2px}
 .prac .ph:not(.rv) .ro,.prac .ph:not(.rv) .en,.prac .ph:not(.rv) .ur{filter:blur(7px);cursor:pointer;user-select:none}
-.hide-ro .ro{display:none}.hide-en .en{display:none}.hide-ur .ur{display:none}
+.hide-ro .ro{display:none}.hide-en .ur+.en{display:none}.hide-ur .ur{display:none}
 .src{font-size:12.5px;color:var(--mut);margin:8px 0 0}
 .note{font-size:14px;margin:8px 0 0;background:var(--soft);border-radius:12px;padding:8px 12px}
 .row{display:flex;gap:8px;align-items:stretch;margin-top:12px}
@@ -180,7 +180,7 @@ a.chip{text-decoration:none}
 .pl.nx{border:2px solid var(--gold);background:var(--soft)}
 
 /* Urdu meaning, how to pray, forgiveness */
-.ur{color:var(--ink);font-size:14.5px;line-height:1.45;margin-top:3px;text-align:center}
+.ur{color:var(--ink);font-size:15.5px;line-height:1.5;margin-top:2px;text-align:center}
 .ur i{font-style:normal;font-size:11px;font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:0 6px;margin-right:4px;vertical-align:1px}
 .quick.two{grid-template-columns:repeat(2,1fr);margin:8px 0 4px}.quick.two .qb{min-height:64px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-content:center;text-align:left;padding:10px 12px}
 .quick.two .qb>span{font-size:26px;grid-row:1/3;align-self:center}
@@ -198,3 +198,13 @@ a.chip{text-decoration:none}
 .lg{margin:6px 0;font-size:14px;color:var(--mut)}
 .sr .big{font-size:30px;color:inherit;flex:none}
 .step .say+.ph{border-top:0}.step .sh .ct{min-width:0}.ro{overflow-wrap:anywhere}
+.hide-en .e:not(:empty){display:none}.hide-en .how .ur,.hide-en .gd p.ur{color:var(--ink);font-size:15px}
+.b.no{background:var(--br);color:var(--on)}
+.qp .tap span{font-size:13px}
+.qrow{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--ln);padding:10px 2px;color:var(--ink);font:inherit;cursor:pointer}
+.qrow.on b{color:var(--br)}.qrow small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.mini{display:block;width:100%;margin:0 0 10px;padding:10px 14px;border-radius:14px;border:1px solid var(--br);background:var(--soft);color:var(--br);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.tk em small{display:block;font-style:normal;font-size:12px;color:var(--mut);font-weight:400}
+.md .mh{margin:6px 0 4px;font-size:15px;line-height:1.5}
+.ex{margin:6px 0 0;padding:10px 14px;border-left:4px solid var(--gold);background:var(--soft);border-radius:0 12px 12px 0;font-size:15.5px;line-height:1.6}
+.tk:not(.on)>i{color:var(--br)}

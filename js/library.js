@@ -20,35 +20,35 @@ export const DUAS = [
   // ---------- daily ----------
   { id: "d_wake", cat: "daily", t: "When you wake up", ref: "wake", s: "Bukhari 6312", g: "Sahih" },
   { id: "d_toilet_in", cat: "daily", t: "Before entering the toilet", s: "Bukhari 142, Muslim 375 · Bismillah: Tirmidhi 606", g: "Sahih", ph: `
-بِسْمِ اللّٰهِ | Bismillah | In the name of Allah
-اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ | Allahumma inni a'udhu bika minal khubuthi wal khaba'ith | O Allah, I seek refuge in You from the male and female devils`, note: "Say it before you go in, not inside." },
+بِسْمِ اللّٰهِ | Bismillah | In the name of Allah | Allah ke naam se
+اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ | Allahumma inni a'udhu bika minal khubuthi wal khaba'ith | O Allah, I seek refuge in You from the male and female devils | Aye Allah, main Teri panaah maangta hoon sab gande jinn mardon aur aurton (shaitanon) se`, note: "Say it before you go in, not inside." },
   { id: "d_toilet_out", cat: "daily", t: "After leaving the toilet", s: "Abu Dawud 30, Tirmidhi 7", g: "Sahih", ph: `
-غُفْرَانَكَ | Ghufranak | I ask for Your forgiveness` },
+غُفْرَانَكَ | Ghufranak | I ask for Your forgiveness | Main Tujh se maafi maangta hoon` },
   { id: "d_clothes", cat: "daily", t: "When putting on clothes", s: "Abu Dawud 4023", g: "Hasan", ph: `
-الْحَمْدُ لِلّٰهِ الَّذِي كَسَانِي هٰذَا | Alhamdu lillahil ladhi kasani hadha | All praise is for Allah who clothed me with this
-وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ | wa razaqanihi min ghayri hawlin minni wa la quwwah | and provided it for me without any power or strength from me` },
+الْحَمْدُ لِلّٰهِ الَّذِي كَسَانِي هٰذَا | Alhamdu lillahil ladhi kasani hadha | All praise is for Allah who clothed me with this | Sab tareef Allah ke liye hai jisne mujhe yeh pehnaya
+وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ | wa razaqanihi min ghayri hawlin minni wa la quwwah | and provided it for me without any power or strength from me | aur mujhe yeh de diya, meri kisi taaqat aur zor ke baghair` },
   { id: "d_wudu", cat: "daily", t: "After wudu", s: "Muslim 234", g: "Sahih", ph: `
-أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ | Ash-hadu an la ilaha illallahu wahdahu la sharika lah | I testify that none has the right to be worshipped but Allah alone, without partner
-وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ | wa ash-hadu anna Muhammadan 'abduhu wa rasuluh | and I testify that Muhammad is His servant and messenger`, note: "The eight gates of Paradise are opened for whoever says this after a complete wudu." },
+أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ | Ash-hadu an la ilaha illallahu wahdahu la sharika lah | I testify that none has the right to be worshipped but Allah alone, without partner | Main gawahi deta hoon ke Allah ke siwa koi ma'bood nahin, woh akela hai, uska koi shareek nahin
+وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ | wa ash-hadu anna Muhammadan 'abduhu wa rasuluh | and I testify that Muhammad is His servant and messenger | aur main gawahi deta hoon ke Muhammad ﷺ uske bande aur rasool hain`, note: "The eight gates of Paradise are opened for whoever says this after a complete wudu." },
   { id: "d_adhan", cat: "daily", t: "After the adhan", s: "Bukhari 614 · repeat after the muadhin: Bukhari 611", g: "Sahih", ph: `
-اللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّامَّةِ | Allahumma Rabba hadhihid da'watit tammah | O Allah, Lord of this perfect call
-وَالصَّلَاةِ الْقَائِمَةِ | was salatil qa'imah | and of the prayer about to be established
-آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ | ati Muhammadanil wasilata wal fadilah | give Muhammad the Wasilah and the excellence
-وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ | wab'athhu maqamam mahmudanil ladhi wa'adtah | and raise him to the praised station You promised him`, note: "First repeat each phrase after the muadhin. Whoever says this dua after the adhan gets the Prophet's ﷺ intercession." },
+اللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّامَّةِ | Allahumma Rabba hadhihid da'watit tammah | O Allah, Lord of this perfect call | Aye Allah, is mukammal pukaar ke Rab
+وَالصَّلَاةِ الْقَائِمَةِ | was salatil qa'imah | and of the prayer about to be established | aur is khadi hone wali namaz ke (Rab)
+آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ | ati Muhammadanil wasilata wal fadilah | give Muhammad the Wasilah and the excellence | Muhammad ﷺ ko wasila aur fazilat ata farma
+وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ | wab'athhu maqamam mahmudanil ladhi wa'adtah | and raise him to the praised station You promised him | aur unhein us maqaam-e-mahmood par pahuncha jiska Tune unse wada kiya hai`, note: "First repeat each phrase after the muadhin. Whoever says this dua after the adhan gets the Prophet's ﷺ intercession." },
   { id: "d_min", cat: "daily", t: "Entering the masjid", ref: "min", s: "Muslim 713", g: "Sahih" },
   { id: "d_mout", cat: "daily", t: "Leaving the masjid", ref: "mout", s: "Muslim 713", g: "Sahih" },
   { id: "d_sleep", cat: "daily", t: "Going to sleep", ref: "bsk", s: "Bukhari 6324", g: "Sahih" },
 
   // ---------- food ----------
   { id: "f_before", cat: "food", t: "Before eating", s: "Abu Dawud 3767, Tirmidhi 1858", g: "Sahih", ph: `
-بِسْمِ اللّٰهِ | Bismillah | In the name of Allah
-بِسْمِ اللّٰهِ أَوَّلَهُ وَآخِرَهُ | Bismillahi awwalahu wa akhirah | In the name of Allah at its beginning and its end`, note: "Say Bismillah before eating. If you forgot at the start, say the second line when you remember." },
+بِسْمِ اللّٰهِ | Bismillah | In the name of Allah | Allah ke naam se
+بِسْمِ اللّٰهِ أَوَّلَهُ وَآخِرَهُ | Bismillahi awwalahu wa akhirah | In the name of Allah at its beginning and its end | Allah ke naam se, shuru mein bhi aur aakhir mein bhi`, note: "Say Bismillah before eating. If you forgot at the start, say the second line when you remember." },
   { id: "f_after", cat: "food", t: "After eating", s: "Abu Dawud 4023, Tirmidhi 3458", g: "Hasan", ph: `
-الْحَمْدُ لِلّٰهِ الَّذِي أَطْعَمَنِي هٰذَا | Alhamdu lillahil ladhi at'amani hadha | All praise is for Allah who fed me this
-وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ | wa razaqanihi min ghayri hawlin minni wa la quwwah | and provided it for me without any power or strength from me`, note: "The hadith says past (minor) sins are forgiven for whoever says it." },
+الْحَمْدُ لِلّٰهِ الَّذِي أَطْعَمَنِي هٰذَا | Alhamdu lillahil ladhi at'amani hadha | All praise is for Allah who fed me this | Sab tareef Allah ke liye hai jisne mujhe yeh khilaya
+وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ | wa razaqanihi min ghayri hawlin minni wa la quwwah | and provided it for me without any power or strength from me | aur mujhe yeh de diya, meri kisi taaqat aur zor ke baghair`, note: "The hadith says past (minor) sins are forgiven for whoever says it." },
   { id: "f_host", cat: "food", t: "For the one who fed you", s: "Muslim 2055", g: "Sahih", ph: `
-اللّٰهُمَّ أَطْعِمْ مَنْ أَطْعَمَنِي | Allahumma at'im man at'amani | O Allah, feed the one who fed me
-وَاسْقِ مَنْ سَقَانِي | wasqi man saqani | and give drink to the one who gave me drink` },
+اللّٰهُمَّ أَطْعِمْ مَنْ أَطْعَمَنِي | Allahumma at'im man at'amani | O Allah, feed the one who fed me | Aye Allah, jisne mujhe khilaya use khila
+وَاسْقِ مَنْ سَقَانِي | wasqi man saqani | and give drink to the one who gave me drink | aur jisne mujhe pilaya use pila` },
 
   // ---------- business and provision ----------
   { id: "w_kifaya", cat: "work", t: "Halal provision that is enough", ref: "kifaya", s: "Tirmidhi 3563", g: "Hasan" },
@@ -58,45 +58,45 @@ export const DUAS = [
   { id: "w_shukr", cat: "work", t: "Be grateful and Allah gives more", ref: "shukr", s: "Quran 14:7", g: "Quran" },
   { id: "w_debt", cat: "work", t: "Worry and debt", ref: "ham", s: "Bukhari 6369", g: "Sahih" },
   { id: "w_guest", cat: "work", t: "The guest's dua for the host (for your customers)", s: "Muslim 2042", g: "Sahih", ph: `
-اللّٰهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ | Allahumma barik lahum fima razaqtahum | O Allah, bless them in what You have provided for them
-وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ | waghfir lahum warhamhum | and forgive them and have mercy on them`, note: "The Prophet ﷺ said this after eating at a family's home. Say it for anyone who feeds you. You may display it so people who eat at your shop can make this dua for you." },
+اللّٰهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ | Allahumma barik lahum fima razaqtahum | O Allah, bless them in what You have provided for them | Aye Allah, jo rizq Tune unhein diya usmein barkat de
+وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ | waghfir lahum warhamhum | and forgive them and have mercy on them | aur unhein bakhsh de aur un par reham farma`, note: "The Prophet ﷺ said this after eating at a family's home. Say it for anyone who feeds you. You may display it so people who eat at your shop can make this dua for you." },
 
   // ---------- home and travel ----------
   { id: "h_leave", cat: "home", t: "Leaving the house", ref: "leave", s: "Abu Dawud 5095, Tirmidhi 3426", g: "Sahih" },
   { id: "h_enter", cat: "home", t: "Entering the house", s: "Muslim 2018 · salam: Quran 24:61", g: "Sahih", ph: `
-بِسْمِ اللّٰهِ | Bismillah | In the name of Allah`, note: "When a person mentions Allah on entering and at the meal, Satan says to his companions: no place to stay and no dinner for you. Then greet your family with salam." },
+بِسْمِ اللّٰهِ | Bismillah | In the name of Allah | Allah ke naam se`, note: "When a person mentions Allah on entering and at the meal, Satan says to his companions: no place to stay and no dinner for you. Then greet your family with salam." },
   { id: "h_ride", cat: "home", t: "Riding a vehicle or starting a journey", s: "Quran 43:13-14 · Abu Dawud 2602, Muslim 1342", g: "Quran", ph: `
-سُبْحَانَ الَّذِي سَخَّرَ لَنَا هٰذَا | Subhanal ladhi sakhkhara lana hadha | Glory be to the One who made this serve us
-وَمَا كُنَّا لَهُ مُقْرِنِينَ | wa ma kunna lahu muqrinin | we could never have done it ourselves
-وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ | wa inna ila Rabbina lamunqalibun | and to our Lord we will surely return`, note: "Say Bismillah as you get on and Alhamdulillah once seated, then these words. Ali then said Alhamdulillah 3 times and Allahu Akbar 3 times (Abu Dawud 2602). At the start of a journey, say Allahu Akbar 3 times before it (Muslim 1342)." },
+سُبْحَانَ الَّذِي سَخَّرَ لَنَا هٰذَا | Subhanal ladhi sakhkhara lana hadha | Glory be to the One who made this serve us | Paak hai woh jisne ise hamare kaam mein laga diya
+وَمَا كُنَّا لَهُ مُقْرِنِينَ | wa ma kunna lahu muqrinin | we could never have done it ourselves | aur hum ise qaabu mein karne wale nahin the
+وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ | wa inna ila Rabbina lamunqalibun | and to our Lord we will surely return | aur beshak hum apne Rab ki taraf lautne wale hain`, note: "Say Bismillah as you get on and Alhamdulillah once seated, then these words. Ali then said Alhamdulillah 3 times and Allahu Akbar 3 times (Abu Dawud 2602). At the start of a journey, say Allahu Akbar 3 times before it (Muslim 1342)." },
   { id: "h_stop", cat: "home", t: "Stopping at a new place", ref: "kal", s: "Muslim 2708", g: "Sahih" },
   { id: "h_return", cat: "home", t: "Coming back from a journey", s: "Muslim 1342 · Bukhari 1797 (adds sajidun: prostrating)", g: "Sahih", ph: `
-آيِبُونَ تَائِبُونَ عَابِدُونَ | Ayibuna, ta'ibuna, 'abiduna | (We are) returning, repenting, worshipping
-لِرَبِّنَا حَامِدُونَ | li Rabbina hamidun | and praising our Lord` },
+آيِبُونَ تَائِبُونَ عَابِدُونَ | Ayibuna, ta'ibuna, 'abiduna | (We are) returning, repenting, worshipping | Hum (ghar) lautne wale, tauba karne wale, ibaadat karne wale
+لِرَبِّنَا حَامِدُونَ | li Rabbina hamidun | and praising our Lord | apne Rab ki tareef karne wale hain` },
 
   // ---------- weather ----------
   { id: "w_rain", cat: "weather", t: "When it rains", s: "Bukhari 1032", g: "Sahih", ph: `
-اللّٰهُمَّ صَيِّبًا نَافِعًا | Allahumma sayyiban nafi'a | O Allah, (make it) a beneficial rain` },
+اللّٰهُمَّ صَيِّبًا نَافِعًا | Allahumma sayyiban nafi'a | O Allah, (make it) a beneficial rain | Aye Allah, faida dene wali barish ho` },
   { id: "w_after", cat: "weather", t: "After the rain", s: "Bukhari 846, Muslim 71", g: "Sahih", ph: `
-مُطِرْنَا بِفَضْلِ اللّٰهِ وَرَحْمَتِهِ | Mutirna bi fadlillahi wa rahmatih | We were given rain by the grace and mercy of Allah` },
+مُطِرْنَا بِفَضْلِ اللّٰهِ وَرَحْمَتِهِ | Mutirna bi fadlillahi wa rahmatih | We were given rain by the grace and mercy of Allah | Hum par Allah ke fazl aur rehmat se barish hui` },
   { id: "w_wind", cat: "weather", t: "When a strong wind blows", s: "Muslim 899", g: "Sahih", ph: `
-اللّٰهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا | Allahumma inni as'aluka khayraha | O Allah, I ask You for its good
-وَخَيْرَ مَا فِيهَا وَخَيْرَ مَا أُرْسِلَتْ بِهِ | wa khayra ma fiha wa khayra ma ursilat bih | the good in it and the good it was sent with
-وَأَعُوذُ بِكَ مِنْ شَرِّهَا | wa a'udhu bika min sharriha | and I seek refuge in You from its evil
-وَشَرِّ مَا فِيهَا وَشَرِّ مَا أُرْسِلَتْ بِهِ | wa sharri ma fiha wa sharri ma ursilat bih | the evil in it and the evil it was sent with` },
+اللّٰهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا | Allahumma inni as'aluka khayraha | O Allah, I ask You for its good | Aye Allah, main Tujh se is (hawa) ki bhalai maangta hoon
+وَخَيْرَ مَا فِيهَا وَخَيْرَ مَا أُرْسِلَتْ بِهِ | wa khayra ma fiha wa khayra ma ursilat bih | the good in it and the good it was sent with | aur jo kuch isme hai uski bhalai, aur jis cheez ke saath yeh bheji gayi uski bhalai
+وَأَعُوذُ بِكَ مِنْ شَرِّهَا | wa a'udhu bika min sharriha | and I seek refuge in You from its evil | aur main Teri panaah maangta hoon uski buraai se
+وَشَرِّ مَا فِيهَا وَشَرِّ مَا أُرْسِلَتْ بِهِ | wa sharri ma fiha wa sharri ma ursilat bih | the evil in it and the evil it was sent with | aur jo kuch isme hai uski buraai se, aur jis cheez ke saath yeh bheji gayi uski buraai se` },
 
   // ---------- hardship ----------
   { id: "x_yunus", cat: "hard", t: "Dua of Prophet Yunus (in distress)", ref: "yunus", s: "Quran 21:87 · Tirmidhi 3505", g: "Quran" },
   { id: "x_karb", cat: "hard", t: "Dua in great distress", s: "Bukhari 6346, Muslim 2730", g: "Sahih", ph: `
-لَا إِلٰهَ إِلَّا اللّٰهُ الْعَظِيمُ الْحَلِيمُ | La ilaha illallahul 'Azimul Halim | There is no god but Allah, the Mighty, the Forbearing
-لَا إِلٰهَ إِلَّا اللّٰهُ رَبُّ الْعَرْشِ الْعَظِيمِ | La ilaha illallahu Rabbul 'Arshil 'Azim | There is no god but Allah, Lord of the Mighty Throne
-لَا إِلٰهَ إِلَّا اللّٰهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ | La ilaha illallahu Rabbus samawati wa Rabbul ardi wa Rabbul 'Arshil Karim | There is no god but Allah, Lord of the heavens, Lord of the earth and Lord of the Noble Throne` },
+لَا إِلٰهَ إِلَّا اللّٰهُ الْعَظِيمُ الْحَلِيمُ | La ilaha illallahul 'Azimul Halim | There is no god but Allah, the Mighty, the Forbearing | Allah ke siwa koi ma'bood nahin, woh badi azmat wala, bardbaar hai
+لَا إِلٰهَ إِلَّا اللّٰهُ رَبُّ الْعَرْشِ الْعَظِيمِ | La ilaha illallahu Rabbul 'Arshil 'Azim | There is no god but Allah, Lord of the Mighty Throne | Allah ke siwa koi ma'bood nahin, azeem arsh ka Rab
+لَا إِلٰهَ إِلَّا اللّٰهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ | La ilaha illallahu Rabbus samawati wa Rabbul ardi wa Rabbul 'Arshil Karim | There is no god but Allah, Lord of the heavens, Lord of the earth and Lord of the Noble Throne | Allah ke siwa koi ma'bood nahin, aasmanon ka Rab, zameen ka Rab aur izzat wale arsh ka Rab` },
   { id: "x_hasbuna", cat: "hard", t: "When people frighten you", s: "Quran 3:173 · Bukhari 4563", g: "Quran", ph: `
-حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيلُ | Hasbunallahu wa ni'mal wakil | Allah is enough for us, and He is the best One to rely on`, note: "Ibrahim said it when he was thrown into the fire, and the Prophet ﷺ and the Companions said it when told an army had gathered against them." },
+حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيلُ | Hasbunallahu wa ni'mal wakil | Allah is enough for us, and He is the best One to rely on | Hamein Allah kaafi hai, aur woh behtareen kaam banane wala hai`, note: "Ibrahim said it when he was thrown into the fire, and the Prophet ﷺ and the Companions said it when told an army had gathered against them." },
   { id: "x_loss", cat: "hard", t: "When something bad happens or you lose something", s: "Quran 2:156 · Muslim 918", g: "Sahih", ph: `
-إِنَّا لِلّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ | Inna lillahi wa inna ilayhi raji'un | We belong to Allah and to Him we return
-اللّٰهُمَّ أْجُرْنِي فِي مُصِيبَتِي | Allahumma'jurni fi musibati | O Allah, reward me in my loss
-وَأَخْلِفْ لِي خَيْرًا مِنْهَا | wa akhlif li khayran minha | and give me something better in its place`, note: "Umm Salamah said it when her husband died, and Allah gave her the Prophet ﷺ as a husband." },
+إِنَّا لِلّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ | Inna lillahi wa inna ilayhi raji'un | We belong to Allah and to Him we return | Hum Allah hi ke hain aur hum usi ki taraf lautne wale hain
+اللّٰهُمَّ أْجُرْنِي فِي مُصِيبَتِي | Allahumma'jurni fi musibati | O Allah, reward me in my loss | Aye Allah, meri musibat par mujhe ajr de
+وَأَخْلِفْ لِي خَيْرًا مِنْهَا | wa akhlif li khayran minha | and give me something better in its place | aur mujhe uske badle usse behtar ata farma`, note: "Umm Salamah said it when her husband died, and Allah gave her the Prophet ﷺ as a husband." },
   { id: "x_ham", cat: "hard", t: "Worry, grief and debt", ref: "ham", s: "Bukhari 6369", g: "Sahih" },
   { id: "x_yah", cat: "hard", t: "Asking for help in everything", ref: "yah", s: "Hakim, Nasai", g: "Hasan" },
   { id: "x_shf", cat: "hard", t: "Healing dua (for someone sick)", ref: "shf", s: "Bukhari 5675, Muslim 2191", g: "Sahih" },
@@ -104,7 +104,7 @@ export const DUAS = [
   // ---------- forgiveness ----------
   { id: "g_tawbah", cat: "forgive", t: "Forgive me and accept my repentance", ref: "tawb", s: "Abu Dawud 1516, Tirmidhi 3434", g: "Sahih" },
   { id: "g_atub", cat: "forgive", t: "Astaghfirullah wa atubu ilayh", s: "Bukhari 6307", g: "Sahih", ph: `
-أَسْتَغْفِرُ اللّٰهَ وَأَتُوبُ إِلَيْهِ | Astaghfirullaha wa atubu ilayh | I ask Allah to forgive me and I turn to Him in repentance`, note: "The Prophet ﷺ said he asked Allah's forgiveness and repented to Him more than seventy times a day." },
+أَسْتَغْفِرُ اللّٰهَ وَأَتُوبُ إِلَيْهِ | Astaghfirullaha wa atubu ilayh | I ask Allah to forgive me and I turn to Him in repentance | Main Allah se maafi maangta hoon aur usi ki taraf tauba karta hoon`, note: "The Prophet ﷺ said he asked Allah's forgiveness and repented to Him more than seventy times a day." },
   { id: "g_say", cat: "forgive", t: "Sayyid al-Istighfar (master of forgiveness)", ref: "say", s: "Bukhari 6306", g: "Sahih" },
   { id: "g_abubakr", cat: "forgive", t: "I have wronged myself (taught to Abu Bakr)", ref: "abubakr", s: "Bukhari 834, Muslim 2705", g: "Sahih" },
   { id: "g_qadr", cat: "forgive", t: "Dua for Laylat al-Qadr", ref: "afuw", s: "Tirmidhi 3513, Ibn Majah 3850", g: "Sahih" },
@@ -113,77 +113,77 @@ export const DUAS = [
   { id: "p_mercy", cat: "family", t: "Mercy for your parents", ref: "p1724", s: "Quran 17:24", g: "Quran" },
   { id: "p_forgive", cat: "family", t: "Forgive me and my parents", ref: "p1441", s: "Quran 14:41", g: "Quran" },
   { id: "k_salih", cat: "family", t: "For righteous children (Ibrahim's dua)", s: "Quran 37:100", g: "Quran", ph: `
-رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ | Rabbi hab li minas salihin | My Lord, grant me (a child) from the righteous` },
+رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ | Rabbi hab li minas salihin | My Lord, grant me (a child) from the righteous | Aye mere Rab, mujhe nek logon mein se (aulaad) ata farma` },
   { id: "k_qurrah", cat: "family", t: "Joy in your spouse and children", s: "Quran 25:74", g: "Quran", ph: `
-رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ | Rabbana hab lana min azwajina wa dhurriyyatina qurrata a'yun | Our Lord, give us comfort of the eyes in our spouses and children
-وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا | waj'alna lil muttaqina imama | and make us an example for the God-conscious` },
+رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ | Rabbana hab lana min azwajina wa dhurriyyatina qurrata a'yun | Our Lord, give us comfort of the eyes in our spouses and children | Aye hamare Rab, hamein hamari biwiyon aur aulaad se aankhon ki thandak ata farma
+وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا | waj'alna lil muttaqina imama | and make us an example for the God-conscious | aur hamein parhezgaaron ka imam bana` },
   { id: "k_salah", cat: "family", t: "That you and your children keep praying", s: "Quran 14:40", g: "Quran", ph: `
-رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي | Rabbij'alni muqimas salati wa min dhurriyyati | My Lord, make me and my children keep up the prayer
-رَبَّنَا وَتَقَبَّلْ دُعَاءِ | Rabbana wa taqabbal du'a' | Our Lord, and accept my prayer` },
+رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي | Rabbij'alni muqimas salati wa min dhurriyyati | My Lord, make me and my children keep up the prayer | Aye mere Rab, mujhe namaz qaayam karne wala bana, aur meri aulaad ko bhi
+رَبَّنَا وَتَقَبَّلْ دُعَاءِ | Rabbana wa taqabbal du'a' | Our Lord, and accept my prayer | aye hamare Rab, aur meri dua qubool farma` },
   { id: "k_protect", cat: "family", t: "Protection for a child", s: "Bukhari 3371", g: "Sahih", ph: `
-أُعِيذُكَ بِكَلِمَاتِ اللّٰهِ التَّامَّةِ | U'idhuka bikalimatillahit tammah | I place you under the protection of Allah's perfect words
-مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ | min kulli shaytanin wa hammah | from every devil and every harmful creature
-وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ | wa min kulli 'aynin lammah | and from every evil eye`, note: "The Prophet ﷺ said this over Hasan and Husayn as 'u'idhukuma' (for two). For one boy say u'idhuka, for a girl u'idhuki." },
+أُعِيذُكَ بِكَلِمَاتِ اللّٰهِ التَّامَّةِ | U'idhuka bikalimatillahit tammah | I place you under the protection of Allah's perfect words | Main tujhe Allah ke mukammal kalmaat ki panaah mein deta hoon
+مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ | min kulli shaytanin wa hammah | from every devil and every harmful creature | har shaitan aur zehreeli cheez se
+وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ | wa min kulli 'aynin lammah | and from every evil eye | aur har nuksaan pahunchane wali buri nazar se`, note: "The Prophet ﷺ said this over Hasan and Husayn as 'u'idhukuma' (for two). For one boy say u'idhuka, for a girl u'idhuki." },
 
   // ---------- knowledge and guidance ----------
   { id: "l_zidni", cat: "learn", t: "Increase me in knowledge", s: "Quran 20:114", g: "Quran", ph: `
-رَبِّ زِدْنِي عِلْمًا | Rabbi zidni 'ilma | My Lord, increase me in knowledge` },
+رَبِّ زِدْنِي عِلْمًا | Rabbi zidni 'ilma | My Lord, increase me in knowledge | Aye mere Rab, mere ilm mein izafa farma` },
   { id: "l_ilm", cat: "learn", t: "Beneficial knowledge (after Fajr)", ref: "ilm", s: "Ibn Majah 925", g: "Hasan" },
   { id: "l_musa", cat: "learn", t: "Before speaking, studying or an exam (Musa's dua)", s: "Quran 20:25-28", g: "Quran", ph: `
-رَبِّ اشْرَحْ لِي صَدْرِي | Rabbishrah li sadri | My Lord, open my chest for me
-وَيَسِّرْ لِي أَمْرِي | wa yassir li amri | make my task easy for me
-وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي | wahlul 'uqdatam min lisani | and untie the knot from my tongue
-يَفْقَهُوا قَوْلِي | yafqahu qawli | so that they understand what I say` },
+رَبِّ اشْرَحْ لِي صَدْرِي | Rabbishrah li sadri | My Lord, open my chest for me | Aye mere Rab, mera seena khol de
+وَيَسِّرْ لِي أَمْرِي | wa yassir li amri | make my task easy for me | aur mera kaam aasaan kar de
+وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي | wahlul 'uqdatam min lisani | and untie the knot from my tongue | aur meri zubaan ki girah khol de
+يَفْقَهُوا قَوْلِي | yafqahu qawli | so that they understand what I say | taake woh meri baat samajh sakein` },
   { id: "l_atina", cat: "learn", t: "Good in this world and the next", s: "Quran 2:201 · Bukhari 6389", g: "Quran", ph: `
-رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً | Rabbana atina fid dunya hasanah | Our Lord, give us good in this world
-وَفِي الْآخِرَةِ حَسَنَةً | wa fil akhirati hasanah | and good in the Hereafter
-وَقِنَا عَذَابَ النَّارِ | wa qina 'adhaban nar | and protect us from the punishment of the Fire`, note: "Anas said this was the dua the Prophet ﷺ made most often." },
+رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً | Rabbana atina fid dunya hasanah | Our Lord, give us good in this world | Aye hamare Rab, hamein duniya mein bhalai de
+وَفِي الْآخِرَةِ حَسَنَةً | wa fil akhirati hasanah | and good in the Hereafter | aur aakhirat mein bhi bhalai
+وَقِنَا عَذَابَ النَّارِ | wa qina 'adhaban nar | and protect us from the punishment of the Fire | aur hamein dozakh ke azaab se bacha`, note: "Anas said this was the dua the Prophet ﷺ made most often." },
   { id: "l_heart", cat: "learn", t: "Keep my heart firm", s: "Tirmidhi 2140", g: "Sahih", ph: `
-يَا مُقَلِّبَ الْقُلُوبِ | Ya Muqallibal qulub | O Turner of hearts
-ثَبِّتْ قَلْبِي عَلَىٰ دِينِكَ | thabbit qalbi 'ala dinik | keep my heart firm on Your religion`, note: "Anas said the Prophet ﷺ often made this dua." },
+يَا مُقَلِّبَ الْقُلُوبِ | Ya Muqallibal qulub | O Turner of hearts | Aye dilon ko palatne wale
+ثَبِّتْ قَلْبِي عَلَىٰ دِينِكَ | thabbit qalbi 'ala dinik | keep my heart firm on Your religion | mere dil ko apne deen par jama de`, note: "Anas said the Prophet ﷺ often made this dua." },
   { id: "l_afw", cat: "learn", t: "Pardon and well-being", ref: "afw", s: "Abu Dawud 5074, Ibn Majah 3871", g: "Sahih" },
   { id: "l_istikhara", cat: "learn", t: "Istikhara: asking Allah to choose for you", s: "Bukhari 6382", g: "Sahih", ph: `
-اللّٰهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ | Allahumma inni astakhiruka bi 'ilmik | O Allah, I ask You to guide me to the good by Your knowledge
-وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ | wa astaqdiruka bi qudratik | and I ask You for ability by Your power
-وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ | wa as'aluka min fadlikal 'azim | and I ask You from Your great bounty
-فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ | fa innaka taqdiru wa la aqdir | for You are able and I am not
-وَتَعْلَمُ وَلَا أَعْلَمُ وَأَنْتَ عَلَّامُ الْغُيُوبِ | wa ta'lamu wa la a'lamu wa anta 'allamul ghuyub | You know and I do not, and You know all that is hidden
-اللّٰهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هٰذَا الْأَمْرَ | Allahumma in kunta ta'lamu anna hadhal amra | O Allah, if You know that this matter (name it)
-خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي | khayrun li fi dini wa ma'ashi wa 'aqibati amri | is good for me in my religion, my life and my end
-فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ | faqdurhu li wa yassirhu li thumma barik li fih | then decree it for me, make it easy for me, and bless it for me
-وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هٰذَا الْأَمْرَ | wa in kunta ta'lamu anna hadhal amra | and if You know that this matter
-شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي | sharrun li fi dini wa ma'ashi wa 'aqibati amri | is bad for me in my religion, my life and my end
-فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ | fasrifhu 'anni wasrifni 'anh | then turn it away from me and turn me away from it
-وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ | waqdur liyal khayra haythu kana thumma ardini bih | and decree for me the good wherever it is, and make me content with it`, note: "Pray two rakat that are not fard, then say this. Where it says 'this matter', think of or name your matter. Then go ahead with what you feel is best, trusting Allah." },
+اللّٰهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ | Allahumma inni astakhiruka bi 'ilmik | O Allah, I ask You to guide me to the good by Your knowledge | Aye Allah, main Tere ilm ke zariye Tujh se bhalai maangta hoon
+وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ | wa astaqdiruka bi qudratik | and I ask You for ability by Your power | aur Teri qudrat ke zariye Tujh se taaqat maangta hoon
+وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ | wa as'aluka min fadlikal 'azim | and I ask You from Your great bounty | aur Tujh se Tera bada fazl maangta hoon
+فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ | fa innaka taqdiru wa la aqdir | for You are able and I am not | kyunki Tu qudrat rakhta hai aur mujhe qudrat nahin
+وَتَعْلَمُ وَلَا أَعْلَمُ وَأَنْتَ عَلَّامُ الْغُيُوبِ | wa ta'lamu wa la a'lamu wa anta 'allamul ghuyub | You know and I do not, and You know all that is hidden | Tu jaanta hai aur main nahin jaanta, aur Tu chhupi baaton ko khoob jaanne wala hai
+اللّٰهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هٰذَا الْأَمْرَ | Allahumma in kunta ta'lamu anna hadhal amra | O Allah, if You know that this matter (name it) | Aye Allah, agar Tu jaanta hai ke yeh kaam (iska naam lein)
+خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي | khayrun li fi dini wa ma'ashi wa 'aqibati amri | is good for me in my religion, my life and my end | mere deen, meri zindagi aur anjaam-e-kaar ke liye behtar hai
+فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ | faqdurhu li wa yassirhu li thumma barik li fih | then decree it for me, make it easy for me, and bless it for me | to ise mere naseeb mein likh de, mere liye aasaan kar de, phir usmein barkat de
+وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هٰذَا الْأَمْرَ | wa in kunta ta'lamu anna hadhal amra | and if You know that this matter | aur agar Tu jaanta hai ke yeh kaam
+شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي | sharrun li fi dini wa ma'ashi wa 'aqibati amri | is bad for me in my religion, my life and my end | mere deen, meri zindagi aur anjaam-e-kaar ke liye bura hai
+فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ | fasrifhu 'anni wasrifni 'anh | then turn it away from me and turn me away from it | to ise mujhse hata de aur mujhe isse hata de
+وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ | waqdur liyal khayra haythu kana thumma ardini bih | and decree for me the good wherever it is, and make me content with it | aur jahan bhi bhalai ho woh mere naseeb mein likh de, phir mujhe usse raazi kar de`, note: "Pray two rakat that are not fard, then say this. Where it says 'this matter', think of or name your matter. Then go ahead with what you feel is best, trusting Allah." },
 
   // ---------- manners ----------
   { id: "m_salam", cat: "manners", t: "Greeting with salam", s: "Abu Dawud 5195, Tirmidhi 2689 · Quran 4:86", g: "Sahih", ph: `
-السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ | As-salamu 'alaykum wa rahmatullahi wa barakatuh | Peace be upon you, and the mercy of Allah and His blessings
-وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ | Wa 'alaykumus salam wa rahmatullahi wa barakatuh | And upon you be peace, and the mercy of Allah and His blessings (the reply)`, note: "Each part earns ten rewards: 10, 20 or 30 for the full greeting. Reply with the same or better (Quran 4:86)." },
+السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ | As-salamu 'alaykum wa rahmatullahi wa barakatuh | Peace be upon you, and the mercy of Allah and His blessings | Aap par salaamti ho, aur Allah ki rehmat aur barkatein
+وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ | Wa 'alaykumus salam wa rahmatullahi wa barakatuh | And upon you be peace, and the mercy of Allah and His blessings (the reply) | Aur aap par bhi salaamti ho, aur Allah ki rehmat aur barkatein (jawab)`, note: "Each part earns ten rewards: 10, 20 or 30 for the full greeting. Reply with the same or better (Quran 4:86)." },
   { id: "m_sneeze", cat: "manners", t: "Sneezing", s: "Bukhari 6224", g: "Sahih", ph: `
-الْحَمْدُ لِلّٰهِ | Alhamdulillah | All praise is for Allah (the one who sneezes)
-يَرْحَمُكَ اللّٰهُ | Yarhamukallah | May Allah have mercy on you (the one who hears)
-يَهْدِيكُمُ اللّٰهُ وَيُصْلِحُ بَالَكُمْ | Yahdikumullahu wa yuslihu balakum | May Allah guide you and set your affairs right (the reply)` },
+الْحَمْدُ لِلّٰهِ | Alhamdulillah | All praise is for Allah (the one who sneezes) | Sab tareef Allah ke liye hai (chheenkne wala)
+يَرْحَمُكَ اللّٰهُ | Yarhamukallah | May Allah have mercy on you (the one who hears) | Allah tum par reham kare (sunne wala)
+يَهْدِيكُمُ اللّٰهُ وَيُصْلِحُ بَالَكُمْ | Yahdikumullahu wa yuslihu balakum | May Allah guide you and set your affairs right (the reply) | Allah tumhein hidayat de aur tumhara haal durust kare (jawab)` },
   { id: "m_anger", cat: "manners", t: "When you get angry", s: "Bukhari 3282, Muslim 2610 · sitting down: Abu Dawud 4782", g: "Sahih", ph: `
-أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ | A'udhu billahi minash shaytanir rajim | I seek refuge in Allah from Satan, the outcast`, note: "If you are standing, sit down; if that does not help, lie down." },
+أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ | A'udhu billahi minash shaytanir rajim | I seek refuge in Allah from Satan, the outcast | Main mardood Shaitan se Allah ki panaah maangta hoon`, note: "If you are standing, sit down; if that does not help, lie down." },
   { id: "m_thanks", cat: "manners", t: "Thanking someone", s: "Tirmidhi 2035", g: "Sahih", ph: `
-جَزَاكَ اللّٰهُ خَيْرًا | Jazakallahu khayran | May Allah reward you with good`, note: "Whoever says this to someone who did him a favour has praised him fully." },
+جَزَاكَ اللّٰهُ خَيْرًا | Jazakallahu khayran | May Allah reward you with good | Allah tumhein behtareen badla de`, note: "Whoever says this to someone who did him a favour has praised him fully." },
   { id: "m_inshallah", cat: "manners", t: "Talking about future plans", s: "Quran 18:23-24", g: "Quran", ph: `
-إِنْ شَاءَ اللّٰهُ | In sha Allah | If Allah wills`, note: "Never say 'I will do it tomorrow' without adding: if Allah wills." },
+إِنْ شَاءَ اللّٰهُ | In sha Allah | If Allah wills | Agar Allah ne chaha`, note: "Never say 'I will do it tomorrow' without adding: if Allah wills." },
   { id: "m_mashallah", cat: "manners", t: "Seeing something you like", s: "Quran 18:39", g: "Quran", ph: `
-مَا شَاءَ اللّٰهُ لَا قُوَّةَ إِلَّا بِاللّٰهِ | Ma sha Allah, la quwwata illa billah | What Allah wills (happens); there is no power except with Allah`, note: "Said about your own blessings or someone else's, so you remember they are from Allah." },
+مَا شَاءَ اللّٰهُ لَا قُوَّةَ إِلَّا بِاللّٰهِ | Ma sha Allah, la quwwata illa billah | What Allah wills (happens); there is no power except with Allah | Jo Allah ne chaha (wahi hota hai); Allah ke siwa kisi mein taaqat nahin`, note: "Said about your own blessings or someone else's, so you remember they are from Allah." },
   { id: "m_good", cat: "manners", t: "When good news comes, and when it does not", s: "Ibn Majah 3803", g: "Hasan", ph: `
-الْحَمْدُ لِلّٰهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ | Alhamdu lillahil ladhi bi ni'matihi tatimmus salihat | All praise is for Allah, by whose favour good things are completed
-الْحَمْدُ لِلّٰهِ عَلَىٰ كُلِّ حَالٍ | Alhamdu lillahi 'ala kulli hal | All praise is for Allah in every situation`, note: "The first for something pleasing, the second for something you dislike." },
+الْحَمْدُ لِلّٰهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ | Alhamdu lillahil ladhi bi ni'matihi tatimmus salihat | All praise is for Allah, by whose favour good things are completed | Sab tareef Allah ke liye hai jiske fazl se nek kaam poore hote hain
+الْحَمْدُ لِلّٰهِ عَلَىٰ كُلِّ حَالٍ | Alhamdu lillahi 'ala kulli hal | All praise is for Allah in every situation | Sab tareef Allah ke liye hai har haal mein`, note: "The first for something pleasing, the second for something you dislike." },
   { id: "m_iftar", cat: "manners", t: "Breaking the fast", s: "Abu Dawud 2357", g: "Hasan", ph: `
-ذَهَبَ الظَّمَأُ | Dhahabaz zama' | The thirst is gone
-وَابْتَلَّتِ الْعُرُوقُ | wabtallatil 'uruq | the veins are moist
-وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللّٰهُ | wa thabatal ajru in sha Allah | and the reward is certain, if Allah wills`, note: "Say Bismillah and eat first, then this. 'Allahumma laka sumtu...' is widely said, but its chain is weak (Abu Dawud 2358, mursal)." },
+ذَهَبَ الظَّمَأُ | Dhahabaz zama' | The thirst is gone | Pyaas bujh gayi
+وَابْتَلَّتِ الْعُرُوقُ | wabtallatil 'uruq | the veins are moist | rag-rag tar ho gayi
+وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللّٰهُ | wa thabatal ajru in sha Allah | and the reward is certain, if Allah wills | aur ajr pakka ho gaya, agar Allah ne chaha`, note: "Say Bismillah and eat first, then this. 'Allahumma laka sumtu...' is widely said, but its chain is weak (Abu Dawud 2358, mursal)." },
   { id: "m_moon", cat: "manners", t: "Seeing the new moon", s: "Tirmidhi 3451", g: "Hasan", ph: `
-اللّٰهُمَّ أَهِلَّهُ عَلَيْنَا | Allahumma ahillahu 'alayna | O Allah, bring it upon us
-بِالْيُمْنِ وَالْإِيمَانِ | bil yumni wal iman | with blessing and faith
-وَالسَّلَامَةِ وَالْإِسْلَامِ | was salamati wal Islam | with safety and Islam
-رَبِّي وَرَبُّكَ اللّٰهُ | Rabbi wa Rabbukallah | (O moon) my Lord and your Lord is Allah`, note: "A lovely one to teach children at the start of every Hijri month (see the Calendar tab)." },
+اللّٰهُمَّ أَهِلَّهُ عَلَيْنَا | Allahumma ahillahu 'alayna | O Allah, bring it upon us | Aye Allah, is chaand ko hum par le aa
+بِالْيُمْنِ وَالْإِيمَانِ | bil yumni wal iman | with blessing and faith | barkat aur imaan ke saath
+وَالسَّلَامَةِ وَالْإِسْلَامِ | was salamati wal Islam | with safety and Islam | salaamti aur Islam ke saath
+رَبِّي وَرَبُّكَ اللّٰهُ | Rabbi wa Rabbukallah | (O moon) my Lord and your Lord is Allah | (aye chaand) mera Rab aur tera Rab Allah hai`, note: "A lovely one to teach children at the start of every Hijri month (see the Calendar tab)." },
 ];
 
 // Short hadith for daily life. ar = the Prophet's ﷺ words (the key sentence), do = how to live it today.
@@ -418,28 +418,28 @@ export const SURAHS = [
   { id: "imran", t: "Last ten verses of Al-Imran", ar: "خَوَاتِيمُ آلِ عِمْرَان", n: "3:190-200", when: "When you wake at night for prayer", g: "Sahih", s: "Bukhari 183, Muslim 763",
     why: "The Prophet ﷺ woke at night, recited the last ten verses of Al-Imran, then made wudu and prayed." },
   { id: "kafirun", t: "Surah Al-Kafirun", ar: "الكَافِرُون", n: "109", when: "In the 2 sunnah before Fajr (with Al-Ikhlas)", g: "Sahih", s: "Muslim 726", ph: `
-قُلْ يَا أَيُّهَا الْكَافِرُونَ | Qul ya ayyuhal kafirun | Say: O disbelievers
-لَا أَعْبُدُ مَا تَعْبُدُونَ | la a'budu ma ta'budun | I do not worship what you worship
-وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ | wa la antum 'abiduna ma a'bud | nor do you worship what I worship
-وَلَا أَنَا عَابِدٌ مَا عَبَدْتُمْ | wa la ana 'abidum ma 'abadtum | nor will I worship what you have worshipped
-وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ | wa la antum 'abiduna ma a'bud | nor will you worship what I worship
-لَكُمْ دِينُكُمْ وَلِيَ دِينِ | lakum dinukum wa liya din | To you your religion, and to me mine`,
+قُلْ يَا أَيُّهَا الْكَافِرُونَ | Qul ya ayyuhal kafirun | Say: O disbelievers | (Aye Nabi ﷺ) kah do, aye kaafiro!
+لَا أَعْبُدُ مَا تَعْبُدُونَ | la a'budu ma ta'budun | I do not worship what you worship | main unki ibaadat nahin karta jinki tum karte ho
+وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ | wa la antum 'abiduna ma a'bud | nor do you worship what I worship | aur tum uski ibaadat karne wale nahin jiski main karta hoon
+وَلَا أَنَا عَابِدٌ مَا عَبَدْتُمْ | wa la ana 'abidum ma 'abadtum | nor will I worship what you have worshipped | aur main unki ibaadat karne wala nahin jinki tum ne ki
+وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ | wa la antum 'abiduna ma a'bud | nor will you worship what I worship | aur tum uski ibaadat karne wale nahin jiski main karta hoon
+لَكُمْ دِينُكُمْ وَلِيَ دِينِ | lakum dinukum wa liya din | To you your religion, and to me mine | tumhara deen tumhare liye aur mera deen mere liye`,
     why: "The Prophet ﷺ recited Al-Kafirun and Al-Ikhlas in the two rakat before Fajr. When teaching it: it means we never mix our worship of Allah with anything else. It does not mean being unkind to people of other faiths; Allah does not forbid kindness and fairness to them (Quran 60:8)." },
   { id: "asr", t: "Surah Al-Asr", ar: "العَصْر", n: "103", when: "Any time: short and easy to memorize", g: "Quran", s: "Quran 103", ph: `
-وَالْعَصْرِ | Wal 'asr | By time
-إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ | innal insana lafi khusr | mankind is surely in loss
-إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ | illal ladhina amanu wa 'amilus salihat | except those who believe and do good deeds
-وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ | wa tawasaw bil haqqi wa tawasaw bis sabr | and urge one another to the truth and urge one another to patience`,
+وَالْعَصْرِ | Wal 'asr | By time | Asr ki qasam
+إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ | innal insana lafi khusr | mankind is surely in loss | beshak insaan nuksaan mein hai
+إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ | illal ladhina amanu wa 'amilus salihat | except those who believe and do good deeds | magar woh jo imaan laye aur nek amal karte rahe
+وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ | wa tawasaw bil haqqi wa tawasaw bis sabr | and urge one another to the truth and urge one another to patience | aur aapas mein haq ki aur sabr ki taakeed karte rahe`,
     why: "A whole plan for life in three verses: believe, do good, and help each other stay on truth and patience." },
   { id: "kawthar", t: "Surah Al-Kawthar", ar: "الكَوْثَر", n: "108", when: "Learn it with the children: the shortest surah", g: "Sahih", s: "Muslim 400", ph: `
-إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ | Inna a'taynakal kawthar | We have given you Al-Kawthar
-فَصَلِّ لِرَبِّكَ وَانْحَرْ | fasalli li Rabbika wanhar | so pray to your Lord and sacrifice
-إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ | inna shani'aka huwal abtar | the one who hates you is the one cut off`,
+إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ | Inna a'taynakal kawthar | We have given you Al-Kawthar | (Aye Nabi ﷺ) hum ne tumhein Kausar ata farmayi
+فَصَلِّ لِرَبِّكَ وَانْحَرْ | fasalli li Rabbika wanhar | so pray to your Lord and sacrifice | to apne Rab ke liye namaz padho aur qurbaani karo
+إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ | inna shani'aka huwal abtar | the one who hates you is the one cut off | beshak tumhara dushman hi be-aulaad rahega`,
     why: "Al-Kawthar is a river in Paradise that Allah promised the Prophet ﷺ (Muslim 400)." },
   { id: "nasr", t: "Surah An-Nasr", ar: "النَّصْر", n: "110", when: "Any time", g: "Sahih", s: "Bukhari 4968, Muslim 484", ph: `
-إِذَا جَاءَ نَصْرُ اللّٰهِ وَالْفَتْحُ | Idha ja'a nasrullahi wal fath | When the help of Allah and the victory come
-وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللّٰهِ أَفْوَاجًا | wa ra'aytan nasa yadkhuluna fi dinillahi afwaja | and you see people entering Allah's religion in crowds
-فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا | fasabbih bihamdi Rabbika wastaghfirh, innahu kana tawwaba | then glorify your Lord with praise and ask His forgiveness; He always accepts repentance`,
+إِذَا جَاءَ نَصْرُ اللّٰهِ وَالْفَتْحُ | Idha ja'a nasrullahi wal fath | When the help of Allah and the victory come | Jab Allah ki madad aa pahunchi aur fatah (haasil ho gayi)
+وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللّٰهِ أَفْوَاجًا | wa ra'aytan nasa yadkhuluna fi dinillahi afwaja | and you see people entering Allah's religion in crowds | aur tumne dekh liya ke log ghol ke ghol Allah ke deen mein daakhil ho rahe hain
+فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا | fasabbih bihamdi Rabbika wastaghfirh, innahu kana tawwaba | then glorify your Lord with praise and ask His forgiveness; He always accepts repentance | to apne Rab ki tareef ke saath tasbeeh karo aur usse maafi maango, beshak woh tauba qubool karne wala hai`,
     why: "After it was revealed, the Prophet ﷺ often said in ruku and sujud: Subhanakallahumma Rabbana wa bihamdik, Allahummaghfir li." },
   { id: "yasin", t: "Surah Ya-Sin", ar: "يس", n: "36", when: "Any time, like any surah", g: "Weak", s: "Tirmidhi 2887 (weak) · Abu Dawud 3121 (weak)",
     why: "Reading it is good, like all of the Quran. But the famous narrations about its special reward ('the heart of the Quran', Tirmidhi 2887) and reading it to the dying (Abu Dawud 3121) have weak chains. So read it with no fixed time or promised reward in mind." },
@@ -451,82 +451,82 @@ export const SURAHS = [
 // Arabic is the Tanzil text (checked in test/today.test.js against test/fixtures/tanzil.json).
 const NEW_SURAHS = [
   { n: "94", t: "Ash-Sharh", ar: "الشَّرْح", ph: `
-أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ | Alam nashrah laka sadrak | Did We not open up your heart for you,
-وَوَضَعْنَا عَنْكَ وِزْرَكَ | wa wada'na 'anka wizrak | and lift your burden from you,
-الَّذِي أَنْقَضَ ظَهْرَكَ | alladhi anqada zahrak | which weighed down your back,
-وَرَفَعْنَا لَكَ ذِكْرَكَ | wa rafa'na laka dhikrak | and raise your mention high?
-فَإِنَّ مَعَ الْعُسْرِ يُسْرًا | fa inna ma'al 'usri yusra | So surely with hardship comes ease.
-إِنَّ مَعَ الْعُسْرِ يُسْرًا | inna ma'al 'usri yusra | Surely with hardship comes ease.
-فَإِذَا فَرَغْتَ فَانْصَبْ | fa idha faraghta fansab | So when you are free, keep working hard,
-وَإِلَىٰ رَبِّكَ فَارْغَبْ | wa ila Rabbika farghab | and turn to your Lord with longing.` },
+أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ | Alam nashrah laka sadrak | Did We not open up your heart for you, | (Aye Nabi ﷺ) kya hum ne tumhara seena khol nahin diya?
+وَوَضَعْنَا عَنْكَ وِزْرَكَ | wa wada'na 'anka wizrak | and lift your burden from you, | aur tum se tumhara bojh utaar diya
+الَّذِي أَنْقَضَ ظَهْرَكَ | alladhi anqada zahrak | which weighed down your back, | jisne tumhari peeth tod rakhi thi
+وَرَفَعْنَا لَكَ ذِكْرَكَ | wa rafa'na laka dhikrak | and raise your mention high? | aur tumhara zikr buland kar diya?
+فَإِنَّ مَعَ الْعُسْرِ يُسْرًا | fa inna ma'al 'usri yusra | So surely with hardship comes ease. | to beshak mushkil ke saath aasaani hai
+إِنَّ مَعَ الْعُسْرِ يُسْرًا | inna ma'al 'usri yusra | Surely with hardship comes ease. | beshak mushkil ke saath aasaani hai
+فَإِذَا فَرَغْتَ فَانْصَبْ | fa idha faraghta fansab | So when you are free, keep working hard, | to jab farigh ho to (ibaadat mein) mehnat karo
+وَإِلَىٰ رَبِّكَ فَارْغَبْ | wa ila Rabbika farghab | and turn to your Lord with longing. | aur apne Rab ki taraf raghbat rakho` },
   { n: "95", t: "At-Tin", ar: "التِّين", ph: `
-وَالتِّينِ وَالزَّيْتُونِ | Wat tini waz zaytun | By the fig and the olive,
-وَطُورِ سِينِينَ | wa turi sinin | and Mount Sinai,
-وَهَٰذَا الْبَلَدِ الْأَمِينِ | wa hadhal baladil amin | and this safe city (Makkah),
-لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي أَحْسَنِ تَقْوِيمٍ | laqad khalaqnal insana fi ahsani taqwim | We created man in the finest form,
-ثُمَّ رَدَدْنَاهُ أَسْفَلَ سَافِلِينَ | thumma radadnahu asfala safilin | then We returned him to the lowest of the low,
-إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ | illal ladhina amanu wa 'amilus salihati falahum ajrun ghayru mamnun | except those who believe and do good deeds: theirs is a reward that never ends.
-فَمَا يُكَذِّبُكَ بَعْدُ بِالدِّينِ | fama yukadhdhibuka ba'du bid din | So after this, what makes you deny the Judgement?
-أَلَيْسَ اللَّهُ بِأَحْكَمِ الْحَاكِمِينَ | alaysallahu bi ahkamil hakimin | Is Allah not the most just of judges?` },
+وَالتِّينِ وَالزَّيْتُونِ | Wat tini waz zaytun | By the fig and the olive, | Anjeer ki qasam aur zaitoon ki
+وَطُورِ سِينِينَ | wa turi sinin | and Mount Sinai, | aur Toor-e-Sinin ki
+وَهَٰذَا الْبَلَدِ الْأَمِينِ | wa hadhal baladil amin | and this safe city (Makkah), | aur is aman wale shehar (Makkah) ki
+لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي أَحْسَنِ تَقْوِيمٍ | laqad khalaqnal insana fi ahsani taqwim | We created man in the finest form, | ke hum ne insaan ko behtareen surat mein paida kiya
+ثُمَّ رَدَدْنَاهُ أَسْفَلَ سَافِلِينَ | thumma radadnahu asfala safilin | then We returned him to the lowest of the low, | phir hum ne use sabse neeche ke darje mein lauta diya
+إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ | illal ladhina amanu wa 'amilus salihati falahum ajrun ghayru mamnun | except those who believe and do good deeds: theirs is a reward that never ends. | magar jo imaan laye aur nek amal kiye, unke liye kabhi na khatam hone wala ajr hai
+فَمَا يُكَذِّبُكَ بَعْدُ بِالدِّينِ | fama yukadhdhibuka ba'du bid din | So after this, what makes you deny the Judgement? | to iske baad kaun si cheez tumhein jazaa ke din ko jhutlati hai?
+أَلَيْسَ اللَّهُ بِأَحْكَمِ الْحَاكِمِينَ | alaysallahu bi ahkamil hakimin | Is Allah not the most just of judges? | kya Allah sab hakimon se bada hakim nahin?` },
   { n: "97", t: "Al-Qadr", ar: "القَدْر", ph: `
-إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ | Inna anzalnahu fi laylatil qadr | We sent it (the Quran) down on the Night of Decree.
-وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ | wa ma adraka ma laylatul qadr | And what will make you know what the Night of Decree is?
-لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ أَلْفِ شَهْرٍ | laylatul qadri khayrum min alfi shahr | The Night of Decree is better than a thousand months.
-تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِمْ مِنْ كُلِّ أَمْرٍ | tanazzalul mala'ikatu war ruhu fiha bi idhni Rabbihim min kulli amr | In it the angels and the Spirit (Jibril) come down by their Lord's permission, with every matter.
-سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ | salamun hiya hatta matla'il fajr | It is peace until the rising of dawn.` },
+إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ | Inna anzalnahu fi laylatil qadr | We sent it (the Quran) down on the Night of Decree. | Hum ne ise (Quran ko) Shab-e-Qadr mein utaara
+وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ | wa ma adraka ma laylatul qadr | And what will make you know what the Night of Decree is? | aur tumhein kya maaloom ke Shab-e-Qadr kya hai?
+لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ أَلْفِ شَهْرٍ | laylatul qadri khayrum min alfi shahr | The Night of Decree is better than a thousand months. | Shab-e-Qadr hazaar mahine se behtar hai
+تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِمْ مِنْ كُلِّ أَمْرٍ | tanazzalul mala'ikatu war ruhu fiha bi idhni Rabbihim min kulli amr | In it the angels and the Spirit (Jibril) come down by their Lord's permission, with every matter. | usmein Jibreel aur farishte har kaam ke liye apne Rab ke hukm se utarte hain
+سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ | salamun hiya hatta matla'il fajr | It is peace until the rising of dawn. | yeh raat subah hone tak salaamti hai` },
   { n: "99", t: "Az-Zalzalah", ar: "الزَّلْزَلَة", ph: `
-إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا | Idha zulzilatil ardu zilzalaha | When the earth is shaken with its great quake,
-وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا | wa akhrajatil ardu athqalaha | and the earth brings out its burdens,
-وَقَالَ الْإِنْسَانُ مَا لَهَا | wa qalal insanu ma laha | and man says, "What is wrong with it?"
-يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا | yawma'idhin tuhaddithu akhbaraha | on that Day it will tell its news,
-بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا | bi anna Rabbaka awha laha | because your Lord has inspired it.
-يَوْمَئِذٍ يَصْدُرُ النَّاسُ أَشْتَاتًا لِيُرَوْا أَعْمَالَهُمْ | yawma'idhiy yasdurun nasu ashtatal liyuraw a'malahum | On that Day people will come out in scattered groups to be shown their deeds.
-فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ | famay ya'mal mithqala dharratin khayray yarah | Whoever does an atom's weight of good will see it,
-وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ | wa may ya'mal mithqala dharratin sharray yarah | and whoever does an atom's weight of evil will see it.` },
+إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا | Idha zulzilatil ardu zilzalaha | When the earth is shaken with its great quake, | Jab zameen puri tarah hila di jayegi
+وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا | wa akhrajatil ardu athqalaha | and the earth brings out its burdens, | aur zameen apne bojh nikaal degi
+وَقَالَ الْإِنْسَانُ مَا لَهَا | wa qalal insanu ma laha | and man says, "What is wrong with it?" | aur insaan kahega ke ise kya hua?
+يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا | yawma'idhin tuhaddithu akhbaraha | on that Day it will tell its news, | us din woh apni khabrein bayan karegi
+بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا | bi anna Rabbaka awha laha | because your Lord has inspired it. | kyunki tumhare Rab ne use hukm bheja hoga
+يَوْمَئِذٍ يَصْدُرُ النَّاسُ أَشْتَاتًا لِيُرَوْا أَعْمَالَهُمْ | yawma'idhiy yasdurun nasu ashtatal liyuraw a'malahum | On that Day people will come out in scattered groups to be shown their deeds. | us din log alag alag giroh ban kar aayenge taake unhein unke amal dikhaye jayein
+فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ | famay ya'mal mithqala dharratin khayray yarah | Whoever does an atom's weight of good will see it, | to jisne zarra bhar nekki ki hogi woh use dekh lega
+وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ | wa may ya'mal mithqala dharratin sharray yarah | and whoever does an atom's weight of evil will see it. | aur jisne zarra bhar buraai ki hogi woh use dekh lega` },
   { n: "102", t: "At-Takathur", ar: "التَّكَاثُر", ph: `
-أَلْهَاكُمُ التَّكَاثُرُ | Alhakumut takathur | Competing for more distracts you,
-حَتَّىٰ زُرْتُمُ الْمَقَابِرَ | hatta zurtumul maqabir | until you reach the graves.
-كَلَّا سَوْفَ تَعْلَمُونَ | kalla sawfa ta'lamun | No! You will soon know.
-ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ | thumma kalla sawfa ta'lamun | Again, no! You will soon know.
-كَلَّا لَوْ تَعْلَمُونَ عِلْمَ الْيَقِينِ | kalla law ta'lamuna 'ilmal yaqin | No! If only you knew with certain knowledge,
-لَتَرَوُنَّ الْجَحِيمَ | latarawunnal jahim | you will surely see the Hellfire.
-ثُمَّ لَتَرَوُنَّهَا عَيْنَ الْيَقِينِ | thumma latarawunnaha 'aynal yaqin | Then you will surely see it with the eye of certainty.
-ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعِيمِ | thumma latus'alunna yawma'idhin 'anin na'im | Then on that Day you will surely be asked about the blessings you enjoyed.` },
+أَلْهَاكُمُ التَّكَاثُرُ | Alhakumut takathur | Competing for more distracts you, | Zyada maal ki talab ne tumhein ghaafil kar diya
+حَتَّىٰ زُرْتُمُ الْمَقَابِرَ | hatta zurtumul maqabir | until you reach the graves. | yahan tak ke tum qabristaan pahunch gaye
+كَلَّا سَوْفَ تَعْلَمُونَ | kalla sawfa ta'lamun | No! You will soon know. | dekho, tumhein jald maaloom ho jayega
+ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ | thumma kalla sawfa ta'lamun | Again, no! You will soon know. | phir dekho, tumhein jald maaloom ho jayega
+كَلَّا لَوْ تَعْلَمُونَ عِلْمَ الْيَقِينِ | kalla law ta'lamuna 'ilmal yaqin | No! If only you knew with certain knowledge, | dekho, agar tum yaqeeni ilm rakhte (to ghaflat na karte)
+لَتَرَوُنَّ الْجَحِيمَ | latarawunnal jahim | you will surely see the Hellfire. | to tum zaroor dozakh ko dekhoge
+ثُمَّ لَتَرَوُنَّهَا عَيْنَ الْيَقِينِ | thumma latarawunnaha 'aynal yaqin | Then you will surely see it with the eye of certainty. | phir use ainul yaqeen se dekhoge
+ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعِيمِ | thumma latus'alunna yawma'idhin 'anin na'im | Then on that Day you will surely be asked about the blessings you enjoyed. | phir us din tum se nematon ke baare mein poochha jayega` },
   { n: "104", t: "Al-Humazah", ar: "الهُمَزَة", ph: `
-وَيْلٌ لِكُلِّ هُمَزَةٍ لُمَزَةٍ | Waylul likulli humazatil lumazah | Woe to every slanderer and mocker,
-الَّذِي جَمَعَ مَالًا وَعَدَّدَهُ | alladhi jama'a malaw wa 'addadah | who gathers wealth and keeps counting it,
-يَحْسَبُ أَنَّ مَالَهُ أَخْلَدَهُ | yahsabu anna malahu akhladah | thinking his wealth will make him live forever.
-كَلَّا ۖ لَيُنْبَذَنَّ فِي الْحُطَمَةِ | kalla layumbadhanna fil hutamah | No! He will surely be thrown into the Crusher.
-وَمَا أَدْرَاكَ مَا الْحُطَمَةُ | wa ma adraka mal hutamah | And what will make you know what the Crusher is?
-نَارُ اللَّهِ الْمُوقَدَةُ | narullahil muqadah | The fire of Allah, kept burning,
-الَّتِي تَطَّلِعُ عَلَى الْأَفْئِدَةِ | allati tattali'u 'alal af'idah | which rises over the hearts.
-إِنَّهَا عَلَيْهِمْ مُؤْصَدَةٌ | innaha 'alayhim mu'sadah | It will be closed in on them,
-فِي عَمَدٍ مُمَدَّدَةٍ | fi 'amadim mumaddadah | in long, stretched-out columns.` },
+وَيْلٌ لِكُلِّ هُمَزَةٍ لُمَزَةٍ | Waylul likulli humazatil lumazah | Woe to every slanderer and mocker, | Har taana dene wale, ayb nikalne wale ki tabaahi hai
+الَّذِي جَمَعَ مَالًا وَعَدَّدَهُ | alladhi jama'a malaw wa 'addadah | who gathers wealth and keeps counting it, | jo maal jama karta hai aur ginta rehta hai
+يَحْسَبُ أَنَّ مَالَهُ أَخْلَدَهُ | yahsabu anna malahu akhladah | thinking his wealth will make him live forever. | samajhta hai ke uska maal use hamesha zinda rakhega
+كَلَّا ۖ لَيُنْبَذَنَّ فِي الْحُطَمَةِ | kalla layumbadhanna fil hutamah | No! He will surely be thrown into the Crusher. | hargiz nahin, woh zaroor Hutamah mein daala jayega
+وَمَا أَدْرَاكَ مَا الْحُطَمَةُ | wa ma adraka mal hutamah | And what will make you know what the Crusher is? | aur tumhein kya maaloom Hutamah kya hai?
+نَارُ اللَّهِ الْمُوقَدَةُ | narullahil muqadah | The fire of Allah, kept burning, | Allah ki bhadkayi hui aag
+الَّتِي تَطَّلِعُ عَلَى الْأَفْئِدَةِ | allati tattali'u 'alal af'idah | which rises over the hearts. | jo dilon tak pahunch jayegi
+إِنَّهَا عَلَيْهِمْ مُؤْصَدَةٌ | innaha 'alayhim mu'sadah | It will be closed in on them, | woh un par band kar di jayegi
+فِي عَمَدٍ مُمَدَّدَةٍ | fi 'amadim mumaddadah | in long, stretched-out columns. | lambe lambe sutoonon mein` },
   { n: "105", t: "Al-Fil", ar: "الفِيل", ph: `
-أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ | Alam tara kayfa fa'ala Rabbuka bi ashabil fil | Have you not seen what your Lord did to the people of the elephant?
-أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ | alam yaj'al kaydahum fi tadlil | Did He not make their plan fail?
-وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ | wa arsala 'alayhim tayran ababil | He sent against them birds in flocks,
-تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ | tarmihim bihijaratim min sijjil | striking them with stones of baked clay,
-فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ | faja'alahum ka'asfim ma'kul | and left them like chewed-up straw.` },
+أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ | Alam tara kayfa fa'ala Rabbuka bi ashabil fil | Have you not seen what your Lord did to the people of the elephant? | Kya tumne nahin dekha ke tumhare Rab ne haathi walon ke saath kya kiya?
+أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ | alam yaj'al kaydahum fi tadlil | Did He not make their plan fail? | kya unki chaal ko bekaar nahin kar diya?
+وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ | wa arsala 'alayhim tayran ababil | He sent against them birds in flocks, | aur un par parindon ke jhund ke jhund bheje
+تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ | tarmihim bihijaratim min sijjil | striking them with stones of baked clay, | jo un par kankar ke patthar phenkte the
+فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ | faja'alahum ka'asfim ma'kul | and left them like chewed-up straw. | to unhein khaye hue bhoose jaisa kar diya` },
   { n: "106", t: "Quraysh", ar: "قُرَيْش", ph: `
-لِإِيلَافِ قُرَيْشٍ | Li ilafi Quraysh | For the security Quraysh were used to:
-إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ | ilafihim rihlatash shita'i was sayf | their security on the winter and summer trade journeys.
-فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ | falya'budu Rabba hadhal bayt | So let them worship the Lord of this House (the Kabah),
-الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ | alladhi at'amahum min ju'in wa amanahum min khawf | who fed them, saving them from hunger, and made them safe from fear.` },
+لِإِيلَافِ قُرَيْشٍ | Li ilafi Quraysh | For the security Quraysh were used to: | Quraysh ke (safar se) maanoos hone ki wajah se
+إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ | ilafihim rihlatash shita'i was sayf | their security on the winter and summer trade journeys. | yaani unhein sardi aur garmi ke safar se maanoos karne ki wajah se
+فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ | falya'budu Rabba hadhal bayt | So let them worship the Lord of this House (the Kabah), | to unhein chahiye ki is ghar ke maalik ki ibaadat karein
+الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ | alladhi at'amahum min ju'in wa amanahum min khawf | who fed them, saving them from hunger, and made them safe from fear. | jisne unhein bhook mein khaana khilaaya aur khauf se amn bakhsha` },
   { n: "107", t: "Al-Ma'un", ar: "المَاعُون", ph: `
-أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ | Ara'aytal ladhi yukadhdhibu bid din | Have you seen the one who denies the Judgement?
-فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ | fadhalikal ladhi yadu'-'ul yatim | That is the one who pushes away the orphan,
-وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ | wa la yahuddu 'ala ta'amil miskin | and does not urge others to feed the poor.
-فَوَيْلٌ لِلْمُصَلِّينَ | fawaylul lil musallin | So woe to those who pray
-الَّذِينَ هُمْ عَنْ صَلَاتِهِمْ سَاهُونَ | alladhina hum 'an salatihim sahun | but are careless about their prayer,
-الَّذِينَ هُمْ يُرَاءُونَ | alladhina hum yura'un | those who only want to be seen,
-وَيَمْنَعُونَ الْمَاعُونَ | wa yamna'unal ma'un | and refuse even small help.` },
+أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ | Ara'aytal ladhi yukadhdhibu bid din | Have you seen the one who denies the Judgement? | Bhala tumne us shakhs ko dekha jo roz-e-jazaa ko jhutlata hai?
+فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ | fadhalikal ladhi yadu'-'ul yatim | That is the one who pushes away the orphan, | yeh wahi hai jo yateem ko dhakke deta hai
+وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ | wa la yahuddu 'ala ta'amil miskin | and does not urge others to feed the poor. | aur miskeen ko khana khilane ki targheeb nahin deta
+فَوَيْلٌ لِلْمُصَلِّينَ | fawaylul lil musallin | So woe to those who pray | to aise namaziyon ki tabaahi hai
+الَّذِينَ هُمْ عَنْ صَلَاتِهِمْ سَاهُونَ | alladhina hum 'an salatihim sahun | but are careless about their prayer, | jo apni namaz se ghaafil rehte hain
+الَّذِينَ هُمْ يُرَاءُونَ | alladhina hum yura'un | those who only want to be seen, | jo dikhawa karte hain
+وَيَمْنَعُونَ الْمَاعُونَ | wa yamna'unal ma'un | and refuse even small help. | aur zaroorat ki chhoti cheezein bhi nahin dete` },
   { n: "111", t: "Al-Masad", ar: "المَسَد", ph: `
-تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ | Tabbat yada Abi Lahabiw wa tabb | May the hands of Abu Lahab perish, and he has perished.
-مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ | ma aghna 'anhu maluhu wa ma kasab | His wealth and what he earned did not help him.
-سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ | sayasla naran dhata lahab | He will burn in a blazing fire,
-وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ | wamra'atuhu hammalatal hatab | and his wife too, the carrier of firewood,
-فِي جِيدِهَا حَبْلٌ مِنْ مَسَدٍ | fi jidiha hablum mim masad | with a rope of palm fibre around her neck.` },
+تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ | Tabbat yada Abi Lahabiw wa tabb | May the hands of Abu Lahab perish, and he has perished. | Abu Lahab ke haath toot jayein aur woh halaak ho
+مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ | ma aghna 'anhu maluhu wa ma kasab | His wealth and what he earned did not help him. | na uska maal uske kaam aaya aur na jo usne kamaya
+سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ | sayasla naran dhata lahab | He will burn in a blazing fire, | woh jald bhadakti hui aag mein daakhil hoga
+وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ | wamra'atuhu hammalatal hatab | and his wife too, the carrier of firewood, | aur uski biwi bhi, jo eendhan uthaye phirti hai
+فِي جِيدِهَا حَبْلٌ مِنْ مَسَدٍ | fi jidiha hablum mim masad | with a rope of palm fibre around her neck. | uske gale mein munj ki rassi hogi` },
 ];
 const sur = (id) => { const s = SURAHS.find((x) => x.id === id); return { n: s.n, t: s.t, ar: s.ar, ph: s.ph }; };
 const POOL = Object.fromEntries([
@@ -585,9 +585,9 @@ export const DUA_TIMES = [
 ];
 
 export const TAWBAH_HOPE = [
-  { t: "Do not lose hope", en: "Say: O My servants who have wronged themselves, do not despair of Allah's mercy. Allah forgives all sins. He is the Forgiving, the Merciful.", ur: "Aye mere bando jinhon ne apni jaanon par zulm kiya, Allah ki rehmat se na-ummeed na ho. Allah saare gunaah maaf kar deta hai.", s: "Quran 39:53" },
+  { t: "Do not lose hope", en: "Say: O My servants who have wronged themselves, do not despair of Allah's mercy. Allah forgives all sins. He is the Forgiving, the Merciful.", ur: "Aye mere bando jinhon ne apni jaanon par zulm kiya, Allah ki rehmat se na-ummeed na ho. tauba karo to Allah saare gunaah maaf kar deta hai.", s: "Quran 39:53" },
   { t: "Allah is happier than you can imagine", en: "Allah is more pleased with His servant's repentance than a man in the desert who lost his camel with all his food, and then found it.", ur: "Allah bande ki tauba se us musaafir se bhi zyada khush hota hai jis ka khoya hua oont registaan mein mil jaye.", s: "Bukhari 6309, Muslim 2747" },
-  { t: "His hand is stretched out", en: "Allah stretches out His hand at night so the one who sinned by day can repent, and by day so the one who sinned at night can repent.", ur: "Allah raat ko haath phailata hai ke din ka gunaahgaar tauba kare, aur din ko ke raat ka gunaahgaar tauba kare.", s: "Muslim 2759" },
+  { t: "His hand is stretched out", en: "Allah stretches out His hand at night so the one who sinned by day can repent, and by day so the one who sinned at night can repent.", ur: "Allah (jaisa us ki shaan ke laayiq hai) raat ko haath phailata hai ke din ka gunaahgaar tauba kare, aur din ko ke raat ka gunaahgaar tauba kare.", s: "Muslim 2759" },
   { t: "Even if sins reach the sky", en: "O son of Adam, as long as you call on Me and hope in Me, I forgive you. Even if your sins reached the clouds and you asked My forgiveness, I would forgive you.", ur: "Aye ibn-e-Adam, jab tak tu Mujhe pukaarta aur Mujh se ummeed rakhta hai, main maaf karta rahoonga, chahe tere gunaah aasmaan tak pahunch jayen.", s: "Tirmidhi 3540 (hasan)" },
   { t: "The best sinners", en: "Every child of Adam sins, and the best of those who sin are those who repent.", ur: "Har insaan khata karta hai, aur behtareen khatakaar woh hain jo tauba karte hain.", s: "Tirmidhi 2499 (hasan)" },
   { t: "Like someone with no sin", en: "The one who repents from a sin is like one who has no sin.", ur: "Gunaah se tauba karne wala aisa hai jaise us ka koi gunaah hi nahin.", s: "Ibn Majah 4250 (hasan)" },

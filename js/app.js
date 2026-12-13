@@ -1,5 +1,6 @@
 import { D, R, PR } from "./data.js";
 import { DUA_CATS, DUAS, HADITH, KIDS, SURAHS, JUZ, QURAN_DAILY, HIFZ, DUA_HOW, DUA_TIMES, TAWBAH_HOPE } from "./library.js";
+import { SUBAH, SHOP_QURAN, KAHF, audioUrl, MASJID } from "./guide.js";
 import { STEPS, POSES, BEFORE, RAKAT, KINDS, LATER, WITR, SAHW, WOMEN, REFS } from "./namaz.js";
 import { items, key, dayTally, surahPlan, SLOTS, tasbih, TASBIH_GOALS } from "./today.js";
 import { prayerTimes, dayPlan, hm } from "./times.js";
@@ -17,6 +18,7 @@ const OPENS=[4,5,6,7,8,9,10,11].map(h=>h*60),CLOSES=[10,11,12,13,14,15,16,17,18,
 // Your city, for prayer times. Kept on this phone only.
 const cleanLoc=v=>{v=obj(v);const la=v.lat,lo=v.lng;return typeof la==="number"&&typeof lo==="number"&&Number.isFinite(la)&&Number.isFinite(lo)&&Math.abs(la)<=48&&Math.abs(lo)<=180?{lat:Math.round(la*100)/100,lng:Math.round(lo*100)/100,name:String(v.name||"My location").slice(0,40)}:null};
 let CFG=Object.assign({ar:32,ro:true,en:true,ur:true,prac:false,core:false,theme:"auto",vib:true,hadj:0,qgoal:4,asr:"hanafi",open:420,close:780,loc:null},obj(ld("ad3:cfg",{})));
+if(!CFG.uv){CFG.en=false;CFG.ur=true;CFG.uv=1;sv("ad3:cfg",CFG)}
 CFG.ar=Math.min(56,Math.max(22,Math.round(+CFG.ar)||32));CFG.qgoal=pick(+CFG.qgoal,GOALS,4);CFG.hadj=pick(+CFG.hadj,ADJ,0);CFG.theme=pick(CFG.theme,THEMES,"auto");
 CFG.asr=pick(CFG.asr,ASR,"hanafi");CFG.open=pick(+CFG.open,OPENS,420);CFG.close=pick(+CFG.close,CLOSES,780);CFG.loc=cleanLoc(CFG.loc);
 let DAY=obj(ld("ad3:day",{}));DAY.c=obj(DAY.c);
@@ -67,17 +69,17 @@ const quranLink=n=>{n=String(n);return "https://quran.com/"+(n.includes(":")?n.r
 
 /* ---------- SHARED PIECES ---------- */
 function phrases(ph){
-  return ph.trim().split("\n").map(l=>{const [a,r,e,u]=l.split(" | ");return `<div class="ph"><div class="ar" lang="ar" dir="rtl">${H(a)}</div><div class="ro">${H(r)}</div><div class="en">${H(e)}</div>${u?`<div class="ur"><i>Urdu</i> ${H(u)}</div>`:""}</div>`}).join("");
+  return ph.trim().split("\n").map(l=>{const [a,r,e,u]=l.split(" | ");return `<div class="ph"><div class="ar" lang="ar" dir="rtl">${H(a)}</div><div class="ro">${H(r)}</div>${u?`<div class="ur">${H(u)}</div>`:""}<div class="en">${H(e)}</div></div>`}).join("");
 }
 const ytLink=q=>`<a class="yt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}">▶ Listen on YouTube</a>`;
 const memBtn=id=>{const m=!!MEM[id];return `<button class="sm ${m?"on":""}" style="min-height:36px" data-a="mem" data-id="${H(id)}">${m?"✓ Memorized":"Mark memorized"}</button>`};
 
 /* ---------- ROUTINES (unchanged behaviour) ---------- */
-function card(r,slot,x){
+function card(r,slot,x,no){
   if(x.act){const on=cnt(r,slot,x)>=1;return `<button class="act ${on?"on":""}" data-a="act" data-k="${H(key(r,slot,x.id))}"><i>${on?"✓":""}</i><span>${H(x.text)}</span></button>`}
   const it=D[x.id],v=cnt(r,slot,x),d=v>=x.n,k=H(key(r,slot,x.id));
   return `<section class="card ${d?"done":""}" id="c-${H(x.id)}">
-  <div class="bd">${x.core?'<span class="b core">Core</span>':'<span class="b">Extra</span>'}${it.p?`<span class="b p">Poster #${it.p}</span>`:""}<span class="b n">× ${x.n}</span></div>
+  <div class="bd">${no?`<span class="b no">Step ${no}</span>`:""}${x.core?'<span class="b core">Core</span>':'<span class="b">Extra</span>'}${it.p?`<span class="b p">Poster #${it.p}</span>`:""}<span class="b n">× ${x.n}</span></div>
   <div class="ct">${H(it.t)}</div>
   ${phrases(it.ph)}
   ${it.note?`<div class="note">${H(it.note)}</div>`:""}
@@ -105,20 +107,65 @@ function routineView(r){
   <div class="meta"><span>${dn} of ${l.length} complete${CFG.core?" (Core only)":""}</span><span>${def.when}</span></div>
   <div class="row" style="margin:8px 0"><a class="go" style="margin:0;flex:1;text-align:center;text-decoration:none" href="#${r}-focus${pray?"/"+SLOT:""}">▶ Focus mode (one at a time)</a></div>
   <details class="tip"><summary>How and when</summary><ul>${def.tips.map(t=>`<li>${H(t)}</li>`).join("")}</ul></details>
-  ${l.map(x=>card(r,SLOT,x)).join("")}
+  ${r==="shop"?shopPlayer():""}
+  ${(()=>{let i=0;return l.map(x=>card(r,SLOT,x,x.act?0:++i)).join("")})()}
   <div class="row"><button class="sm" style="flex:1;min-height:44px" data-a="resetall" data-r="${r}">Reset this list</button></div>
   ${r==="shop"?shopExtra():r==="tawbah"?tawbahExtra():r==="pray"?`<a class="sr" href="#namaz"><span class="big">🕌</span><div><b>How to pray, step by step</b><span>Every position, and what to say in it, with Urdu meaning</span></div></a>`:""}`;
 }
 /* ---------- FORGIVENESS AND DUA ---------- */
-const guide=x=>`<section class="card gd"><div class="ct">${H(x.t)}</div><p>${H(x.en)}</p><p class="ur">${H(x.ur)}</p><p class="src">${H(x.s)}</p></section>`;
+const guide=x=>`<section class="card gd"><div class="ct">${H(x.t)}</div><p class="e">${H(x.en)}</p><p class="ur">${H(x.ur)}</p><p class="src">${H(x.s)}</p></section>`;
 function tawbahExtra(){
   return `<div class="h2">How to talk to Allah (dua)</div>${DUA_HOW.map(guide).join("")}
   <div class="h2">Best times for dua</div>${DUA_TIMES.map(guide).join("")}
   <div class="h2">Allah's promise to the one who repents</div>${TAWBAH_HOPE.map(guide).join("")}`;
 }
+/* ---------- QURAN IN THE SHOP (one player for the whole app, so it keeps playing between pages) ---------- */
+const AUD=new Audio();AUD.preload="none";let QI=-1,QERR="",QL=null; // QL: the list being played, fixed when play starts (Friday adds Al-Kahf)
+const qlist=()=>QI>=0&&QL?QL:(isFri()?[KAHF,...SHOP_QURAN]:SHOP_QURAN);
+const playErr=e=>{if(e&&e.name==="AbortError")return;QERR="Could not play. Check the internet connection.";render(true)};
+function qplay(i,fresh){if(fresh||!QL)QL=isFri()?[KAHF,...SHOP_QURAN]:SHOP_QURAN;const L=QL;if(i<0||i>=L.length){QI=-1;AUD.pause();render(true);return}QI=i;QERR="";AUD.src=audioUrl(L[i].n);AUD.play().catch(playErr);render(true)}
+AUD.addEventListener("ended",()=>qplay(QI+1));
+AUD.addEventListener("error",()=>{if(QI>=0){QERR="Could not load the recitation. Check the internet connection.";render(true)}});
+AUD.addEventListener("play",()=>render(true));AUD.addEventListener("pause",()=>render(true));
+function shopPlayer(){
+  const L=qlist(),cur=QI>=0?L[QI]:null,on=cur&&!AUD.paused;
+  return `<section class="card qp"><div class="ct">📖 Quran in the shop</div>
+  <p class="lead" style="margin:4px 0 8px">${cur?`${on?"Playing":"Paused"}: <b>${H(cur.t)}</b> (${QI+1} of ${L.length}), then the next one plays by itself.`:"Plays the surahs below one after another, recited by Mishary Alafasy."}</p>
+  ${QERR?`<div class="note">${H(QERR)}</div>`:""}
+  <div class="row">${cur?`<button class="tap" data-a="qtoggle"><b>${on?"⏸":"▶"}</b><span>${on?"Pause":"Play"}</span></button><div style="display:grid;gap:8px"><button class="sm" data-a="qnext">Next ⏭</button><button class="sm" data-a="qstop">Stop</button></div>`:`<button class="tap" data-a="qplay" data-i="0"><b>▶</b><span>Play all in order</span></button>`}</div>
+  <details class="tip"><summary>Choose a surah (${L.length})</summary>${L.map((s,i)=>`<button class="qrow ${i===QI?"on":""}" data-a="qplay" data-i="${i}"><b>${i+1}. ${H(s.t)}</b> ${gradeBadge(s.g)}<small>${H(s.why)} · ${s.mb} MB</small></button>`).join("")}</details>
+  <p class="src">Uses mobile data: Al-Baqarah is about 116 MB, so use Wi-Fi if you can. Keep the volume low and respectful, and pause it while you talk with customers.</p></section>`;
+}
+function miniPlayer(p){
+  if(QI<0||AUD.paused||p.r==="shop")return "";
+  return `<button class="mini" data-a="qtoggle">⏸ ${H(qlist()[QI].t)} is playing · tap to pause</button>`;
+}
+/* ---------- FAJR TO SHOP ---------- */
+function subahView(){
+  const t=tally(),p=hz();const rows=Object.fromEntries(t.rows.map(x=>[x.r,x]));
+  const done=s=>s.r==="pray"?t.pray[0].full:s.r?!!(rows[s.r]&&rows[s.r].full):s.id==="hifz"?(!p.cur||p.practised):false;
+  let at=null;if(CFG.loc){const d=new Date();at=prayerTimes(d.getFullYear(),d.getMonth()+1,d.getDate(),CFG.loc.lat,CFG.loc.lng,-d.getTimezoneOffset()/60,CFG.asr).fajr}
+  const total=SUBAH.reduce((s,x)=>s+x.mins,0);
+
+  return `<p class="lead">Fajr se dukaan tak, isi tarteeb se. Kul taqreeban ${total} minute.${at!=null?` Aaj Fajr ka waqt ${hm(at)} se shuru, aur dukaan ${hm(CFG.open)} par.`:" Apna shehar My day mein chunein to waqt bhi dikhega."}</p>
+  ${SUBAH.map((s,i)=>{const d=done(s);const when=s.id==="fajr"&&at!=null?hm(at):s.id==="shop"?hm(CFG.open):"";
+    return `<a class="tk ${d?"on":""}" href="${H(s.href)}"><i aria-hidden="true">${d?"✓":i+1}</i><div><b>${H(s.t)}</b><span>${H(s.ur)}</span></div><em>${s.mins?s.mins+" min":""}${when?`<small>${when}</small>`:""}</em></a>`}).join("")}
+  <div class="tip">Jis din der ho jaye: namaz ke baad ke azkaar aur subah ke azkaar ka "Core only" padh lein (Settings), aur dukaan ki duaen wahan baith kar.</div>`;
+}
+/* ---------- DUA IN THE MASJID (Urdu) ---------- */
+function masjidView(){
+  return `<p class="lead">Namaz ke baad Allah se is tarteeb se baat karein: pehle tareef, phir durood, phir maafi, phir apni aur apne pyaaron ki zaroorat, aur aakhir mein durood aur Aameen. Har qadam par ek Arabi dua hai aur Urdu mein ek misaal, jise apne alfaaz mein kahein.</p>
+  ${MASJID.map(s=>{const ph=s.ref?D[s.ref].ph:s.dua?(DUAS.find(d=>d.id===s.dua)||{}).ph:s.ph;
+    return `<section class="card md" id="m-${H(s.id)}"><div class="ct">${H(s.t)}</div><p class="mh">${H(s.how)}</p>
+    ${ph?phrases(ph):""}
+    <div class="say">Apne alfaaz mein (misaal)</div><blockquote class="ex">${H(s.say)}</blockquote>
+    ${s.link?`<a class="sr" href="${H(s.link)}"><span class="big">💧</span><div><b>Maafi ki aur duaen</b><span>Forgiveness list, tauba ka tareeqa aur dua ke behtareen auqaat</span></div></a>`:""}
+    <p class="src">${H(s.s)}</p></section>`}).join("")}
+  <div class="tip">Dua ke baad chehre par haath pherna bahut log karte hain; is ki riwayaten kamzor hain, is liye yeh zaroori nahin; karne mein harj bhi nahin.</div>`;
+}
 /* ---------- HOW TO PRAY (Hanafi) ---------- */
 const NSEG=[["","Step by step"],["rakat","Rakat of each prayer"],["more","Witr and more"]];
-const twoLists=(en,ur)=>`<ul class="how">${en.map((x,i)=>`<li>${H(x)}${ur[i]?`<span class="ur">${H(ur[i])}</span>`:""}</li>`).join("")}</ul>`;
+const twoLists=(en,ur)=>`<ul class="how">${en.map((x,i)=>`<li><span class="${ur[i]?"e":""}">${H(x)}</span>${ur[i]?`<span class="ur">${H(ur[i])}</span>`:""}</li>`).join("")}</ul>`;
 function stepCard(s){
   const ph=s.ref?D[s.ref].ph:s.ph;
   return `<section class="card step" id="n-${H(s.id)}">
@@ -181,9 +228,10 @@ function homeView(){
    <a class="qb ${sh&&sh.full?"on":""}" href="#shop"><span>🍲</span><b>At my shop</b><small>${sh?(sh.full?"✓ Done":sh.done+" of "+sh.items):""}</small></a>
    <a class="qb" href="#tasbih"><span>📿</span><b>Tasbih</b><small>${fmt(tbx.total)} today</small></a>
   </div>
-  <div class="quick two">
+  <div class="quick">
+   <a class="qb" href="#subah"><span>🌄</span><b>Fajr to shop</b><small>In order</small></a>
+   <a class="qb" href="#masjid"><span>🤲</span><b>Masjid dua</b><small>In Urdu</small></a>
    <a class="qb" href="#namaz"><span>🕌</span><b>How to pray</b><small>Step by step</small></a>
-   <a class="qb" href="#tawbah"><span>💧</span><b>Forgiveness</b><small>Tawbah and dua</small></a>
   </div>
   <section class="card tl" aria-label="Today's list">
    <div class="tsum"><div><b>${t.done} of ${t.total}</b><span>done today</span></div><div><b>${fmt(t.dz)}</b><span>of ${fmt(t.dt)} dhikr${tbx.total?` · +${fmt(tbx.total)} tasbih`:""}</span></div></div>
@@ -405,8 +453,8 @@ function learnView(sub){
 
 /* ---------- FRAME ---------- */
 const TABS=[["home","🏠","Today"],["duas","🤲","Duas"],["quran","📖","Quran"],["cal","🌙","Calendar"],["learn","💡","Learn"]];
-const TITLES={duas:"Duas",quran:"Quran",cal:"Islamic calendar",learn:"Learn",tasbih:"Tasbih counter",plan:"My day",namaz:"How to pray"};
-const SOLO=["tasbih","plan","namaz"]; // pages opened from Today, with a back arrow
+const TITLES={duas:"Duas",quran:"Quran",cal:"Islamic calendar",learn:"Learn",tasbih:"Tasbih counter",plan:"My day",namaz:"How to pray",subah:"Fajr to shop",masjid:"Dua in the masjid"};
+const SOLO=["tasbih","plan","namaz","subah","masjid"]; // pages opened from Today, with a back arrow
 const isR=r=>Object.hasOwn(R,r);
 function parse(){const h=location.hash.slice(1)||"home";const [main,sub]=h.split("/");const [r,f]=main.split("-");return{h,main,sub,r,f}}
 function parentOf(p){if(isR(p.r))return p.f?"#"+p.r+(p.sub?"/"+p.sub:""):"#home";if(p.sub)return "#"+p.main;return "#home"}
@@ -422,6 +470,8 @@ function topBar(p){
     if(p.main==="tasbih")s="Count any dhikr";
     if(p.main==="plan")s=planSub();
     if(p.main==="namaz")s="Namaz step by step · Hanafi";
+    if(p.main==="subah")s="The morning in order";
+    if(p.main==="masjid")s="Allah se kaise maangein";
     return `${p.sub||SOLO.includes(p.main)?`<button class="ib" data-a="back" aria-label="Back">←</button>`:""}<h1>${H(t)}<small>${H(s)}</small></h1>${set}`;
   }
   return `<div style="flex:1"><h1>Daily Dua<small>${new Date().toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})} · ${hijriText(hijriToday())}</small></h1></div>${set}`;
@@ -439,9 +489,10 @@ function render(keepScroll){
     if(a&&a.dataset&&a.dataset.a&&app.contains(a))foc=["a","k","id","i","n","d","s"].filter(k=>a.dataset[k]!=null).map(k=>`[data-${k}="${CSS.escape(a.dataset[k])}"]`).join("");
   }
   $("#top").innerHTML=topBar(p);
-  app.className="w"+(CFG.prac?" prac":"")+(CFG.ro?"":" hide-ro")+(CFG.en?"":" hide-en")+(CFG.ur?"":" hide-ur");
+  app.className="w"+(CFG.prac?" prac":"")+(CFG.ro?"":" hide-ro")+(CFG.en||!CFG.ur?"":" hide-en")+(CFG.ur?"":" hide-ur");
   app.innerHTML=isR(p.r)?(p.f==="focus"?focusView(p.r):routineView(p.r))
-    :p.main==="duas"?duasView(p.sub):p.main==="quran"?quranView(p.sub):p.main==="cal"?calView():p.main==="learn"?learnView(p.sub):p.main==="tasbih"?tasbihView():p.main==="plan"?planView():p.main==="namaz"?namazView(p.sub):homeView();
+    :p.main==="duas"?duasView(p.sub):p.main==="quran"?quranView(p.sub):p.main==="cal"?calView():p.main==="learn"?learnView(p.sub):p.main==="tasbih"?tasbihView():p.main==="plan"?planView():p.main==="namaz"?namazView(p.sub):p.main==="subah"?subahView():p.main==="masjid"?masjidView():homeView();
+  app.insertAdjacentHTML("afterbegin",miniPlayer(p));
   if(keepScroll){
     app.querySelectorAll("details").forEach((d,i)=>{if(open[i])d.open=true});
     app.querySelectorAll(".ph").forEach((x,i)=>{if(shown[i])x.classList.add("rv")});
@@ -475,6 +526,10 @@ document.addEventListener("click",e=>{
   const ph=e.target.closest(".ph");if(ph&&CFG.prac&&!e.target.closest("button,a")){ph.classList.toggle("rv");return}
   const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;const p=parse(),r=p.r,f=p.f;
   if(DAY.d!==today()){fresh();render(true);if(["tap","undo","reset","act","resetall","hzp","qpg"].includes(a))return} // midnight passed: start the new day first
+  if(a==="qplay"){qplay(+b.dataset.i||0,true);return}
+  if(a==="qtoggle"){if(QI<0)qplay(0,true);else if(AUD.paused)AUD.play().catch(playErr);else AUD.pause();return}
+  if(a==="qnext"){qplay(QI+1);return}
+  if(a==="qstop"){AUD.pause();AUD.removeAttribute("src");QI=-1;render(true);return}
   if(a==="tap"){const k=b.dataset.k,n=+b.dataset.n,v=DAY.c[k]||0;if(v<n){DAY.c[k]=v+1;persist();const fin=v+1>=n;vib(fin?[40,60,40]:12);render(true);
       if(fin&&f==="focus"){const l=list(r,SLOT).filter(x=>!x.act);if(FI<l.length-1)setTimeout(()=>{{const q=parse();if(q.r===r&&q.f==="focus"){FI++;render();scrollTo(0,0)}}},550)}}return}
   if(a==="undo"){const k=b.dataset.k;if((DAY.c[k]||0)>0){DAY.c[k]--;persist();render(true)}return}
@@ -485,7 +540,7 @@ document.addEventListener("click",e=>{
   if(a==="resetall"){list(b.dataset.r,SLOT).forEach(x=>delete DAY.c[key(b.dataset.r,SLOT,x.id)]);persist();render(true);return}
   if(a==="prev"){FI=Math.max(0,FI-1);render();scrollTo(0,0);return}
   if(a==="next"||a==="skip"){FI++;render();scrollTo(0,0);return}
-  if(a==="back"){const to=parentOf(p);if(PREV&&((p.main==="namaz"&&!p.sub)||(p.r==="tawbah"&&!p.f))){history.back();return}if(PREV===to.slice(1)||(PREV===""&&to==="#home"))history.back();else location.replace(to);return}
+  if(a==="back"){const to=parentOf(p);if(PREV&&((SOLO.includes(p.main)&&!p.sub)||(p.r==="tawbah"&&!p.f))){history.back();return}if(PREV===to.slice(1)||(PREV===""&&to==="#home"))history.back();else location.replace(to);return}
   if(a==="settings"){openSheet();return}
   if(a==="closeset"){closeSheet();return}
   if(a==="resettoday"){if(b.dataset.c){DAY={d:today(),c:{}};persist();closeSheet()}else{b.dataset.c=1;b.textContent="Tap again to confirm"}return}
