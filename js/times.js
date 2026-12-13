@@ -76,3 +76,27 @@ export function dayPlan(t, o) {
   if (thu) rows.push({ id: "frinight", at: t.maghrib + 1, href: "#cal", t: "Friday night begins at Maghrib", sub: "Extra durood tonight" });
   return rows.sort((a, b) => a.at - b.at);
 }
+
+// Reminders for the phone's calendar app: the five prayers and the shop duas, for the next few days.
+// The phone shows the alarms even when the app is closed. Times in UTC ("Z").
+const pad = (n) => String(n).padStart(2, "0");
+const utc = (y, m, d, mins, tz) => { const x = new Date(Date.UTC(y, m - 1, d, 0, Math.round(mins - tz * 60))); return `${x.getUTCFullYear()}${pad(x.getUTCMonth() + 1)}${pad(x.getUTCDate())}T${pad(x.getUTCHours())}${pad(x.getUTCMinutes())}00Z`; };
+export function icsReminders(y, m, d, days, lat, lng, tz, asr, open) {
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Daily Dua//Reminders//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+  const stamp = utc(y, m, d, 0, 0);
+  for (let i = 0; i < days; i++) {
+    const day = new Date(Date.UTC(y, m - 1, d + i)), Y = day.getUTCFullYear(), M = day.getUTCMonth() + 1, Dd = day.getUTCDate();
+    const t = prayerTimes(Y, M, Dd, lat, lng, tz, asr), fri = day.getUTCDay() === 5;
+    const ev = [
+      ["fajr", t.fajr, "Fajr, then after-prayer dhikr and morning adhkar"],
+      ["shop", open, "At the shop: duas in order, then play the Quran"],
+      ["dhuhr", t.dhuhr, fri ? "Jumu'ah: go early, read Al-Kahf, extra durood" : "Dhuhr, then after-prayer dhikr"],
+      ["asr", t.asr, "Asr, then evening adhkar"],
+      ["maghrib", t.maghrib, "Maghrib, then after-prayer dhikr"],
+      ["isha", t.isha, "Isha, witr, then the before-sleep list"],
+    ];
+    for (const [id, at, raw] of ev) { const text = raw.replace(/[\;,]/g, (c) => "\\" + c); L.push("BEGIN:VEVENT", `UID:${Y}${pad(M)}${pad(Dd)}-${id}@daily-dua`, `DTSTAMP:${stamp}`, `DTSTART:${utc(Y, M, Dd, at, tz)}`, "DURATION:PT15M", `SUMMARY:${text}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${text}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT"); }
+  }
+  L.push("END:VCALENDAR");
+  return L.join("\r\n") + "\r\n";
+}

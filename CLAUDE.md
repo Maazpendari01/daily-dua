@@ -13,6 +13,7 @@ Plain HTML, CSS and ES modules. No build step, no npm dependencies. Node 20+ onl
 - `js/times.js` prayer times (Karachi 18 degrees, Hanafi or Shafi'i Asr) and the My day timetable. Pure, tested against `test/fixtures/prayer-times.json`.
 - `js/namaz.js` How to pray, the Hanafi way (as in Deeniyat maktab books): steps with position pictures, rakat table, witr, sajdah sahw. Tested in `test/namaz.test.js`.
 - `js/guide.js` ordered guides: Fajr to shop (`SUBAH`), Quran to play in the shop (`SHOP_QURAN`, audio from cdn.islamic.network, played by one app-wide `Audio` in app.js), and making dua in the masjid in Urdu (`MASJID`). Tested in `test/guide.test.js`.
+- Reminders: `icsReminders` in times.js makes a 30-day calendar file (5 prayers + shop) from My day; the phone calendar gives the alerts (no push server).
 - `js/hijri.js` Hijri date (Intl `islamic-umalqura`, offline) and the events list. Pure, unit-tested.
 - `sw.js` offline cache. Bump `VERSION` on every release; every `js/` file must be in `FILES` (tested).
 - `scripts/make-icons.js` draws `icons/*.png` (`npm run icons`)

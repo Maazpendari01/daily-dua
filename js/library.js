@@ -13,6 +13,7 @@ export const DUA_CATS = [
   { id: "family", ic: "👨‍👩‍👧", t: "Parents and children", sub: "For parents, for good children, protecting kids" },
   { id: "learn", ic: "📖", t: "Knowledge and guidance", sub: "Learning, decisions (istikhara), firm faith" },
   { id: "work", ic: "🍲", t: "Business and provision", sub: "Halal income, barakah, your shop and customers" },
+  { id: "janazah", ic: "🕊️", t: "Death and janazah", sub: "For the one who passed away, janazah prayer, burial, graves, condolence" },
   { id: "manners", ic: "🤝", t: "Manners and moments", sub: "Salam, sneezing, anger, thanks, iftar, new moon" },
 ];
 
@@ -108,6 +109,36 @@ export const DUAS = [
   { id: "g_say", cat: "forgive", t: "Sayyid al-Istighfar (master of forgiveness)", ref: "say", s: "Bukhari 6306", g: "Sahih" },
   { id: "g_abubakr", cat: "forgive", t: "I have wronged myself (taught to Abu Bakr)", ref: "abubakr", s: "Bukhari 834, Muslim 2705", g: "Sahih" },
   { id: "g_qadr", cat: "forgive", t: "Dua for Laylat al-Qadr", ref: "afuw", s: "Tirmidhi 3513, Ibn Majah 3850", g: "Sahih" },
+
+  // ---------- death and janazah ----------
+  { id: "j_dead", cat: "janazah", t: "For the one who passed away", s: "Muslim 963", g: "Sahih", ph: `
+اللّٰهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ | Allahummaghfir lahu warhamhu | O Allah, forgive him and have mercy on him | Aye Allah, use bakhsh de aur us par reham farma
+وَعَافِهِ وَاعْفُ عَنْهُ | wa 'afihi wa'fu 'anhu | keep him safe and pardon him | use aafiyat de aur use maaf farma
+وَأَكْرِمْ نُزُلَهُ وَوَسِّعْ مُدْخَلَهُ | wa akrim nuzulahu wa wassi' mudkhalahu | honour his arrival and make his entry wide | us ki achhi mehmaani farma aur us ki qabr kushaada kar
+وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ | waghsilhu bil ma'i wath-thalji wal-barad | wash him with water, snow and hail | use paani, barf aur olon se dho de
+وَنَقِّهِ مِنَ الْخَطَايَا | wa naqqihi minal khataya | and cleanse him of sins | aur use gunaahon se aisa paak kar de
+كَمَا نَقَّيْتَ الثَّوْبَ الْأَبْيَضَ مِنَ الدَّنَسِ | kama naqqaytath thawbal abyada minad danas | as a white garment is cleansed of dirt | jaise safed kapda mail se saaf kiya jaata hai`, note: "The Prophet ﷺ said this in a janazah prayer, and it continues with more lines. For a woman say laha and -ha in place of lahu and -hu. You can also say it any time for your family who have passed away." },
+  { id: "j_adult", cat: "janazah", t: "Janazah prayer: dua after the 3rd takbir (adult)", s: "Tirmidhi 1024, Abu Dawud 3201", g: "Sahih", ph: `
+اللّٰهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا | Allahummaghfir li hayyina wa mayyitina | O Allah, forgive our living and our dead | Aye Allah, hamare zindon aur murdon ko bakhsh de
+وَشَاهِدِنَا وَغَائِبِنَا | wa shahidina wa gha'ibina | those present and those absent | haazir aur ghaa'ib ko
+وَصَغِيرِنَا وَكَبِيرِنَا | wa saghirina wa kabirina | our young and our old | chhoton aur badon ko
+وَذَكَرِنَا وَأُنْثَانَا | wa dhakarina wa unthana | our men and our women | mardon aur auraton ko
+اللّٰهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الْإِسْلَامِ | Allahumma man ahyaytahu minna fa-ahyihi 'alal islam | O Allah, whoever of us You keep alive, keep him alive on Islam | Aye Allah, hum mein se jise zinda rakhe use Islam par zinda rakh
+وَمَنْ تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الْإِيمَانِ | wa man tawaffaytahu minna fatawaffahu 'alal iman | and whoever of us You take, take him with faith | aur jise maut de use imaan par maut de`, note: "This is the dua most Hanafi masjids teach for the janazah of an adult man or woman. The full method is on How to pray → Witr and more." },
+  { id: "j_child", cat: "janazah", t: "Janazah prayer: dua for a child", s: "Hanafi practice (Hidayah, Maraqi al-Falah) · similar words from Al-Hasan al-Basri in Bukhari (Book of Funerals)", g: "Recommended", ph: `
+اللّٰهُمَّ اجْعَلْهُ لَنَا فَرَطًا | Allahummaj'alhu lana faratan | O Allah, make him one who goes ahead of us | Aye Allah, ise hamare liye aage ja kar intezaam karne wala bana
+وَاجْعَلْهُ لَنَا أَجْرًا وَذُخْرًا | waj'alhu lana ajran wa dhukhra | make him a reward and a treasure for us | aur ise hamare liye ajr aur zakheera bana
+وَاجْعَلْهُ لَنَا شَافِعًا وَمُشَفَّعًا | waj'alhu lana shafi'an wa mushaffa'an | and make him an intercessor whose intercession is accepted | aur ise hamara aisa sifaarishi bana jis ki sifaarish qubool ho`, note: "Said in place of the adult dua when the child had not reached puberty. For a girl: Allahummaj'alha lana faratan, waj'alha... shafi'atan wa mushaffa'ah." },
+  { id: "j_bury", cat: "janazah", t: "When placing the body in the grave", s: "Abu Dawud 3213, Tirmidhi 1046", g: "Sahih", ph: `
+بِسْمِ اللّٰهِ وَعَلَىٰ سُنَّةِ رَسُولِ اللّٰهِ | Bismillahi wa 'ala sunnati Rasulillah | In the name of Allah, and on the way of the Messenger of Allah | Allah ke naam se aur Rasoolullah ﷺ ke tareeqe par` },
+  { id: "j_grave", cat: "janazah", t: "When visiting graves", s: "Muslim 975", g: "Sahih", ph: `
+السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ | As-salamu 'alaykum ahlad diyari minal mu'minina wal muslimin | Peace be on you, people of these homes, believers and Muslims | Aye is basti ke momino aur musalmano, tum par salaam ho
+وَإِنَّا إِنْ شَاءَ اللّٰهُ لَلَاحِقُونَ | wa inna in sha Allahu lalahiqun | and we, if Allah wills, will join you | aur hum bhi in sha Allah tum se aa milne wale hain
+أَسْأَلُ اللّٰهَ لَنَا وَلَكُمُ الْعَافِيَةَ | as'alullaha lana wa lakumul 'afiyah | I ask Allah for well-being for us and for you | main Allah se apne aur tumhare liye aafiyat maangta hoon`, note: "Visiting graves reminds you of the hereafter (Muslim 976). Make dua for them by name." },
+  { id: "j_condole", cat: "janazah", t: "Condolence to the family", s: "Bukhari 1284, Muslim 923", g: "Sahih", ph: `
+إِنَّ لِلّٰهِ مَا أَخَذَ وَلَهُ مَا أَعْطَىٰ | Inna lillahi ma akhadha wa lahu ma a'ta | To Allah belongs what He took, and His is what He gave | jo Allah ne le liya woh usi ka tha, aur jo diya tha woh bhi usi ka hai
+وَكُلُّ شَيْءٍ عِنْدَهُ بِأَجَلٍ مُسَمًّى | wa kullu shay'in 'indahu bi-ajalin musamma | and everything with Him has its set time | aur us ke yahan har cheez ka waqt muqarrar hai
+فَلْتَصْبِرْ وَلْتَحْتَسِبْ | faltasbir waltahtasib | so be patient and hope for the reward | to sabr karo aur sawaab ki ummeed rakho`, note: "The Prophet ﷺ sent this to his daughter when her child was dying. Sending food to the family of the deceased is sunnah (Abu Dawud 3132)." },
 
   // ---------- family ----------
   { id: "p_mercy", cat: "family", t: "Mercy for your parents", ref: "p1724", s: "Quran 17:24", g: "Quran" },

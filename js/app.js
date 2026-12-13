@@ -1,9 +1,9 @@
 import { D, R, PR } from "./data.js";
 import { DUA_CATS, DUAS, HADITH, KIDS, SURAHS, JUZ, QURAN_DAILY, HIFZ, DUA_HOW, DUA_TIMES, TAWBAH_HOPE } from "./library.js";
 import { SUBAH, SHOP_QURAN, KAHF, audioUrl, MASJID } from "./guide.js";
-import { STEPS, POSES, BEFORE, RAKAT, KINDS, LATER, WITR, SAHW, WOMEN, REFS } from "./namaz.js";
+import { STEPS, POSES, BEFORE, RAKAT, KINDS, LATER, WITR, SAHW, WOMEN, REFS, JANAZAH } from "./namaz.js";
 import { items, key, dayTally, surahPlan, SLOTS, tasbih, TASBIH_GOALS } from "./today.js";
-import { prayerTimes, dayPlan, hm } from "./times.js";
+import { prayerTimes, dayPlan, hm, icsReminders } from "./times.js";
 import { hijriOf, upcomingEvents, nextWeekday, addDays, MONTHS, MONTHS_AR, WEEKLY } from "./hijri.js";
 
 /* ---------- STATE (every key starts with "ad3:"; other apps share this website's storage) ---------- */
@@ -182,6 +182,8 @@ function namazView(sub){
   <div class="h2">The 3rd and 4th rakat</div><section class="card">${twoLists(LATER.map(x=>x.en),LATER.map(x=>x.ur))}</section>`;
   if(sub==="more")return `${seg}<div class="h2">Witr (3 rakat after Isha)</div>
   <section class="card step"><div class="sh">${POSES.takbir}<div class="ct">Dua al-Qunut in the 3rd rakat</div></div>${twoLists(WITR.how,WITR.ur)}<div class="say">Say</div>${phrases(WITR.ph)}<p class="src">${H(WITR.s)}</p></section>
+  <div class="h2">Janazah prayer</div>
+  <section class="card">${twoLists(JANAZAH.how,JANAZAH.ur)}<a class="sr" href="#duas/janazah"><span class="big">🕊️</span><div><b>Janazah duas</b><span>For the deceased, adult and child, burial, graves, condolence</span></div></a><p class="src">${H(JANAZAH.s)}</p></section>
   <div class="h2">If you make a mistake: sajdah sahw</div><section class="card">${twoLists(SAHW.how,SAHW.ur)}<p class="src">${H(SAHW.s)}</p></section>
   <div class="h2">For women</div><section class="card">${twoLists(WOMEN.map(x=>x.en),WOMEN.map(x=>x.ur))}<p class="src">Hanafi fiqh</p></section>
   <div class="h2">References</div><section class="card">${REFS.map(x=>`<p>${H(x)}</p>`).join("")}</section>`;
@@ -284,6 +286,10 @@ function planView(){
   return `<div class="pt">${[["Fajr","fajr"],["Sunrise","sunrise"],["Dhuhr","dhuhr"],["Asr","asr"],["Maghrib","maghrib"],["Isha","isha"]].map(([n,k])=>`<div><small>${n}</small><b>${hm(t[k]).replace(/ (am|pm)$/,"")}</b></div>`).join("")}</div>
   ${next?`<p class="lead" style="margin-top:10px"><b>Next:</b> ${H(next.t)} at ${hm(next.at)}</p>`:`<p class="lead" style="margin-top:10px">All done for today. Alhamdulillah.</p>`}
   <div class="plist">${rows.map(r=>{const on=!!st[r.id],nx=next&&next.id===r.id;return `<a class="pl ${on?"on":""} ${nx?"nx":""}" href="${r.href}"><time>${hm(r.at)}${r.to?`<small>to ${hm(r.to)}</small>`:""}</time><div><b>${H(r.t)}</b><span>${H(r.sub)}</span></div><i aria-label="${on?"done":"not done"}">${on?"✓":""}</i></a>`}).join("")}</div>
+  <section class="card"><div class="ct">🔔 Reminders on your phone</div>
+  <p class="mh">Agle 30 din ke liye har namaz aur dukaan ki duaon ka alarm apne phone ke calendar mein daal lein. Phone ka calendar yaad dilayega, app band ho tab bhi. Calendar ki notification on rakhein.</p>
+  <div class="row"><button class="tap" data-a="ics"><b>🔔</b><span>Add 30 days of reminders</span></button></div>
+  <p class="src">A file downloads: open it and choose Google Calendar (or your calendar app), then Save. Do it again after 30 days, or after changing city.</p></section>
   ${setup}
   <p class="foot">Times for duas are guides from the sunnah (morning after Fajr, evening after Asr, sleep at bedtime). If you miss a time, still do it later: it is not lost.</p>`;
 }
@@ -526,6 +532,8 @@ document.addEventListener("click",e=>{
   const ph=e.target.closest(".ph");if(ph&&CFG.prac&&!e.target.closest("button,a")){ph.classList.toggle("rv");return}
   const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;const p=parse(),r=p.r,f=p.f;
   if(DAY.d!==today()){fresh();render(true);if(["tap","undo","reset","act","resetall","hzp","qpg"].includes(a))return} // midnight passed: start the new day first
+  if(a==="ics"){if(!CFG.loc)return;const d=new Date();const s=icsReminders(d.getFullYear(),d.getMonth()+1,d.getDate(),30,CFG.loc.lat,CFG.loc.lng,-d.getTimezoneOffset()/60,CFG.asr,CFG.open);
+    const u=URL.createObjectURL(new Blob([s],{type:"text/calendar;charset=utf-8"}));const l=document.createElement("a");l.href=u;l.download="daily-dua-reminders.ics";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return}
   if(a==="qplay"){qplay(+b.dataset.i||0,true);return}
   if(a==="qtoggle"){if(QI<0)qplay(0,true);else if(AUD.paused)AUD.play().catch(playErr);else AUD.pause();return}
   if(a==="qnext"){qplay(QI+1);return}

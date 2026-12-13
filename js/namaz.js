@@ -181,6 +181,27 @@ export const SAHW = {
   s: "Sajdah sahw after the salam: Ibn Mas'ud (Bukhari 1226, Muslim 572) · the method is the Hanafi one",
 };
 
+// Janazah prayer, the Hanafi way: standing only, four takbirs, no ruku or sajdah.
+export const JANAZAH = {
+  how: [
+    "Janazah prayer is fard kifayah: if some people pray it, the rest are free of the duty. Make wudu and stand in rows behind the imam.",
+    "Intention: I pray the janazah for Allah, and dua for this person. Raise the hands to the ears for the 1st takbir and fold them. The hands are not raised for the other takbirs.",
+    "After the 1st takbir read the Thana, adding 'wa jalla thana'uk' before 'wa la ilaha ghayruk'.",
+    "Imam says the 2nd takbir: read Durood-e-Ibrahim, as in the last sitting of salah.",
+    "3rd takbir: the dua for the deceased (Duas → Death and janazah: the adult dua, or the child dua).",
+    "4th takbir, then salam to the right and to the left. Everything is said quietly; only the imam says the takbirs aloud.",
+  ],
+  ur: [
+    "Namaz-e-janazah farz-e-kifaya hai: kuch log padh lein to sab ki taraf se ada ho jaati hai. Wuzu karke Imam ke peeche safon mein khade hon.",
+    "Niyyat: Allah ke liye janaze ki namaz aur is mayyit ke liye dua. Pehli takbeer par haath kaanon tak utha kar baandhein. Baaqi takbeeron par haath nahin uthate.",
+    "Pehli takbeer ke baad Sana, 'wa la ilaha ghayruk' se pehle 'wa jalla thana'uk' badha kar.",
+    "Doosri takbeer ke baad Durood-e-Ibrahim, jaise namaz ke aakhri qa'de mein.",
+    "Teesri takbeer ke baad mayyit ki dua (Duas → Death and janazah: baalig ki dua, ya bachche ki dua).",
+    "Chauthi takbeer ke baad daayen aur baayen salaam. Sab aahista padha jaata hai; sirf Imam takbeeren buland awaaz se kehta hai.",
+  ],
+  s: "Four takbirs (Bukhari 1333, Muslim 951) · janazah duas (Muslim 963, Tirmidhi 1024) · method as in Hanafi fiqh",
+};
+
 export const WOMEN = [
   { en: "Raise the hands to the shoulders for takbir, and fold them on the chest.", ur: "Takbeer mein haath kandhon tak, aur seene par baandhein." },
   { en: "In ruku bend a little, just enough for the hands to reach the knees, fingers together, arms close to the body.", ur: "Ruku mein thoda jhuken, haath ghutnon tak, ungliyan mili hui, baazu jism se lage hue." },
