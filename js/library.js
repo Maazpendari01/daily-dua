@@ -5,6 +5,7 @@ import { D } from "./data.js";
 
 export const DUA_CATS = [
   { id: "daily", ic: "🌤️", t: "Daily moments", sub: "Waking, toilet, wudu, adhan, masjid, sleep" },
+  { id: "work", ic: "🍲", t: "Business & rizq", sub: "Halal income, barakah, debt, your shop and customers" },
   { id: "food", ic: "🍽️", t: "Food and drink", sub: "Before and after eating, for the host" },
   { id: "home", ic: "🏠", t: "Home and travel", sub: "Leaving, entering, riding, returning" },
   { id: "weather", ic: "🌧️", t: "Rain and weather", sub: "Rain, after rain, strong wind" },
@@ -12,7 +13,6 @@ export const DUA_CATS = [
   { id: "forgive", ic: "💧", t: "Forgiveness", sub: "Istighfar and tawbah, Laylat al-Qadr" },
   { id: "family", ic: "👨‍👩‍👧", t: "Parents and children", sub: "For parents, for good children, protecting kids" },
   { id: "learn", ic: "📖", t: "Knowledge and guidance", sub: "Learning, decisions (istikhara), firm faith" },
-  { id: "work", ic: "🍲", t: "Business and provision", sub: "Halal income, barakah, your shop and customers" },
   { id: "janazah", ic: "🕊️", t: "Death and janazah", sub: "For the one who passed away, janazah prayer, burial, graves, condolence" },
   { id: "manners", ic: "🤝", t: "Manners and moments", sub: "Salam, sneezing, anger, thanks, iftar, new moon" },
 ];
@@ -109,6 +109,13 @@ export const DUAS = [
   { id: "g_say", cat: "forgive", t: "Sayyid al-Istighfar (master of forgiveness)", ref: "say", s: "Bukhari 6306", g: "Sahih" },
   { id: "g_abubakr", cat: "forgive", t: "I have wronged myself (taught to Abu Bakr)", ref: "abubakr", s: "Bukhari 834, Muslim 2705", g: "Sahih" },
   { id: "g_qadr", cat: "forgive", t: "Dua for Laylat al-Qadr", ref: "afuw", s: "Tirmidhi 3513, Ibn Majah 3850", g: "Sahih" },
+
+  { id: "w_maghram", cat: "work", t: "Refuge from sin and debt", s: "Bukhari 832, Muslim 589", g: "Sahih", ph: `
+اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْمَأْثَمِ وَالْمَغْرَمِ | Allahumma inni a'udhu bika minal ma'thami wal maghram | O Allah, I seek refuge in You from sin and from debt | Aye Allah, main gunaah aur qarz se Teri panaah maangta hoon`, note: "The Prophet ﷺ said this in his prayer. Asked why he so often sought refuge from debt, he said: a man in debt speaks and lies, promises and breaks his promise (Bukhari 832)." },
+  { id: "w_majlis", cat: "work", t: "When you close: the dua at the end of a sitting", ref: "majlis", s: "Tirmidhi 3433, Abu Dawud 4859", g: "Sahih" },
+  { id: "w_new", cat: "work", t: "For something new: staff, a vehicle, equipment", s: "Abu Dawud 2160", g: "Hasan", ph: `
+اللّٰهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا جَبَلْتَهَا عَلَيْهِ | Allahumma inni as'aluka khayraha wa khayra ma jabaltaha 'alayh | O Allah, I ask You for its good and the good of the nature You gave it | Aye Allah, main Tujh se is ki bhalaai aur us fitrat ki bhalaai maangta hoon jis par Tu ne ise banaya
+وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَمِنْ شَرِّ مَا جَبَلْتَهَا عَلَيْهِ | wa a'udhu bika min sharriha wa min sharri ma jabaltaha 'alayh | and I seek refuge in You from its evil and the evil of the nature You gave it | aur is ki buraai aur us fitrat ki buraai se Teri panaah maangta hoon`, note: "The hadith gives this for a new wife, servant or animal (Abu Dawud 2160). Saying it for new staff, a vehicle or equipment is by analogy, not stated in the hadith. For a man say khayrahu ... jabaltahu, for a thing as written." },
 
   // ---------- death and janazah ----------
   { id: "j_dead", cat: "janazah", t: "For the one who passed away", s: "Muslim 963", g: "Sahih", ph: `
@@ -375,6 +382,35 @@ export const HADITH = [
     ar: "فِي كُلِّ كَبِدٍ رَطْبَةٍ أَجْرٌ", ro: "Fi kulli kabidin ratbatin ajr",
     en: "There is a reward for (kindness to) every living creature. (Said after telling of a man forgiven for giving water to a thirsty dog.)",
     do: "Put out water for birds or animals, especially in the hot season." },
+  // more for Business & rizq
+  { id: "cheat", topic: "Business", g: "Sahih", s: "Muslim 102",
+    ar: "مَنْ غَشَّ فَلَيْسَ مِنِّي", ro: "Man ghashsha falaysa minni",
+    en: "Whoever cheats is not of me. (He said it at a heap of food that was wet underneath.)",
+    do: "Show the food as it is. If something is not fresh, say so or do not sell it." },
+  { id: "oath", topic: "Business", g: "Sahih", s: "Bukhari 2087, Muslim 1606",
+    ar: "الْحَلِفُ مُنَفِّقَةٌ لِلسِّلْعَةِ مُمْحِقَةٌ لِلْبَرَكَةِ", ro: "Al-halifu munaffiqatun lis-sil'ati mumhiqatun lil-barakah",
+    en: "Swearing oaths helps the goods sell, but it wipes out the barakah.",
+    do: "Do not swear by Allah to make a sale. Let the food speak." },
+  { id: "pure", topic: "Business", g: "Sahih", s: "Muslim 1015",
+    ar: "إِنَّ اللّٰهَ طَيِّبٌ لَا يَقْبَلُ إِلَّا طَيِّبًا", ro: "Innallaha tayyibun la yaqbalu illa tayyiba",
+    en: "Allah is pure and accepts only what is pure. He then spoke of a man raising his hands in dua while his food and clothes were from haram: how can he be answered?",
+    do: "Keep every rupee halal: honest price, honest weight, no interest." },
+  { id: "ties", topic: "Business", g: "Sahih", s: "Bukhari 5986, Muslim 2557",
+    ar: "مَنْ أَحَبَّ أَنْ يُبْسَطَ لَهُ فِي رِزْقِهِ وَيُنْسَأَ لَهُ فِي أَثَرِهِ فَلْيَصِلْ رَحِمَهُ", ro: "Man ahabba an yubsata lahu fi rizqihi wa yunsa'a lahu fi atharihi falyasil rahimah",
+    en: "Whoever wants his provision widened and his life lengthened, let him keep good ties with his relatives.",
+    do: "Call or visit a relative today, starting with your father and close relatives." },
+  { id: "hands", topic: "Business", g: "Sahih", s: "Bukhari 2072",
+    ar: "مَا أَكَلَ أَحَدٌ طَعَامًا قَطُّ خَيْرًا مِنْ أَنْ يَأْكُلَ مِنْ عَمَلِ يَدِهِ", ro: "Ma akala ahadun ta'aman qattu khayran min an ya'kula min 'amali yadih",
+    en: "No one has ever eaten better food than what he earned with his own hands.",
+    do: "Be proud of your work: feeding people with your own hands is honourable." },
+  { id: "debtor", topic: "Business", g: "Sahih", s: "Bukhari 2078",
+    ar: "كَانَ تَاجِرٌ يُدَايِنُ النَّاسَ فَإِذَا رَأَى مُعْسِرًا قَالَ لِفِتْيَانِهِ: تَجَاوَزُوا عَنْهُ، لَعَلَّ اللّٰهَ أَنْ يَتَجَاوَزَ عَنَّا، فَتَجَاوَزَ اللّٰهُ عَنْهُ", ro: "Kana tajirun yudayinu n-nas, fa'idha ra'a mu'siran qala lifityanih: tajawazu 'anh, la'allallaha an yatajawaza 'anna, fatajawazallahu 'anh",
+    en: "A merchant used to give people credit. When he saw someone in hardship he told his boys: let him off, perhaps Allah will let us off. So Allah forgave him.",
+    do: "If a regular customer cannot pay today, give him time or let it go." },
+  { id: "wage", topic: "Business", g: "Hasan", s: "Ibn Majah 2443 (hasan through supporting chains)",
+    ar: "أَعْطُوا الْأَجِيرَ أَجْرَهُ قَبْلَ أَنْ يَجِفَّ عَرَقُهُ", ro: "A'tul ajira ajrahu qabla an yajiffa 'araquh",
+    en: "Give the worker his wage before his sweat dries.",
+    do: "Pay your staff on time, in full, without being asked." },
 ];
 
 // Teach your kids: question, simple answer, one Arabic phrase to learn, and a question to ask them.
@@ -624,3 +660,6 @@ export const TAWBAH_HOPE = [
   { t: "Like someone with no sin", en: "The one who repents from a sin is like one who has no sin.", ur: "Gunaah se tauba karne wala aisa hai jaise us ka koi gunaah hi nahin.", s: "Ibn Majah 4250 (hasan)" },
   { t: "Do not wait", en: "Allah accepts a servant's repentance until the death rattle. Repent today, not tomorrow.", ur: "Allah maut ki ghargharahat se pehle tak tauba qubool karta hai. Aaj tauba karein, kal par na chhodein.", s: "Tirmidhi 3537 (hasan)" },
 ];
+
+// Learn tab topic chips: Business first, then the rest in the order they first appear.
+export const hadithTopics = (H) => { const t = [...new Set(H.map((h) => h.topic))]; return ["Business", ...t.filter((x) => x !== "Business")].filter((x) => t.includes(x)); };

@@ -100,3 +100,13 @@ export function icsReminders(y, m, d, days, lat, lng, tz, asr, open) {
   L.push("END:VCALENDAR");
   return L.join("\r\n") + "\r\n";
 }
+
+// Where the day stands: the next row not yet done (from 10 minutes ago on), and whether the clock has passed everything.
+export function planStatus(rows, st, now) {
+  const real = rows.filter((r) => r.id !== "frinight"); // Thursday night's reminder is not a task to tick
+  const done = real.filter((r) => st[r.id]).length;
+  const next = real.find((r) => !st[r.id] && r.at >= now - 10) || null;
+  const last = real[real.length - 1];
+  return { next, done, total: real.length, over: !next && !!last && now > last.at };
+}
+export const planLabel = (s) => s.done === s.total ? "All done ✓" : s.next ? "Next " + hm(s.next.at) : s.over ? `Day over · ${s.done} of ${s.total} done` : `${s.done} of ${s.total} done`;

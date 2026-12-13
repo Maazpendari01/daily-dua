@@ -14,7 +14,7 @@ const ids = (r) => items(R, r, "").filter((x) => !x.act).map((x) => x.id);
 const phOf = (x) => (x.ref ? D[x.ref].ph : x.dua ? DUAS.find((d) => d.id === x.dua).ph : x.ph);
 
 test("shop list in the order you recite it", () => {
-  assert.deepEqual(ids("shop"), ["leave", "suq", "kifaya", "musa", "taqwa", "quraysh", "nuh", "shukr"]);
+  assert.deepEqual(ids("shop"), ["leave", "suq", "kifaya", "musa", "taqwa", "quraysh", "nuh", "shukr", "majlis"]);
 });
 
 test("before sleep: the sleeping dua is the last thing", () => {

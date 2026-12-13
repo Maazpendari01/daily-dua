@@ -82,3 +82,13 @@ export const MASJID = [
     say: "Ya Allah, meri yeh tooti phooti dua apni rehmat se qubool farma. Aameen.",
     s: "Quran 37:180-182 · end with durood (Tirmidhi 486, words of Umar)" },
 ];
+
+// Quran verses for a trader, to read for their meaning (meanings in short). No surah has an authentic promise of rizq.
+export const TRADE_VERSES = [
+  { ref: "83:1-6", t: "Do not give short measure", en: "Woe to those who give short measure: who take full measure from people, but give less when they measure or weigh for them. Do they not think they will be raised on a mighty Day?", ur: "Tabaahi hai naap tol mein kami karne walon ki: jo logon se lete waqt poora naapte hain, aur jab unhein naap ya tol kar dete hain to kam dete hain. Kya woh nahin samajhte ke ek bade din uthaye jayenge?", why: "Your portions: every plate full and fair." },
+  { ref: "62:9-11", t: "Leave trade for Jumu'ah", en: "When the call is made for prayer on Friday, hurry to the remembrance of Allah and leave trade. When the prayer is over, spread out and seek Allah's bounty, and remember Allah much. What is with Allah is better than trade, and Allah is the best of providers.", ur: "Jab Jumme ki azaan ho to Allah ke zikr ki taraf jaldi karo aur khareed farokht chhod do. Namaz ho jaye to zameen mein phail jao aur Allah ka fazl talaash karo, aur Allah ko bahut yaad karo. Jo Allah ke paas hai woh tijaarat se behtar hai, aur Allah sab se behtar rozi dene wala hai.", why: "On Friday close for Jumu'ah; the rizq after it is from Allah." },
+  { ref: "24:37", t: "Trade does not distract them", en: "Men whom neither trade nor selling distracts from the remembrance of Allah, from establishing prayer and giving zakah.", ur: "Aise log jinhein tijaarat aur khareed farokht Allah ki yaad, namaz qaaim karne aur zakaat dene se ghaafil nahin karti.", why: "Busy hours never take you away from salah." },
+  { ref: "4:29", t: "Trade by mutual consent", en: "O believers, do not consume one another's wealth unjustly, but let there be trade by mutual consent.", ur: "Aye imaan walo, aapas mein ek doosre ka maal naahaq na khao, magar yeh ke aapas ki raza mandi se tijaarat ho.", why: "Fair prices, no pressure, no cheating." },
+  { ref: "2:275", t: "Trade is halal, interest is haram", en: "Allah has made trade lawful and forbidden riba (interest).", ur: "Allah ne tijaarat ko halaal kiya hai aur sood ko haraam.", why: "For loans and credit: no interest, given or taken." },
+  { ref: "11:6", t: "Every provision is on Allah", en: "There is no creature on earth but its provision is upon Allah.", ur: "Zameen par chalne wala koi jaandaar aisa nahin jis ki rozi Allah ke zimme na ho.", why: "Do your best work, then trust Allah with the result." },
+];
