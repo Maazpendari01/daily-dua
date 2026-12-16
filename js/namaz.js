@@ -129,6 +129,7 @@ export const LATER = [
 ];
 
 export const WITR = {
+  after: "quddus", // said 3 times after witr (data.js)
   how: [
     "Witr is 3 rakat, prayed after Isha. Pray 2 rakat and sit for Attahiyyat, then stand for the 3rd.",
     "In the 3rd rakat read Al-Fatiha and a surah, then before ruku raise your hands to the ears saying Allahu Akbar, fold them again and read Dua al-Qunut.",

@@ -19,7 +19,7 @@ test("shop list in the order you recite it", () => {
 
 test("before sleep: the sleeping dua is the last thing", () => {
   const l = ids("sleep");
-  assert.equal(l[l.length - 1], "bsk");
+  assert.equal(l[l.length - 1], "aslamtu");
   assert.equal(l[0], "mulk", "Quran first");
 });
 

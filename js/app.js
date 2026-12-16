@@ -99,7 +99,7 @@ function card(r,slot,x,no){
    <div style="display:grid;gap:8px"><button class="sm" data-a="undo" data-k="${k}" aria-label="Undo one">−1</button>
      <button class="sm" data-a="reset" data-k="${k}">Reset</button></div>
   </div>
-  <div class="links">${memBtn(x.id)}${ytLink(it.yt)}</div>
+  <div class="links">${memBtn(x.id)}${(it.links||[]).map(([t,u])=>`<a class="yt" target="_blank" rel="noopener" href="${H(u)}">${H(t)}</a>`).join("")}${ytLink(it.yt)}</div>
   </section>`;
 }
 function shopExtra(){
@@ -215,7 +215,7 @@ function namazView(sub){
   <div class="h2">The 3rd and 4th rakat</div><section class="card">${twoLists(LATER.map(x=>x.en),LATER.map(x=>x.ur))}</section>`;
   if(sub==="more")return `${seg}<div class="h2">Witr (3 rakat after Isha)</div>
   <section class="card step"><div class="ct">Dua al-Qunut in the 3rd rakat</div>${twoLists(WITR.how,
-    WITR.ur)}<div class="say">Say</div>${phrases(WITR.ph)}<p class="src">${H(WITR.s)}</p></section>
+    WITR.ur)}<div class="say">Say</div>${phrases(WITR.ph)}<div class="say">After the salam of witr, 3 times</div>${phrases(D[WITR.after].ph)}<p class="src">${H(WITR.s)}</p></section>
   <div class="h2">Janazah prayer</div>
   <section class="card">${twoLists(JANAZAH.how,JANAZAH.ur)}<a class="sr" href="#duas/janazah"><div><b>Janazah duas</b>
     <span>For the deceased, adult and child, burial, graves, condolence</span></div></a><p class="src">${H(JANAZAH.s)}</p></section>
