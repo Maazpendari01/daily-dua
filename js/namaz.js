@@ -2,21 +2,6 @@
 // Phrase lines are:  Arabic | reading in English letters | English meaning | Urdu meaning in English letters
 // Guidance (how / ur) is for men; women's differences are in WOMEN.
 
-const fig = (body, head) => `<svg class="pose" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="61.5" x2="61" y2="61.5" stroke-width="1.5" opacity=".45"/><circle cx="${head[0]}" cy="${head[1]}" r="5.5" fill="currentColor" stroke="none"/>${body}</svg>`;
-// Side view, facing the qibla on the right.
-const UP = "M32 16V37M32 37V59H38";
-const SIT = "M23 30L22 52L42 58M42 58L20 59";
-export const POSES = {
-  stand: fig(`<path d="${UP}M32 20L35 36"/>`, [32, 9]),
-  takbir: fig(`<path d="${UP}M32 20L38 24L36 11"/>`, [32, 9]),
-  qiyam: fig(`<path d="${UP}M32 20L34 29L39 33"/>`, [32, 9]),
-  qawmah: fig(`<path d="${UP}M32 20L35 36"/>`, [32, 9]),
-  ruku: fig(`<path d="M24 35H42M24 35V59H30M40 36L27 47"/>`, [48, 34]),
-  sajdah: fig(`<path d="M24 41L42 52M24 41L27 59M27 59H12V54M41 53L38 58L45 60"/>`, [48, 55]),
-  sit: fig(`<path d="${SIT}M23 34L27 45L37 55"/>`, [23, 23]),
-  finger: fig(`<path d="${SIT}M23 34L27 45L36 52M36 52L42 48"/>`, [23, 23]),
-  salam: fig(`<path d="${SIT}M23 34L27 45L37 55"/><path d="M14 12Q23 4 32 12M32 12L32 7M32 12L27 12" stroke-width="2.5"/>`, [23, 23]),
-};
 
 export const BEFORE = [
   { en: "Make wudu. Body, clothes and the place of prayer must be clean.", ur: "Wuzu karein. Jism, kapde aur namaz ki jagah paak ho." },

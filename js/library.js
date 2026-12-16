@@ -4,17 +4,17 @@ import { D } from "./data.js";
 // `ref` points at a dua already in data.js (shown from there, so the text lives in one place).
 
 export const DUA_CATS = [
-  { id: "daily", ic: "🌤️", t: "Daily moments", sub: "Waking, toilet, wudu, adhan, masjid, sleep" },
-  { id: "work", ic: "🍲", t: "Business & rizq", sub: "Halal income, barakah, debt, your shop and customers" },
-  { id: "food", ic: "🍽️", t: "Food and drink", sub: "Before and after eating, for the host" },
-  { id: "home", ic: "🏠", t: "Home and travel", sub: "Leaving, entering, riding, returning" },
-  { id: "weather", ic: "🌧️", t: "Rain and weather", sub: "Rain, after rain, strong wind" },
-  { id: "hard", ic: "🤲", t: "Worry and hardship", sub: "Distress, loss, debt, fear" },
-  { id: "forgive", ic: "💧", t: "Forgiveness", sub: "Istighfar and tawbah, Laylat al-Qadr" },
-  { id: "family", ic: "👨‍👩‍👧", t: "Parents and children", sub: "For parents, for good children, protecting kids" },
-  { id: "learn", ic: "📖", t: "Knowledge and guidance", sub: "Learning, decisions (istikhara), firm faith" },
-  { id: "janazah", ic: "🕊️", t: "Death and janazah", sub: "For the one who passed away, janazah prayer, burial, graves, condolence" },
-  { id: "manners", ic: "🤝", t: "Manners and moments", sub: "Salam, sneezing, anger, thanks, iftar, new moon" },
+  { id: "daily", t: "Daily moments", sub: "Waking, toilet, wudu, adhan, masjid, sleep" },
+  { id: "work", t: "Business & rizq", sub: "Halal income, barakah, debt, your shop and customers" },
+  { id: "food", t: "Food and drink", sub: "Before and after eating, for the host" },
+  { id: "home", t: "Home and travel", sub: "Leaving, entering, riding, returning" },
+  { id: "weather", t: "Rain and weather", sub: "Rain, after rain, strong wind" },
+  { id: "hard", t: "Worry and hardship", sub: "Distress, loss, debt, fear" },
+  { id: "forgive", t: "Forgiveness", sub: "Istighfar and tawbah, Laylat al-Qadr" },
+  { id: "family", t: "Parents and children", sub: "For parents, for good children, protecting kids" },
+  { id: "learn", t: "Knowledge and guidance", sub: "Learning, decisions (istikhara), firm faith" },
+  { id: "janazah", t: "Death and janazah", sub: "For the one who passed away, janazah prayer, burial, graves, condolence" },
+  { id: "manners", t: "Manners and moments", sub: "Salam, sneezing, anger, thanks, iftar, new moon" },
 ];
 
 export const DUAS = [

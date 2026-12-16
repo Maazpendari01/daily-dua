@@ -31,4 +31,5 @@ Plain HTML, CSS and ES modules. No build step, no npm dependencies. Node 20+ onl
 - Phrase lines are `Arabic | reading | English | Urdu` (Urdu meaning in English letters). Every dua and surah line needs the Urdu column (tested). Urdu shows by default; English is off unless turned on in Settings.
 - Quran text for the surah plan comes from Tanzil (`test/fixtures/tanzil.json`); the test compares every surah against it.
 - Escape everything put into HTML with `H()` in app.js.
+- No emoji and no pictures (svg/img) in the app: plain text labels only (tested in `test/plain.test.js`). The PNG app icons stay for installing.
 - Release: bump `VERSION` in sw.js, `npm test`, commit, `git push`.

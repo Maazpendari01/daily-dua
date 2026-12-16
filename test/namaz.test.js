@@ -1,18 +1,17 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { D } from "../js/data.js";
-import { STEPS, POSES, RAKAT, LATER, WITR, SAHW } from "../js/namaz.js";
+import { STEPS, RAKAT, LATER, WITR, SAHW } from "../js/namaz.js";
 
 const AR = /[\u0600-\u06FF]/;
 const norm = (s) => s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/\s+/g, " ").trim();
 const ph = (st) => (st.ref ? D[st.ref].ph : st.ph || "");
 const said = (id) => norm(ph(STEPS.find((s) => s.id === id)).trim().split("\n").map((l) => l.split(" | ")[0]).join(" "));
 
-test("namaz steps: every step has a position picture, guidance in English and Urdu, and a source", () => {
+test("namaz steps: every step has guidance in English and Urdu, and a source", () => {
   assert.ok(STEPS.length >= 14);
   assert.equal(new Set(STEPS.map((s) => s.id)).size, STEPS.length);
   for (const s of STEPS) {
-    assert.ok(POSES[s.pos] && POSES[s.pos].startsWith("<svg"), s.id + " position picture");
     assert.ok(s.t && s.how.length && s.ur.length, s.id + " guidance");
     assert.ok(s.how.concat(s.ur).every((x) => x && !AR.test(x)), s.id + " guidance in English letters");
     assert.ok(s.s, s.id + " source");
