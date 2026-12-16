@@ -260,8 +260,6 @@ function homeView(){
   let nr=nowRoutine();const hr=new Date().getHours();
   if(sh&&!sh.full&&hr>=4&&hr<13&&(nr!=="morning"||(mo&&mo.full)))nr="shop";
   const def=R[nr];
-  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.toLocaleDateString("en-CA");days.push([
-    d.toLocaleDateString(undefined,{weekday:"narrow"}),HIST[k]||0,k===today()])}
   const next=upcomingEvents(new Date(),CFG.hadj,60).find(e=>e.id!=="white"&&e.days<=45);
   const hd=HADITH[dayNo()%HADITH.length];
   const pg=QR.log[today()]||0,g=CFG.qgoal;
@@ -276,17 +274,13 @@ function homeView(){
    <a class="qb" href="#subah"><span>🌄</span><b>Fajr to shop</b><small>In order</small></a>
    <a class="qb ${sh&&sh.full?"on":""}" href="#shop"><span>🍲</span><b>Business &amp; rizq</b><small>${sh?(sh.full?"✓ Done":sh.done+" of "+sh.items):
      ""}</small></a>
-   <a class="qb" href="#plan"><span>🕒</span><b>My day</b><small>${(()=>{const P=todayPlan();return P?P.label:"Set your city"})()}</small></a>
-  </div>
-  <div class="quick">
-   <a class="qb" href="#masjid"><span>🤲</span><b>Masjid dua</b><small>In Urdu</small></a>
-   <a class="qb" href="#namaz"><span>🕌</span><b>How to pray</b><small>Step by step</small></a>
    <a class="qb" href="#tasbih"><span>📿</span><b>Tasbih</b><small>${fmt(tbx.total)} today</small></a>
   </div>
   <section class="card tl" aria-label="Today's list">
    <div class="tsum"><div><b>${t.done} of ${t.total}</b><span>done today</span></div><div><b>${fmt(t.dz)}</b><span>of ${fmt(t.dt)} dhikr${tbx.total?
      ` · +${fmt(tbx.total)} tasbih`:""}</span></div></div>
    <div class="bar"><i style="width:${Math.round(t.pct*100)}%"></i></div>
+   <a class="dayl" href="#plan">🕒 My day: <b>${(()=>{const P=todayPlan();return P?H(P.label):"set your city for prayer times"})()}</b> ›</a>
    ${rr("morning")}
    ${p.cur?tkRow("#quran/hifz","🧠","Learn: "+p.cur.t,`Surah ${p.idx+1} of ${p.total} · day ${p.day}${p.practised?" · practised":p.missed?
      " · carried over":""}`,p.practised,p.practised?1:0):""}
@@ -303,18 +297,7 @@ function homeView(){
     next.days)} · ${gDate(next.date,{day:"numeric",month:"short"})} · tap to prepare</span></div></a>`:""}
   <div class="h2">Hadith of the day</div>
   ${hadithCard(hd,true)}
-  <div class="hero"><div class="ar" lang="ar">وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ</div><p>"And when I am ill, it is He who cures me." (26:80)</p></div>
-  <a class="tile" href="#sick" style="margin:0 0 12px">${ring(rpct("sick"),R.sick.ic)}<div><b>${R.sick.t}</b>
-    <span>Only when needed, not counted in today's list</span></div></a>
-  <div class="h2">Last 7 days (today's list)</div>
-  <div class="card" style="margin-top:0"><div class="hist">${days.map(([l,v,t])=>`<div><i style="height:${Math.max(4,v*0.5)}px;${t?
-    "background:var(--gold)":""}"></i>${l}</div>`).join("")}</div></div>
-  <div class="h2">Learning</div>
-  <div class="card" style="margin-top:0"><b>${p.learned} of ${p.total} surahs learned · ${Object.keys(MEM).length} duas memorized · ${Object.keys(
-    LRN.h).length} of ${HADITH.length} hadith learned · ${Object.keys(LRN.k).length} of ${KIDS.length} kids cards done</b>
-    <div class="meta" style="margin-top:4px">
-    <span>Open Settings and turn on <b>Practice mode</b> to blur the Roman and English lines. Say it from memory, then tap the line to check yourself.</span></div></div>
-  <p class="foot">Counts start fresh every day and are saved on this device only. The surah you are learning stays until you mark it learned. Everything here is recommended (sunnah), not obligatory, except the five daily prayers and the fast of Ramadan.</p>`;
+`;
 }
 
 /* ---------- MY DAY (timetable) ---------- */
@@ -360,6 +343,10 @@ function planView(){
   <div class="row"><button class="tap" data-a="ics"><b>🔔</b><span>Add 30 days of reminders</span></button></div>
   <p class="src">A file downloads: open it and choose Google Calendar (or your calendar app), then Save. Do it again after 30 days, or after changing city.</p></section>
   ${setup}
+  <div class="h2">Last 7 days (today's list)</div>
+  <div class="card" style="margin-top:0"><div class="hist">${(()=>{const o=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);
+    const k=d.toLocaleDateString("en-CA");o.push(`<div><i style="height:${Math.max(4,(HIST[k]||0)*0.5)}px;${k===today()?"background:var(--gold)":""}"></i>${
+    d.toLocaleDateString(undefined,{weekday:"narrow"})}</div>`)}return o.join("")})()}</div></div>
   <p class="foot">Times for duas are guides from the sunnah (morning after Fajr, evening after Asr, sleep at bedtime). If you miss a time, still do it later: it is not lost.</p>`;
 }
 
@@ -403,11 +390,17 @@ function duasView(cat){
       <b>Forgiveness list for the masjid</b><span>Duas with Urdu meaning, how to make dua and the best times</span></div></a>`:""}${DUAS.filter(d=>
       d.cat===cat).map(duaCard).join("")}
     <p class="foot">Learn one at a time. Say it at its moment for a week, then mark it memorized.</p>`}
-  return `<p class="lead">Short duas for the moments of every day, from the Quran and authentic hadith. Learn them so you say them without the app.</p>
+  return `<div class="h2" style="margin-top:4px">Guides</div>
+  <a class="sr" href="#masjid"><span class="big">🤲</span><div><b>Dua in the masjid</b><span>Allah se kaise maangein: tareef se Aameen tak, Urdu mein</span></div></a>
+  <a class="sr" href="#tawbah"><span class="big">💧</span><div><b>Forgiveness (tawbah)</b><span>Maafi ki duaen, dua ke behtareen auqaat</span></div></a>
+  <a class="sr" href="#namaz"><span class="big">🕌</span><div><b>How to pray</b><span>Namaz step by step, rakat, witr, janazah</span></div></a>
+  <a class="sr" href="#sick"><span class="big">🤒</span><div><b>When sick or in pain</b><span>Ruqya and healing duas, with counters</span></div></a>
+  <div class="h2">Duas for every moment</div>
+  <p class="lead">Short duas from the Quran and authentic hadith. Learn them so you say them without the app.</p>
   <div class="grid">${DUA_CATS.map(c=>{const ds=DUAS.filter(d=>d.cat===c.id);const m=ds.filter(d=>MEM[d.ref||d.id]).length;
     return `<a class="tile" href="#duas/${c.id}"><span class="big" style="font-size:30px">${c.ic}</span><div><b>${H(c.t)}</b>
       <span>${m} of ${ds.length} memorized</span></div></a>`}).join("")}</div>
-  <div class="tip">The adhkar for morning, evening, after prayer and sleep are on the Today tab, with counters.</div>`;
+  <div class="tip">Your daily lists (morning, evening, after prayer, sleep, business &amp; rizq) are on Today, with counters.</div>`;
 }
 
 /* ---------- QURAN ---------- */
