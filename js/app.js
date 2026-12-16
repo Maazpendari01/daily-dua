@@ -1,5 +1,5 @@
 import { D, R, PR } from "./data.js";
-import { DUA_CATS, DUAS, HADITH, KIDS, SURAHS, JUZ, QURAN_DAILY, HIFZ, DUA_HOW, DUA_TIMES, TAWBAH_HOPE, hadithTopics } from "./library.js";
+import { DUA_CATS, DUAS, HADITH, KIDS, SURAHS, JUZ, QURAN_DAILY, HIFZ, DUA_HOW, DUA_TIMES, TAWBAH_HOPE, hadithTopics, SUNNAH } from "./library.js";
 import { SUBAH, SHOP_QURAN, KAHF, audioUrl, MASJID, TRADE_VERSES } from "./guide.js";
 import { STEPS, POSES, BEFORE, RAKAT, KINDS, LATER, WITR, SAHW, WOMEN, REFS, JANAZAH } from "./namaz.js";
 import { items, key, dayTally, surahPlan, SLOTS, tasbih, TASBIH_GOALS } from "./today.js";
@@ -554,9 +554,12 @@ function kidCard(k,i){
      </section>`;
 }
 function learnView(sub){
-  const kids=sub==="kids";
-  const seg=`<div class="seg"><a class="chip ${kids?"":"on"}" href="#learn">Hadith for daily life</a><a class="chip ${kids?"on":
+  const kids=sub==="kids",sun=sub==="sunnah";
+  const seg=`<div class="seg"><a class="chip ${kids||sun?"":"on"}" href="#learn">Hadith</a><a class="chip ${sun?"on":""}" href="#learn/sunnah">Sunnah of daily life</a><a class="chip ${kids?"on":
     ""}" href="#learn/kids">Teach your kids</a></div>`;
+  if(sun){const groups=[...new Set(SUNNAH.map(x=>x.when))];
+    return `${seg}<p class="lead">Nabi ﷺ ki chhoti chhoti sunnatein, roz ki zindagi ke liye. Ek ek karke apnayen: har sunnat par amal karne ka sawaab hai.</p>
+    ${groups.map(g=>`<div class="h2">${H(g)}</div>${SUNNAH.filter(x=>x.when===g).map(x=>`<section class="card gd"><div class="ct">${H(x.t)}</div><p class="ur">${H(x.ur)}</p><p class="e">${H(x.en)}</p><p class="src">${H(x.s)}</p></section>`).join("")}`).join("")}`}
   if(kids)return `${seg}<p class="lead">One card a day, at dinner or bedtime. Ask the question, let them try, then open the answer and read the Arabic together. ${Object.keys(LRN.k).length} of ${KIDS.length} taught.</p>${KIDS.map(kidCard).join("")}`;
   const slug=x=>x.toLowerCase().replace(/[^a-z]+/g,"-"),tops=hadithTopics(HADITH),cur=sub?tops.find(x=>slug(x)===sub):null;
   const list=cur?HADITH.filter(h=>h.topic===cur):HADITH;
@@ -581,7 +584,7 @@ function topBar(p){
     if(p.main==="duas"&&p.sub){const c=DUA_CATS.find(c=>c.id===p.sub);if(c){t=c.ic+" "+c.t;s="Duas"}}
     if(p.main==="quran"&&p.sub){const x=SURAHS.find(x=>x.id===p.sub);if(x){t=x.t;s="Quran"}if(p.sub==="hifz"){t="Learn a surah";
       s="For your prayers · one at a time"}}
-    if(p.main==="learn")s=p.sub==="kids"?"Teach your kids":p.sub?(()=>{const x=hadithTopics(HADITH).find(x=>x.toLowerCase().replace(/[^a-z]+/g,"-")===p.sub);return x?topicName(x):"Hadith"})():"Hadith for daily life";
+    if(p.main==="learn")s=p.sub==="kids"?"Teach your kids":p.sub==="sunnah"?"Sunnah of daily life":p.sub?(()=>{const x=hadithTopics(HADITH).find(x=>x.toLowerCase().replace(/[^a-z]+/g,"-")===p.sub);return x?topicName(x):"Hadith"})():"Hadith for daily life";
     if(p.main==="cal")s=hijriText(hijriToday());
     if(p.main==="tasbih")s="Count any dhikr";
     if(p.main==="plan")s=planSub();

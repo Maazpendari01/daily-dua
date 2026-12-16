@@ -197,7 +197,7 @@ ws:{t:`It is He who heals me`,s:`Quran 26:80`,g:`Quran`,yt:`wa idha maridtu fahu
 وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ | Wa idha maridtu fahuwa yashfin | And when I am ill, it is He who cures me | Aur jab main beemar padta hoon to wahi mujhe shifa deta hai`},
 bas:{t:`No harm, a purification`,s:`Bukhari`,g:`Sahih`,yt:`la ba'sa tahurun in sha Allah`,ph:`
 لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللّٰهُ | La ba'sa tahurun in sha Allah | No harm, it is a purification, if Allah wills | koi harj nahin, ye paaki ka zariya hai, insha Allah`,note:`Said to a sick person, or to yourself.`},
-visit:{t:`When visiting someone who is sick`,s:`Abu Dawud, Tirmidhi`,g:`Sahih`,yt:`asalullahal azim rabbal arshil azim an yashfiyak`,ph:`
+visit:{t:`When visiting someone who is sick`,s:`Abu Dawud 3106, Tirmidhi 2083`,g:`Sahih`,yt:`asalullahal azim rabbal arshil azim an yashfiyak`,ph:`
 أَسْأَلُ اللّٰهَ الْعَظِيمَ | As'alullahal 'Azim | I ask Allah, the Almighty | main Allah se maangta hoon jo badi azmat wala hai
 رَبَّ الْعَرْشِ الْعَظِيمِ | Rabbal 'Arshil 'Azim | Lord of the Mighty Throne | arsh-e-azeem ka Rab
 أَنْ يَشْفِيَكَ | an yashfiyak | to cure you | ki Tujhe shifa de`,note:`Say it 7 times beside the sick person.`},

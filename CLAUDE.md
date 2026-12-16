@@ -8,7 +8,7 @@ Plain HTML, CSS and ES modules. No build step, no npm dependencies. Node 20+ onl
 
 - `index.html` shell · `css/app.css` styles · `js/app.js` screens, storage, events
 - `js/data.js` the original adhkar and routines (each phrase line: `Arabic | reading | meaning`)
-- `js/library.js` duas, hadith, Quran guide, para names, kids cards
+- `js/library.js` duas, hadith, the 30-surah learning path (`HIFZ`), Sunnah of daily life (`SUNNAH`), Quran guide, para names, kids cards
 - `js/today.js` the Today checklist totals and the surah plan. Pure, unit-tested.
 - `js/times.js` prayer times (Karachi 18 degrees, Hanafi or Shafi'i Asr) and the My day timetable. Pure, tested against `test/fixtures/prayer-times.json`.
 - `js/namaz.js` How to pray, the Hanafi way (as in Deeniyat maktab books): steps with position pictures, rakat table, witr, sajdah sahw. Tested in `test/namaz.test.js`.

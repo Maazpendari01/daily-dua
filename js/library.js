@@ -117,6 +117,30 @@ export const DUAS = [
 اللّٰهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا جَبَلْتَهَا عَلَيْهِ | Allahumma inni as'aluka khayraha wa khayra ma jabaltaha 'alayh | O Allah, I ask You for its good and the good of the nature You gave it | Aye Allah, main Tujh se is ki bhalaai aur us fitrat ki bhalaai maangta hoon jis par Tu ne ise banaya
 وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَمِنْ شَرِّ مَا جَبَلْتَهَا عَلَيْهِ | wa a'udhu bika min sharriha wa min sharri ma jabaltaha 'alayh | and I seek refuge in You from its evil and the evil of the nature You gave it | aur is ki buraai aur us fitrat ki buraai se Teri panaah maangta hoon`, note: "The hadith gives this for a new wife, servant or animal (Abu Dawud 2160). Saying it for new staff, a vehicle or equipment is by analogy, not stated in the hadith. For a man say khayrahu ... jabaltahu, for a thing as written." },
 
+  // ---------- more everyday duas ----------
+  { id: "d_dream_good", cat: "daily", t: "After a good dream", s: "Bukhari 6985", g: "Sahih", ph: `
+الْحَمْدُ لِلّٰهِ | Alhamdulillah | All praise is for Allah | Sab tareef Allah ke liye hai`, note: "A good dream is from Allah: praise Him, and tell it only to someone you love (Bukhari 6985, Muslim 2261)." },
+  { id: "d_dream_bad", cat: "daily", t: "After a bad dream", s: "Muslim 2261, 2262", g: "Sahih", ph: `
+أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ | A'udhu billahi minash shaytanir rajim | I seek refuge in Allah from Shaytan the outcast | Main mardood Shaitan se Allah ki panaah maangta hoon`, note: "Blow lightly to your left three times, seek refuge in Allah from Shaytan three times, turn onto your other side, and seek refuge in Allah from its evil, and tell no one: it will not harm you. You may also get up and pray (Muslim 2263)." },
+  { id: "w_market", cat: "work", t: "Entering the market", ref: "suq", s: "Tirmidhi 3428, Ibn Majah 2235", g: "Debated" },
+  { id: "w_thunder", cat: "weather", t: "When you hear thunder", s: "Muwatta Malik, from Abdullah ibn az-Zubayr", g: "Companions' practice", ph: `
+سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ | Subhanal ladhi yusabbihur ra'du bihamdih | Glory be to the One whom the thunder glorifies with His praise | Paak hai woh zaat jis ki tasbeeh garaj us ki tareef ke saath karti hai
+وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ | wal mala'ikatu min khifatih | and the angels too, in awe of Him | aur farishte bhi us ke khauf se`, note: "Abdullah ibn az-Zubayr, a Companion, would stop talking and say this when he heard thunder." },
+  { id: "h_visit", cat: "hard", t: "Visiting a sick person", ref: "visit", s: "Abu Dawud, Tirmidhi", g: "Sahih" },
+  { id: "h_pain", cat: "hard", t: "When you feel pain", ref: "bsm", note: "Put your hand on the pain and say Bismillah 3 times, then 7 times: A'udhu billahi wa qudratihi min sharri ma ajidu wa uhadhir (Muslim 2202). Both are on the 'When sick' list with counters.", s: "Muslim 2202", g: "Sahih" },
+  { id: "h_afflicted", cat: "hard", t: "When you see someone in trouble", s: "Tirmidhi 3432", g: "Hasan", ph: `
+الْحَمْدُ لِلّٰهِ الَّذِي عَافَانِي مِمَّا ابْتَلَاكَ بِهِ | Alhamdu lillahil ladhi 'afani mimmabtalaka bih | All praise is for Allah who kept me safe from what He tested you with | Sab tareef Allah ke liye hai jisne mujhe us se bachaya jis mein tumhein aazmaya
+وَفَضَّلَنِي عَلَىٰ كَثِيرٍ مِمَّنْ خَلَقَ تَفْضِيلًا | wa faddalani 'ala kathirin mimman khalaqa tafdila | and favoured me over many of those He created | aur mujhe apni bahut si makhlooq par fazeelat di`, note: "Say it quietly, so the person does not hear it and feel hurt. Then help him if you can." },
+  { id: "m_wedding", cat: "manners", t: "Congratulating a newly married person", s: "Abu Dawud 2130, Tirmidhi 1091", g: "Sahih", ph: `
+بَارَكَ اللّٰهُ لَكَ وَبَارَكَ عَلَيْكَ | Barakallahu laka wa baraka 'alayk | May Allah bless you and send blessings on you | Allah tumhare liye barkat de aur tum par barkat naazil kare
+وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ | wa jama'a baynakuma fi khayr | and join you both in goodness | aur tum dono ko bhalaai mein ikattha rakhe` },
+  { id: "f_intimacy", cat: "family", t: "Before being intimate with your spouse", s: "Bukhari 141, Muslim 1434", g: "Sahih", ph: `
+بِسْمِ اللّٰهِ اللّٰهُمَّ جَنِّبْنَا الشَّيْطَانَ | Bismillah, Allahumma jannibnash shaytan | In the name of Allah. O Allah, keep Shaytan away from us | Allah ke naam se. Aye Allah, hamein Shaitan se door rakh
+وَجَنِّبِ الشَّيْطَانَ مَا رَزَقْتَنَا | wa jannibish shaytana ma razaqtana | and keep Shaytan away from what You give us | aur jo aulaad Tu hamein de use bhi Shaitan se door rakh`, note: "If a child is decreed from that union, Shaytan will never harm him (Bukhari 141)." },
+  { id: "l_shirk", cat: "learn", t: "Protection from hidden shirk (showing off)", s: "Al-Adab al-Mufrad 716", g: "Sahih", ph: `
+اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أُشْرِكَ بِكَ وَأَنَا أَعْلَمُ | Allahumma inni a'udhu bika an ushrika bika wa ana a'lam | O Allah, I seek refuge in You from associating anything with You knowingly | Aye Allah, main Teri panaah maangta hoon ke jaante boojhte Tere saath kisi ko shareek karoon
+وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ | wa astaghfiruka lima la a'lam | and I ask Your forgiveness for what I do not know | aur jo anjaane mein ho jaye us ki Tujh se maafi maangta hoon`, note: "The Prophet ﷺ said shirk is more hidden than the creeping of an ant, and taught this dua against it: doing good to be seen by people is a hidden shirk." },
+
   // ---------- death and janazah ----------
   { id: "j_dead", cat: "janazah", t: "For the one who passed away", s: "Muslim 963", g: "Sahih", ph: `
 اللّٰهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ | Allahummaghfir lahu warhamhu | O Allah, forgive him and have mercy on him | Aye Allah, use bakhsh de aur us par reham farma
@@ -594,6 +618,227 @@ const NEW_SURAHS = [
 سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ | sayasla naran dhata lahab | He will burn in a blazing fire, | woh jald bhadakti hui aag mein daakhil hoga
 وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ | wamra'atuhu hammalatal hatab | and his wife too, the carrier of firewood, | aur uski biwi bhi, jo eendhan uthaye phirti hai
 فِي جِيدِهَا حَبْلٌ مِنْ مَسَدٍ | fi jidiha hablum mim masad | with a rope of palm fibre around her neck. | uske gale mein munj ki rassi hogi` },
+  // longer surahs for salah, short to long
+  { n: "93", t: "Ad-Duha", ar: "الضُّحَىٰ", ph: `
+وَالضُّحَىٰ | Wad duha | By the morning brightness | Aftaab ki roshni ki qasam
+وَاللَّيْلِ إِذَا سَجَىٰ | Wal layli idha saja | And by the night when it covers with darkness | Aur raat ki jab chha jaye
+مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ | Ma wadda'aka rabbuka wa ma qala | Your Lord has not taken leave of you, nor has He detested you | Ke tumhare Parwardigar ne na to tumhein chhoda aur na naraz hua
+وَلَلْآخِرَةُ خَيْرٌ لَكَ مِنَ الْأُولَىٰ | Wa lal akhiratu khayrul laka minal ula | And the Hereafter is better for you than the first life | Aur aakhirat tumhare liye pehli haalat se kahin behtar hai
+وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ | Wa la sawfa yu'tika rabbuka fa tarda | And your Lord is going to give you, and you will be satisfied | Aur tumhein Parwardigar aanqareeb woh kuch ata farmayega ke tum khush ho jaoge
+أَلَمْ يَجِدْكَ يَتِيمًا فَآوَىٰ | Alam yajidka yatiman fa awa | Did He not find you an orphan and give you refuge? | Bhala us ne tumhein yateem paa kar jagah nahin di
+وَوَجَدَكَ ضَالًّا فَهَدَىٰ | Wa wajadaka dallan fa hada | And He found you lost and guided you | Aur raste se na-waaqif dekha to rasta dikhaya
+وَوَجَدَكَ عَائِلًا فَأَغْنَىٰ | Wa wajadaka 'a'ilan fa aghna | And He found you in need and made you self-sufficient | Aur tang-dast paya to ghani kar diya
+فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ | Fa ammal yatima fala taqhar | So as for the orphan, do not oppress him | To tum bhi yateem par sitam na karna
+وَأَمَّا السَّائِلَ فَلَا تَنْهَرْ | Wa ammas sa'ila fala tanhar | And as for the petitioner, do not repel him | Aur maangne wale ko jhidki na dena
+وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ | Wa amma bini'mati rabbika fa haddith | And as for the favor of your Lord, report it | Aur apne Parwardigar ki nematon ka bayan karte rehna` },
+  { n: "101", t: "Al-Qari'ah", ar: "القَارِعَةُ", ph: `
+الْقَارِعَةُ | Al qari'ah | The Striking Calamity | Khadkhadane wali
+مَا الْقَارِعَةُ | Mal qari'ah | What is the Striking Calamity? | Khadkhadane wali kya hai
+وَمَا أَدْرَاكَ مَا الْقَارِعَةُ | Wa ma adraka mal qari'ah | And what can make you know what the Striking Calamity is? | Aur tum kya jaano khadkhadane wali kya hai
+يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ | Yawma yakunun nasu kal faraashil mabthuth | It is the Day when people will be like scattered moths | Woh qayamat hai jis din log aise honge jaise bikhre hue patange
+وَتَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنْفُوشِ | Wa takunul jibalu kal 'ihnil manfush | And the mountains will be like carded wool | Aur pahad aise ho jayenge jaise dhunki hui rang-birangi oon
+فَأَمَّا مَنْ ثَقُلَتْ مَوَازِينُهُ | Fa amma man thaqulat mawazinuh | Then as for one whose scales are heavy | To jis ke (amaal ke) wazan bhaari niklenge
+فَهُوَ فِي عِيشَةٍ رَاضِيَةٍ | Fa huwa fi 'ishatir radiyah | He will be in a pleasant life | Woh dil-pasand aish mein hoga
+وَأَمَّا مَنْ خَفَّتْ مَوَازِينُهُ | Wa amma man khaffat mawazinuh | But as for one whose scales are light | Aur jis ke wazan halke niklenge
+فَأُمُّهُ هَاوِيَةٌ | Fa ummuhu hawiyah | His refuge will be the Abyss | Us ka marja Haawiya hai
+وَمَا أَدْرَاكَ مَا هِيَهْ | Wa ma adraka ma hiyah | And what can make you know what that is? | Aur tum kya samjhe ke Haawiya kya cheez hai
+نَارٌ حَامِيَةٌ | Narun hamiyah | It is a Fire, intensely hot | Dehakti hui aag hai` },
+  { n: "100", t: "Al-Adiyat", ar: "العَادِيَاتِ", ph: `
+وَالْعَادِيَاتِ ضَبْحًا | Wal 'adiyati dabha | By the racers, panting | In sarpat daudne wale ghodon ki qasam jo hanp uthte hain
+فَالْمُورِيَاتِ قَدْحًا | Fal muriyati qadha | And the producers of sparks, striking | Phir (patharon par naal) maar kar aag nikalte hain
+فَالْمُغِيرَاتِ صُبْحًا | Fal mughirati subha | And the chargers at dawn | Phir subah ko chhapa maarte hain
+فَأَثَرْنَ بِهِ نَقْعًا | Fa atharna bihi naq'a | Stirring up thereby a cloud of dust | Phir us mein gard uthate hain
+فَوَسَطْنَ بِهِ جَمْعًا | Fa wasatna bihi jam'a | And penetrating thereby into the midst of a host | Phir us waqt dushman ki fauj mein ja ghuste hain
+إِنَّ الْإِنْسَانَ لِرَبِّهِ لَكَنُودٌ | Innal insana li rabbihi lakanud | Indeed, mankind is ungrateful to his Lord | Ke insaan apne Parwardigar ka ehsaan na-shanaas (aur nashukra) hai
+وَإِنَّهُ عَلَىٰ ذَٰلِكَ لَشَهِيدٌ | Wa innahu 'ala dhalika lashahid | And indeed, he is a witness to that | Aur woh is se aagah bhi hai
+وَإِنَّهُ لِحُبِّ الْخَيْرِ لَشَدِيدٌ | Wa innahu li hubbil khayri lashadid | And indeed, he is intense in the love of wealth | Woh to maal se sakht mohabbat karne wala hai
+۞ أَفَلَا يَعْلَمُ إِذَا بُعْثِرَ مَا فِي الْقُبُورِ | Afala ya'lamu idha bu'thira ma fil qubur | But does he not know that when the contents of the graves are scattered | Kya woh us waqt ko nahin jaanta ke jo (murde) qabron mein hain woh bahar nikal liye jayenge
+وَحُصِّلَ مَا فِي الصُّدُورِ | Wa hussila ma fis sudur | And that within the breasts is obtained | Aur jo (bhed) dilon mein hain woh zaahir kar diye jayenge
+إِنَّ رَبَّهُمْ بِهِمْ يَوْمَئِذٍ لَخَبِيرٌ | Inna rabbahum bihim yawma idhin lakhabir | Indeed, their Lord, that Day, is fully Aware of them | Beshak un ka Parwardigar us roz un se khoob waaqif hoga` },
+  { n: "96", t: "Al-Alaq", ar: "العَلَقِ", ph: `
+اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ | Iqra' bismi rabbikal ladhi khalaq | Recite in the name of your Lord who created | (Aye Muhammad ﷺ) apne Parwardigar ka naam le kar padho jis ne (aalam ko) paida kiya
+خَلَقَ الْإِنْسَانَ مِنْ عَلَقٍ | Khalaqal insana min 'alaq | Created man from a clinging substance | Jis ne insaan ko khoon ki phitki se banaya
+اقْرَأْ وَرَبُّكَ الْأَكْرَمُ | Iqra' wa rabbukal akram | Recite, and your Lord is the most Generous | Padho aur tumhara Parwardigar bada Kareem hai
+الَّذِي عَلَّمَ بِالْقَلَمِ | Alladhi 'allama bil qalam | Who taught by the pen | Jis ne qalam ke zariye se ilm sikhaya
+عَلَّمَ الْإِنْسَانَ مَا لَمْ يَعْلَمْ | 'Allamal insana ma lam ya'lam | Taught man that which he knew not | Aur insaan ko woh baatein sikhayin jis ka us ko ilm na tha
+كَلَّا إِنَّ الْإِنْسَانَ لَيَطْغَىٰ | Kalla innal insana layatgha | No! Indeed, man transgresses | Magar insaan sarkash ho jata hai
+أَنْ رَآهُ اسْتَغْنَىٰ | An ra'ahus taghna | Because he sees himself self-sufficient | Jab ke apne aap ko ghani dekhta hai
+إِنَّ إِلَىٰ رَبِّكَ الرُّجْعَىٰ | Inna ila rabbikar ruj'a | Indeed, to your Lord is the return | Kuch shak nahin ke (us ko) tumhare Parwardigar hi ki taraf laut kar jana hai
+أَرَأَيْتَ الَّذِي يَنْهَىٰ | Ara'aytal ladhi yanha | Have you seen the one who forbids | Bhala tum ne us shakhs ko dekha jo mana karta hai
+عَبْدًا إِذَا صَلَّىٰ | 'Abdan idha salla | A servant when he prays? | (Yaani) ek bande ko jab woh namaz padhne lagta hai
+أَرَأَيْتَ إِنْ كَانَ عَلَى الْهُدَىٰ | Ara'ayta in kana 'alal huda | Have you seen if he is upon guidance | Bhala dekho to agar yeh raah-e-raast par ho
+أَوْ أَمَرَ بِالتَّقْوَىٰ | Aw amara bit taqwa | Or enjoins righteousness? | Ya parhezgari ka hukm kare (to mana karna kaisa)
+أَرَأَيْتَ إِنْ كَذَّبَ وَتَوَلَّىٰ | Ara'ayta in kadhdhaba wa tawalla | Have you seen if he denies and turns away? | Aur dekho to agar us ne deen-e-haq ko jhutlaya aur us se munh moda (to kya hua)
+أَلَمْ يَعْلَمْ بِأَنَّ اللَّهَ يَرَىٰ | Alam ya'lam bi anna Allaha yara | Does he not know that Allah sees? | Kya us ko maloom nahin ke Khuda dekh raha hai
+كَلَّا لَئِنْ لَمْ يَنْتَهِ لَنَسْفَعًا بِالنَّاصِيَةِ | Kalla la'il lam yantahi lanasfa'an bin nasiyah | No! If he does not desist, We will surely drag him by the forelock | Dekho agar woh baaz na aayega to hum (us ki) peshani ke baal pakad kar ghaseetenge
+نَاصِيَةٍ كَاذِبَةٍ خَاطِئَةٍ | Nasiyatin kadhibatin khati'ah | A lying, sinning forelock | Yaani us jhoote khata-kaar ki peshani ke baal
+فَلْيَدْعُ نَادِيَهُ | Falyad'u nadiyah | Then let him call his associates | To woh apne yaaron ki majlis ko bula le
+سَنَدْعُ الزَّبَانِيَةَ | Sanad'uz zabaniyah | We will call the angels of Hell | Hum bhi apne muwakkilan-e-dozakh ko bula lenge
+كَلَّا لَا تُطِعْهُ وَاسْجُدْ وَاقْتَرِبْ ۩ | Kalla la tuti'hu wasjud waqtarib | No! Do not obey him, but prostrate and draw near to Allah | Dekho us ka kaha na manna aur qurb-e-Khuda haasil karte rehna` },
+  { n: "98", t: "Al-Bayyinah", ar: "البَيِّنَةُ", ph: `
+لَمْ يَكُنِ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ وَالْمُشْرِكِينَ مُنْفَكِّينَ حَتَّىٰ تَأْتِيَهُمُ الْبَيِّنَةُ | Lam yakunil ladhina kafaru min ahlil kitabi wal mushrikina munfakkina hatta ta'tiyahumul bayyinah | Those who disbelieved among the People of the Scripture and the polytheists were not to be parted until there came to them clear evidence | Jo log kafir hain (yaani) ahl-e-kitab aur mushrik woh (kufr se) baaz rehne wale na the jab tak un ke paas khuli daleel (na) aati
+رَسُولٌ مِنَ اللَّهِ يَتْلُو صُحُفًا مُطَهَّرَةً | Rasulun minal lahi yatlu suhufan mutahharah | A Messenger from Allah, reciting purified scriptures | (Yaani) Khuda ke Paighambar jo paak auraaq padhte hain
+فِيهَا كُتُبٌ قَيِّمَةٌ | Fiha kutubun qayyimah | Within which are correct writings | Jin mein (mustahkam) aayatein likhi hui hain
+وَمَا تَفَرَّقَ الَّذِينَ أُوتُوا الْكِتَابَ إِلَّا مِنْ بَعْدِ مَا جَاءَتْهُمُ الْبَيِّنَةُ | Wa ma tafarraqal ladhina utul kitaba illa min ba'di ma ja'at humul bayyinah | And those who were given the Scripture did not become divided until after there had come to them clear evidence | Aur ahl-e-kitab jo mutafarriq (o mukhtalif) hue hain to daleel-e-waazeh aane ke baad (hue hain)
+وَمَا أُمِرُوا إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ حُنَفَاءَ وَيُقِيمُوا الصَّلَاةَ وَيُؤْتُوا الزَّكَاةَ ۚ وَذَٰلِكَ دِينُ الْقَيِّمَةِ | Wa ma umiru illa liya'budul laha mukhlisina lahud dina hunafa'a wa yuqimus salata wa yu'tuz zakata wa dhalika dinul qayyimah | And they were not commanded except to worship Allah, being sincere to Him in religion, inclining to truth, and to establish prayer and give zakah. And that is the correct religion | Aur un ko hukm to yahi hua tha ke ikhlas-e-amal ke saath Khuda ki ibadat karein (aur) yaksu ho kar aur namaz padhein aur zakat dein aur yahi sachcha deen hai
+إِنَّ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ وَالْمُشْرِكِينَ فِي نَارِ جَهَنَّمَ خَالِدِينَ فِيهَا ۚ أُولَٰئِكَ هُمْ شَرُّ الْبَرِيَّةِ | Innal ladhina kafaru min ahlil kitabi wal mushrikina fi nari jahannama khalidina fiha ula'ika hum sharrul bariyyah | Indeed, those who disbelieved among the People of the Scripture and the polytheists will be in the fire of Hell, abiding eternally therein. Those are the worst of creatures | Jo log kafir hain (yaani) ahl-e-kitab aur mushrik woh dozakh ki aag mein padenge (aur) hamesha us mein rahenge. Yeh log sab makhlooq se badtar hain
+إِنَّ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ أُولَٰئِكَ هُمْ خَيْرُ الْبَرِيَّةِ | Innal ladhina amanu wa 'amilus salihati ula'ika hum khayrul bariyyah | Indeed, those who believed and did righteous deeds, those are the best of creatures | (Aur) jo log imaan laye aur nek amal karte rahe woh tamam khalqat se behtar hain
+جَزَاؤُهُمْ عِنْدَ رَبِّهِمْ جَنَّاتُ عَدْنٍ تَجْرِي مِنْ تَحْتِهَا الْأَنْهَارُ خَالِدِينَ فِيهَا أَبَدًا ۖ رَضِيَ اللَّهُ عَنْهُمْ وَرَضُوا عَنْهُ ۚ ذَٰلِكَ لِمَنْ خَشِيَ رَبَّهُ | Jazauhum 'inda rabbihim jannatu 'adnin tajri min tahtihal anharu khalidina fiha abada, radiyal Lahu 'anhum wa radu 'anh, dhalika liman khashiya rabbah | Their reward with their Lord will be gardens of perpetual residence beneath which rivers flow, wherein they will abide forever. Allah is pleased with them and they are pleased with Him. That is for whoever has feared his Lord | Un ka sila un ke Parwardigar ke haan hamesha rehne ke baagh hain jin ke neeche nehrein beh rahi hain, abad-ul-abad un mein rahenge. Khuda un se khush aur woh us se khush. Yeh (sila) us ke liye hai jo apne Parwardigar se darta raha` },
+  { n: "92", t: "Al-Layl", ar: "اللَّيْل", ph: `
+وَاللَّيْلِ إِذَا يَغْشَىٰ | Wal layli idha yaghsha | By the night when it covers | Raat ki qasam jab (din ko) chhupa le
+وَالنَّهَارِ إِذَا تَجَلَّىٰ | Wan nahari idha tajalla | And by the day when it appears | Aur din ki qasam jab chamak uthe
+وَمَا خَلَقَ الذَّكَرَ وَالْأُنْثَىٰ | Wa ma khalaqaz zakara wal untha | And by He who created the male and female | Aur us (zaat) ki qasam jis ne nar aur maada paida kiye
+إِنَّ سَعْيَكُمْ لَشَتَّىٰ | Inna sa'yakum lashatta | Indeed, your efforts are diverse | Ke tum logon ki koshish tarah tarah ki hai
+فَأَمَّا مَنْ أَعْطَىٰ وَاتَّقَىٰ | Fa amma man a'ta wattaqa | As for he who gives and fears Allah | To jis ne (khuda ke raste mein maal) diya aur parhezgari ki
+وَصَدَّقَ بِالْحُسْنَىٰ | Wa saddaqa bil husna | And believes in the best reward | Aur nek baat ko sach jaana
+فَسَنُيَسِّرُهُ لِلْيُسْرَىٰ | Fa sanuyassiruhu lil yusra | We will ease him toward ease | Us ko hum aasaan tareeqe ki tawfeeq denge
+وَأَمَّا مَنْ بَخِلَ وَاسْتَغْنَىٰ | Wa amma man bakhila wastaghna | But as for he who withholds and considers himself free of need | Aur jis ne bukhl kiya aur beparwa bana raha
+وَكَذَّبَ بِالْحُسْنَىٰ | Wa kadhdhaba bil husna | And denies the best reward | Aur nek baat ko jhoot samjha
+فَسَنُيَسِّرُهُ لِلْعُسْرَىٰ | Fa sanuyassiruhu lil 'usra | We will ease him toward difficulty | Use sakhti mein pahunchayenge
+وَمَا يُغْنِي عَنْهُ مَالُهُ إِذَا تَرَدَّىٰ | Wa ma yughni 'anhu maluhu idha taradda | And his wealth will not avail him when he falls | Aur jab woh (dozakh ke gadhe mein) girega to us ka maal us ke kuch kaam na aayega
+إِنَّ عَلَيْنَا لَلْهُدَىٰ | Inna 'alayna lalhuda | Indeed, upon Us is guidance | Hamein to raah dikha dena hai
+وَإِنَّ لَنَا لَلْآخِرَةَ وَالْأُولَىٰ | Wa inna lanal akhirata wal ula | And indeed, to Us belong the Hereafter and the first life | Aur aakhirat aur duniya hamari hi cheezein hain
+فَأَنْذَرْتُكُمْ نَارًا تَلَظَّىٰ | Fa andhartukum naran talazza | So I have warned you of a blazing Fire | Maine tum ko bharakti aag se khabardar kar diya
+لَا يَصْلَاهَا إِلَّا الْأَشْقَى | La yaslaha illal ashqa | None will burn therein except the most wretched | Is mein wohi dakhil hoga jo bada bad-bakht hai
+الَّذِي كَذَّبَ وَتَوَلَّىٰ | Alladhi kadhdhaba wa tawalla | Who denied and turned away | Jis ne jhutlaya aur munh phera
+وَسَيُجَنَّبُهَا الْأَتْقَى | Wa sayujannabuhal atqa | But the righteous one will be kept away from it | Aur jo bada parhezgar hai woh (us se) bacha liya jayega
+الَّذِي يُؤْتِي مَالَهُ يَتَزَكَّىٰ | Alladhi yu'ti malahu yatazakka | Who gives his wealth to purify himself | Jo maal deta hai taake paak ho
+وَمَا لِأَحَدٍ عِنْدَهُ مِنْ نِعْمَةٍ تُجْزَىٰ | Wa ma li ahadin 'indahu min ni'matin tujza | And not for anyone with him is there any favor to be repaid | Aur (is liye) nahin (deta ke) us par kisi ka ehsaan (hai) jis ka woh badla utarta hai
+إِلَّا ابْتِغَاءَ وَجْهِ رَبِّهِ الْأَعْلَىٰ | Illabtigha'a wajhi rabbihil a'la | But only seeking the face of his Lord, the Most High | Balke apne khudawand-e-a'la ki razamandi hasil karne ke liye deta hai
+وَلَسَوْفَ يَرْضَىٰ | Wa lasawfa yarda | And he is going to be satisfied | Aur woh anqareeb khush ho jayega` },
+  { n: "91", t: "Ash-Shams", ar: "الشَّمْس", ph: `
+وَالشَّمْسِ وَضُحَاهَا | Wash shamsi wa duhaha | By the sun and its brightness | Sooraj ki qasam aur us ki raushni ki
+وَالْقَمَرِ إِذَا تَلَاهَا | Wal qamari idha talaha | And by the moon when it follows it | Aur chand ki jab us ke peechhe nikle
+وَالنَّهَارِ إِذَا جَلَّاهَا | Wan nahari idha jallaha | And by the day when it displays it | Aur din ki jab use chamka de
+وَاللَّيْلِ إِذَا يَغْشَاهَا | Wal layli idha yaghshaha | And by the night when it covers it | Aur raat ki jab use chhupa le
+وَالسَّمَاءِ وَمَا بَنَاهَا | Was sama'i wa ma banaha | And by the sky and He who constructed it | Aur aasman ki aur us zaat ki jis ne use banaya
+وَالْأَرْضِ وَمَا طَحَاهَا | Wal ardi wa ma tahaha | And by the earth and He who spread it | Aur zameen ki aur us ki jis ne use phailaya
+وَنَفْسٍ وَمَا سَوَّاهَا | Wa nafsin wa ma sawwaha | And by the soul and He who proportioned it | Aur insaan ki aur us ki jis ne us (ke aaza) ko barabar kiya
+فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَاهَا | Fa alhamaha fujuraha wa taqwaha | And inspired it with discernment of its wickedness and its righteousness | Phir us ko badkari (se bachne) aur parhezgari karne ki samajh di
+قَدْ أَفْلَحَ مَنْ زَكَّاهَا | Qad aflaha man zakkaha | He has succeeded who purifies it | Ke jis ne (apne) nafs (yaani rooh) ko paak rakha woh murad ko pahuncha
+وَقَدْ خَابَ مَنْ دَسَّاهَا | Wa qad khaba man dassaha | And he has failed who corrupts it | Aur jis ne use khaak mein milaya woh khasare mein raha
+كَذَّبَتْ ثَمُودُ بِطَغْوَاهَا | Kadhdhabat Thamudu bi taghwaha | Thamud denied their prophet because of their transgression | (Qaum) Thamood ne apni sarkashi ke sabab (paighambar ko) jhutlaya
+إِذِ انْبَعَثَ أَشْقَاهَا | Idhin ba'atha ashqaha | When the most wretched of them was sent forth | Jab un mein se ek nihayat bad-bakht utha
+فَقَالَ لَهُمْ رَسُولُ اللَّهِ نَاقَةَ اللَّهِ وَسُقْيَاهَا | Fa qala lahum rasulullahi naqatallahi wa suqyaha | And the messenger of Allah said to them, "Leave the she-camel of Allah and her drink" | To khuda ke paighambar (Saleh) ne un se kaha ke khuda ki untni aur us ke paani peene ki baari se uzr karo
+فَكَذَّبُوهُ فَعَقَرُوهَا فَدَمْدَمَ عَلَيْهِمْ رَبُّهُمْ بِذَنْبِهِمْ فَسَوَّاهَا | Fa kadhdhabuhu fa 'aqaruha fa damdama 'alayhim rabbuhum bi dhanbihim fa sawwaha | But they denied him and hamstrung her, so their Lord brought down upon them destruction for their sin and levelled them all | Magar unhon ne paighambar ko jhutlaya aur untni ki koonchein kaat din to khuda ne un ke gunah ke sabab un par azaab nazil kiya aur sab ko (halak kar ke) barabar kar diya
+وَلَا يَخَافُ عُقْبَاهَا | Wa la yakhafu 'uqbaha | And He does not fear its consequence | Aur us ko un ke badla lene ka kuch bhi dar nahin` },
+  { n: "90", t: "Al-Balad", ar: "البَلَد", ph: `
+لَا أُقْسِمُ بِهَٰذَا الْبَلَدِ | La uqsimu bi hadhal balad | I swear by this city, Makkah | Hamein is shehar (Makkah) ki qasam
+وَأَنْتَ حِلٌّ بِهَٰذَا الْبَلَدِ | Wa anta hillun bi hadhal balad | And you, O Muhammad, are free of restriction in this city | Aur tum isi shehar mein to rehte ho
+وَوَالِدٍ وَمَا وَلَدَ | Wa walidin wa ma walad | And by the father and that which he fathered | Aur baap (yaani Adam) aur us ki aulad ki qasam
+لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي كَبَدٍ | Laqad khalaqnal insana fi kabad | We have certainly created man into hardship | Ke hum ne insaan ko takleef (ki haalat) mein (rehne wala) banaya hai
+أَيَحْسَبُ أَنْ لَنْ يَقْدِرَ عَلَيْهِ أَحَدٌ | A yahsabu an lan yaqdira 'alayhi ahad | Does he think that no one will have power over him | Kya woh khayal rakhta hai ke us par koi qaboo na payega
+يَقُولُ أَهْلَكْتُ مَالًا لُبَدًا | Yaqulu ahlaktu malan lubada | He says, "I have spent wealth in abundance" | Kehta hai ke main ne bahut sa maal barbaad kiya
+أَيَحْسَبُ أَنْ لَمْ يَرَهُ أَحَدٌ | A yahsabu an lam yarahu ahad | Does he think that no one has seen him | Kya use ye gumaan hai ke us ko kisi ne dekha nahin
+أَلَمْ نَجْعَلْ لَهُ عَيْنَيْنِ | A lam naj'al lahu 'aynayn | Have We not made for him two eyes | Bhala hum ne us ko do aankhein nahin dein?
+وَلِسَانًا وَشَفَتَيْنِ | Wa lisanan wa shafatayn | And a tongue and two lips | Aur zabaan aur do honth (nahin diye)
+وَهَدَيْنَاهُ النَّجْدَيْنِ | Wa hadaynahun najdayn | And shown him the two ways | (Ye cheezein bhi dein) aur us ko (khair o shar ke) donon raste bhi dikha diye
+فَلَا اقْتَحَمَ الْعَقَبَةَ | Fa laqtahamal 'aqabah | But he has not broken through the steep path | Magar woh ghaati par se ho kar na guzra
+وَمَا أَدْرَاكَ مَا الْعَقَبَةُ | Wa ma adraka mal 'aqabah | And what can make you know what the steep path is | Aur tum kya samjhe ke ghaati kya hai?
+فَكُّ رَقَبَةٍ | Fakku raqabah | It is the freeing of a slave | Kisi (ki) gardan ka chhudana
+أَوْ إِطْعَامٌ فِي يَوْمٍ ذِي مَسْغَبَةٍ | Aw it'amun fi yawmin dhi masghabah | Or feeding on a day of severe hunger | Ya bhook ke din khana khilana
+يَتِيمًا ذَا مَقْرَبَةٍ | Yatiman dha maqrabah | An orphan of near relationship | Yateem rishtedaar ko
+أَوْ مِسْكِينًا ذَا مَتْرَبَةٍ | Aw miskinan dha matrabah | Or a needy person in misery | Ya faqeer khaaksaar ko
+ثُمَّ كَانَ مِنَ الَّذِينَ آمَنُوا وَتَوَاصَوْا بِالصَّبْرِ وَتَوَاصَوْا بِالْمَرْحَمَةِ | Thumma kana minal ladhina amanu wa tawasaw bis sabri wa tawasaw bil marhamah | And then being among those who believed and advised one another to patience and advised one another to compassion | Phir un logon mein bhi (dakhil) ho jo imaan laye aur sabr ki naseehat aur (logon par) shafqat karne ki wasiyat karte rahe
+أُولَٰئِكَ أَصْحَابُ الْمَيْمَنَةِ | Ula'ika as'habul maymanah | Those are the companions of the right | Yehi log saahib-e-saadat hain
+وَالَّذِينَ كَفَرُوا بِآيَاتِنَا هُمْ أَصْحَابُ الْمَشْأَمَةِ | Wal ladhina kafaru bi ayatina hum as'habul mash'amah | But those who disbelieved in Our verses, they are the companions of the left | Aur jinhon ne hamari aayaton ko na mana woh bad-bakht hain
+عَلَيْهِمْ نَارٌ مُؤْصَدَةٌ | 'Alayhim narun mu'sadah | Over them will be fire closed in | Ye log aag mein band kar diye jayenge` },
+  { n: "86", t: "At-Tariq", ar: "الطَّارِق", ph: `
+وَالسَّمَاءِ وَالطَّارِقِ | Was sama'i wat tariq | By the sky and the night comer | Aasman aur raat ke waqt aane wale ki qasam
+وَمَا أَدْرَاكَ مَا الطَّارِقُ | Wa ma adraka mat tariq | And what will make you know what the night comer is | Aur tum ko kya maloom ke raat ke waqt aane wala kya hai
+النَّجْمُ الثَّاقِبُ | An najmuth thaqib | It is the piercing star | Woh taara hai chamakne wala
+إِنْ كُلُّ نَفْسٍ لَمَّا عَلَيْهَا حَافِظٌ | In kullu nafsin lamma 'alayha hafiz | There is no soul but that it has over it a protector | Ke koi mutanaffis nahin jis par nigehbaan muqarrar nahin
+فَلْيَنْظُرِ الْإِنْسَانُ مِمَّ خُلِقَ | Falyanzuril insanu mimma khuliq | So let man observe from what he was created | To insaan ko dekhna chahiye ke woh kaahe se paida hua hai
+خُلِقَ مِنْ مَاءٍ دَافِقٍ | Khuliqa min ma'in dafiq | He was created from a fluid, ejected | Woh uchhalte hue paani se paida hua hai
+يَخْرُجُ مِنْ بَيْنِ الصُّلْبِ وَالتَّرَائِبِ | Yakhruju min baynis sulbi wat tara'ib | Emerging from between the backbone and the ribs | Jo peeth aur seene ke beech mein se nikalta hai
+إِنَّهُ عَلَىٰ رَجْعِهِ لَقَادِرٌ | Innahu 'ala raj'ihi laqadir | Indeed, Allah is able to return him to life | Beshak khuda us ke e'aade (yaani phir paida karne) par qaadir hai
+يَوْمَ تُبْلَى السَّرَائِرُ | Yawma tublas sara'ir | On the Day when secrets will be put to trial | Jis din dilon ke bhed jaanche jayenge
+فَمَا لَهُ مِنْ قُوَّةٍ وَلَا نَاصِرٍ | Fa ma lahu min quwwatin wa la nasir | Then he will have no power or any helper | To insaan ki kuch pesh na chal sakegi aur na koi us ka madadgaar hoga
+وَالسَّمَاءِ ذَاتِ الرَّجْعِ | Was sama'i dhatir raj' | By the sky which returns rain | Aasman ki qasam jo meenh barsata hai
+وَالْأَرْضِ ذَاتِ الصَّدْعِ | Wal ardi dhatis sad' | And by the earth which splits open | Aur zameen ki qasam jo phat jaati hai
+إِنَّهُ لَقَوْلٌ فَصْلٌ | Innahu laqawlun fasl | Indeed, the Qur'an is a decisive statement | Ke ye kalaam (haq ko baatil se) juda karne wala hai
+وَمَا هُوَ بِالْهَزْلِ | Wa ma huwa bil hazl | And it is not amusement | Aur behooda baat nahin hai
+إِنَّهُمْ يَكِيدُونَ كَيْدًا | Innahum yakiduna kayda | Indeed, they are plotting a plot | Ye log to apni tadbeeron mein lag rahe hain
+وَأَكِيدُ كَيْدًا | Wa akidu kayda | But I am planning a plan | Aur hum apni tadbeer kar rahe hain
+فَمَهِّلِ الْكَافِرِينَ أَمْهِلْهُمْ رُوَيْدًا | Fa mahhilil kafirina amhilhum ruwayda | So allow time for the disbelievers; leave them awhile | To tum kaafiron ko mohlat do bas chand roz hi mohlat do` },
+  { n: "87", t: "Al-A'la", ar: "الأَعْلَى", ph: `
+سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى | Sabbihisma rabbikal a'la | Exalt the name of your Lord, the Most High | (Ae Paighambar) apne Parwardigar jaleelush shaan ke naam ki tasbeeh karo
+الَّذِي خَلَقَ فَسَوَّىٰ | Alladhi khalaqa fa sawwa | Who created and proportioned | Jis ne (insaan ko) banaya phir (us ke aaza ko) durust kiya
+وَالَّذِي قَدَّرَ فَهَدَىٰ | Wal ladhi qaddara fa hada | And who destined and then guided | Aur jis ne (us ka) andaaza thehraya (phir us ko) rasta bataya
+وَالَّذِي أَخْرَجَ الْمَرْعَىٰ | Wal ladhi akhrajal mar'a | And who brings out the pasture | Aur jis ne chaara ugaya
+فَجَعَلَهُ غُثَاءً أَحْوَىٰ | Fa ja'alahu ghutha'an ahwa | And then makes it black stubble | Phir us ko siyah rang ka koda kar diya
+سَنُقْرِئُكَ فَلَا تَنْسَىٰ | Sanuqri'uka fa la tansa | We will make you recite, O Muhammad, and you will not forget | Hum tumhein parha denge ke tum faramosh na karoge
+إِلَّا مَا شَاءَ اللَّهُ ۚ إِنَّهُ يَعْلَمُ الْجَهْرَ وَمَا يَخْفَىٰ | Illa ma sha'Allah, innahu ya'lamul jahra wa ma yakhfa | Except what Allah should will. Indeed, He knows what is declared and what is hidden | Magar jo khuda chahe. Woh khuli baat ko bhi jaanta hai aur chhupi ko bhi
+وَنُيَسِّرُكَ لِلْيُسْرَىٰ | Wa nuyassiruka lil yusra | And We will ease you toward ease | Hum tum ko aasaan tareeqe ki tawfeeq denge
+فَذَكِّرْ إِنْ نَفَعَتِ الذِّكْرَىٰ | Fa dhakkir in nafa'atidh dhikra | So remind, if the reminder should benefit | To naseehat karte raho, agar naseehat faida de
+سَيَذَّكَّرُ مَنْ يَخْشَىٰ | Sayadhdhakkaru man yakhsha | He who fears Allah will be reminded | Jo khauf rakhta hai woh to naseehat pakdega
+وَيَتَجَنَّبُهَا الْأَشْقَى | Wa yatajannabuhal ashqa | But the wretched one will avoid it | Aur (be-khauf) bad-bakht pehlu tehi karega
+الَّذِي يَصْلَى النَّارَ الْكُبْرَىٰ | Alladhi yaslan naral kubra | He who will burn in the greatest Fire | Jo (qayamat ko) badi (tez) aag mein dakhil hoga
+ثُمَّ لَا يَمُوتُ فِيهَا وَلَا يَحْيَىٰ | Thumma la yamutu fiha wa la yahya | Neither dying therein nor living | Phir wahan na marega aur na jiyega
+قَدْ أَفْلَحَ مَنْ تَزَكَّىٰ | Qad aflaha man tazakka | He has certainly succeeded who purifies himself | Beshak woh murad ko pahunch gaya jo paak hua
+وَذَكَرَ اسْمَ رَبِّهِ فَصَلَّىٰ | Wa dhakarasma rabbihi fa salla | And mentions the name of his Lord and prays | Aur apne Parwardigar ke naam ka zikr karta raha aur namaz padhta raha
+بَلْ تُؤْثِرُونَ الْحَيَاةَ الدُّنْيَا | Bal tu'thirunal hayatad dunya | But you prefer the life of the world | Magar tum log to duniya ki zindagi ko ikhtiyaar karte ho
+وَالْآخِرَةُ خَيْرٌ وَأَبْقَىٰ | Wal akhiratu khayrun wa abqa | While the Hereafter is better and more enduring | Halaanke aakhirat bahut behtar aur paaindah tar hai
+إِنَّ هَٰذَا لَفِي الصُّحُفِ الْأُولَىٰ | Inna hadha lafis suhufil ula | Indeed, this is in the former scriptures | Ye baat pehle sahifon mein (marqoom) hai
+صُحُفِ إِبْرَاهِيمَ وَمُوسَىٰ | Suhufi Ibrahima wa Musa | The scriptures of Abraham and Moses | (Yaani) Ibrahim aur Musa ke sahifon mein` },
+  { n: "88", t: "Al-Ghashiyah", ar: "الغَاشِيَة", ph: `
+هَلْ أَتَاكَ حَدِيثُ الْغَاشِيَةِ | Hal ataka hadithul ghashiyah | Has there reached you the report of the Overwhelming Event? | Kya tumhein dhaanp lene wali (qiyamat) ki khabar pahunchi hai
+وُجُوهٌ يَوْمَئِذٍ خَاشِعَةٌ | Wujuhuy yawma'izin khashi'ah | Faces, that Day, will be humbled, | Us din bahut se chehre zaleel honge
+عَامِلَةٌ نَاصِبَةٌ | 'Amilatun nasibah | Working hard and exhausted. | Sakht mehnat karne wale, thake maande
+تَصْلَىٰ نَارًا حَامِيَةً | Tasla naran hamiyah | They will enter a blazing Fire, | Dahakti aag mein daakhil honge
+تُسْقَىٰ مِنْ عَيْنٍ آنِيَةٍ | Tusqa min 'aynin aniyah | Made to drink from a boiling spring. | Ek khaulte hue chashme ka paani unhein pilaya jayega
+لَيْسَ لَهُمْ طَعَامٌ إِلَّا مِنْ ضَرِيعٍ | Laysa lahum ta'amun illa min dari' | They will have no food except from a bitter thorny plant, | Aur khaardaar jhaad ke siwa unke liye koi khaana nahin hoga
+لَا يُسْمِنُ وَلَا يُغْنِي مِنْ جُوعٍ | La yusminu wa la yughni min ju' | Which neither nourishes nor avails against hunger. | Jo na farbehi laaye aur na bhook mein kuchh kaam aaye
+وُجُوهٌ يَوْمَئِذٍ نَاعِمَةٌ | Wujuhuy yawma'izin na'imah | Other faces, that Day, will be joyful, | Aur bahut se chehre us din shaadmaan honge
+لِسَعْيِهَا رَاضِيَةٌ | Lisa'yiha radiyah | Satisfied with their effort, | Apne aamaal (ki jaza) se khush dil
+فِي جَنَّةٍ عَالِيَةٍ | Fi jannatin 'aliyah | In an elevated Garden, | Bahisht-e-barin mein
+لَا تَسْمَعُ فِيهَا لَاغِيَةً | La tasma'u fiha laghiyah | Wherein they will hear no idle talk. | Wahan kisi tarah ki bakwaas nahin sunenge
+فِيهَا عَيْنٌ جَارِيَةٌ | Fiha 'aynun jariyah | Within it is a flowing spring, | Usmein chashme beh rahe honge
+فِيهَا سُرُرٌ مَرْفُوعَةٌ | Fiha sururum marfu'ah | Within it are raised couches | Wahan takht honge unche bichhe hue
+وَأَكْوَابٌ مَوْضُوعَةٌ | Wa akwabum mawdu'ah | And cups set in place | Aur aabkhore (qarine se) rakhe hue
+وَنَمَارِقُ مَصْفُوفَةٌ | Wa namariqu masfufah | And cushions lined up | Aur gaao takiye qataar ki qataar lage hue
+وَزَرَابِيُّ مَبْثُوثَةٌ | Wa zarabiyyu mabthuthah | And carpets spread around. | Aur nafees masnadein bichhi hui
+أَفَلَا يَنْظُرُونَ إِلَى الْإِبِلِ كَيْفَ خُلِقَتْ | Afala yanzuruna ilal ibili kayfa khuliqat | Then do they not look at the camels, how they are created? | Ye log untoon ki taraf nahin dekhte ke kaise (ajeeb) paida kiye gaye hain
+وَإِلَى السَّمَاءِ كَيْفَ رُفِعَتْ | Wa ilas sama'i kayfa rufi'at | And at the sky, how it is raised? | Aur aasman ki taraf ke kaisa buland kiya gaya hai
+وَإِلَى الْجِبَالِ كَيْفَ نُصِبَتْ | Wa ilal jibali kayfa nusibat | And at the mountains, how they are erected? | Aur pahaadon ki taraf ke kis tarah khade kiye gaye hain
+وَإِلَى الْأَرْضِ كَيْفَ سُطِحَتْ | Wa ilal ardi kayfa sutihat | And at the earth, how it is spread out? | Aur zameen ki taraf ke kis tarah bichhayi gayi
+فَذَكِّرْ إِنَّمَا أَنْتَ مُذَكِّرٌ | Fa dhakkir innama anta mudhakkir | So remind, [O Muhammad]; you are only a reminder. | To tum nasihat karte raho ke tum nasihat karne wale hi ho
+لَسْتَ عَلَيْهِمْ بِمُصَيْطِرٍ | Lasta 'alayhim bimusaytir | You are not over them a controller. | Tum un par daroga nahin ho
+إِلَّا مَنْ تَوَلَّىٰ وَكَفَرَ | Illa man tawalla wa kafar | But whoever turns away and disbelieves, | Haan jisne munh phera aur na maana
+فَيُعَذِّبُهُ اللَّهُ الْعَذَابَ الْأَكْبَرَ | Fa yu'adhdhibuhullahul 'adhabal akbar | Then Allah will punish him with the greatest punishment. | To Khuda usko bada azaab dega
+إِنَّ إِلَيْنَا إِيَابَهُمْ | Inna ilayna iyabahum | Indeed, to Us is their return. | Beshak unko humare paas laut kar aana hai
+ثُمَّ إِنَّ عَلَيْنَا حِسَابَهُمْ | Thumma inna 'alayna hisabahum | Then indeed, upon Us is their account. | Phir hum hi ko unse hisaab lena hai` },
+  { n: "67", t: "Al-Mulk", ar: "المُلْك", ph: `
+تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ | Tabarakal ladhi biyadihil mulku wa huwa 'ala kulli shay'in qadir | Blessed is He in whose hand is dominion, and He is over all things competent - | Woh (Khuda) jiske haath mein baadshahi hai badi barkat wala hai aur woh har cheez par qaadir hai
+الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا ۚ وَهُوَ الْعَزِيزُ الْغَفُورُ | Alladhi khalaqal mawta wal hayata liyabluwakum ayyukum ahsanu 'amala wa huwal 'azizul ghafur | Who created death and life to test you [as to] which of you is best in deed - and He is the Exalted in Might, the Forgiving - | Usi ne maut aur zindagi ko paida kiya taake tumhari aazmaish kare ke tum mein kaun achhe amal karta hai aur woh zabardast (aur) bakhshne wala hai
+الَّذِي خَلَقَ سَبْعَ سَمَاوَاتٍ طِبَاقًا ۖ مَا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِنْ تَفَاوُتٍ ۖ فَارْجِعِ الْبَصَرَ هَلْ تَرَىٰ مِنْ فُطُورٍ | Alladhi khalaqa sab'a samawatin tibaqam ma tara fi khalqir Rahmani min tafawut farji'il basara hal tara min futur | Who created seven heavens in layers. You do not see in the creation of the Most Merciful any inconsistency. So return [your] vision [to the sky]; do you see any breaks? | Usne saat aasman upar tale banaye kya tu Rahman ki aafreenish mein kuchh nuqs dekhta hai zara aankh utha kar dekh bhala tujhko koi shigaaf nazar aata hai
+ثُمَّ ارْجِعِ الْبَصَرَ كَرَّتَيْنِ يَنْقَلِبْ إِلَيْكَ الْبَصَرُ خَاسِئًا وَهُوَ حَسِيرٌ | Thummarji'il basara karratayni yanqalib ilaykal basaru khasi'aw wa huwa hasir | Then return [your] vision twice again. [Your] vision will return to you humbled while it is fatigued. | Phir dobara (sebara) nazar kar to nazar (har baar) tere paas naakaam aur thak kar laut aayegi
+وَلَقَدْ زَيَّنَّا السَّمَاءَ الدُّنْيَا بِمَصَابِيحَ وَجَعَلْنَاهَا رُجُومًا لِلشَّيَاطِينِ ۖ وَأَعْتَدْنَا لَهُمْ عَذَابَ السَّعِيرِ | Wa laqad zayyannas samad dunya bimasabiha wa ja'alnaha rujumal lish shayatin wa a'tadna lahum 'adhabas sa'ir | And We have certainly beautified the nearest heaven with lamps and have made [from] them what is thrown at the devils and have prepared for them the punishment of the Blaze. | Aur humne qareeb ke aasman ko (taaron ke) chiraghon se zeenat di aur unko shaitan ke maarne ka aala banaya aur unke liye dahakti aag ka azaab tayyar kar rakha hai
+وَلِلَّذِينَ كَفَرُوا بِرَبِّهِمْ عَذَابُ جَهَنَّمَ ۖ وَبِئْسَ الْمَصِيرُ | Wa lilladhina kafaru birabbihim 'adhabu jahannam wa bi'sal masir | And for those who disbelieved in their Lord is the punishment of Hell, and wretched is the destination. | Aur jin logon ne apne parwardigar se inkaar kiya unke liye jahannam ka azaab hai aur woh bura thikana hai
+إِذَا أُلْقُوا فِيهَا سَمِعُوا لَهَا شَهِيقًا وَهِيَ تَفُورُ | Idha ulqu fiha sami'u laha shahiqaw wa hiya tafur | When they are thrown into it, they hear from it a [dreadful] inhaling while it boils up, | Jab woh usmein daale jayenge to uska chikhna chillana sunenge aur woh josh maar rahi hogi
+تَكَادُ تَمَيَّزُ مِنَ الْغَيْظِ ۖ كُلَّمَا أُلْقِيَ فِيهَا فَوْجٌ سَأَلَهُمْ خَزَنَتُهَا أَلَمْ يَأْتِكُمْ نَذِيرٌ | Takadu tamayyazu minal ghayz kullama ulqiya fiha fawjun sa'alahum khazanatuha alam ya'tikum nadhir | Almost bursting with rage. Every time a company is thrown into it, its keepers ask them, "Did there not come to you a warner?" | Goya maare josh ke phat padegi jab usmein unki koi jamaat daali jayegi to dozakh ke daroga unse poochhenge ke tumhare paas koi hidayat karne wala nahin aaya tha
+قَالُوا بَلَىٰ قَدْ جَاءَنَا نَذِيرٌ فَكَذَّبْنَا وَقُلْنَا مَا نَزَّلَ اللَّهُ مِنْ شَيْءٍ إِنْ أَنْتُمْ إِلَّا فِي ضَلَالٍ كَبِيرٍ | Qalu bala qad ja'ana nadhirun fakadhdhabna wa qulna ma nazzalallahu min shay' in antum illa fi dalalin kabir | They will say, "Yes, a warner had come to us, but we denied and said, 'Allah has not sent down anything. You are not but in great error.'" | Woh kahenge kyun nahin zaroor hidayat karne wala aaya tha lekin humne usko jhutla diya aur kaha ke Khuda ne to koi cheez nazil hi nahin ki tum to badi ghalti mein (pade hue) ho
+وَقَالُوا لَوْ كُنَّا نَسْمَعُ أَوْ نَعْقِلُ مَا كُنَّا فِي أَصْحَابِ السَّعِيرِ | Wa qalu law kunna nasma'u aw na'qilu ma kunna fi ashabis sa'ir | And they will say, "If only we had been listening or reasoning, we would not be among the companions of the Blaze." | Aur kahenge agar hum sunte ya samajhte hote to dozakhiyon mein na hote
+فَاعْتَرَفُوا بِذَنْبِهِمْ فَسُحْقًا لِأَصْحَابِ السَّعِيرِ | Fa'tarafu bidhanbihim fasuhqal li ashabis sa'ir | And they will admit their sin, so away with the companions of the Blaze. | Pas woh apne gunah ka iqraar kar lenge so dozakhiyon ke liye (rehmat-e-Khuda se) door hi hai
+إِنَّ الَّذِينَ يَخْشَوْنَ رَبَّهُمْ بِالْغَيْبِ لَهُمْ مَغْفِرَةٌ وَأَجْرٌ كَبِيرٌ | Innal ladhina yakhshawna rabbahum bilghaybi lahum maghfiratuw wa ajrun kabir | Indeed, those who fear their Lord unseen will have forgiveness and great reward. | (Aur) jo log bin dekhe apne parwardigar se darte hain unke liye bakhshish aur ajr-e-azeem hai
+وَأَسِرُّوا قَوْلَكُمْ أَوِ اجْهَرُوا بِهِ ۖ إِنَّهُ عَلِيمٌ بِذَاتِ الصُّدُورِ | Wa asirru qawlakum awijharu bih innahu 'alimum bidhatis sudur | And conceal your speech or publicize it; indeed, He is Knowing of that within the breasts. | Aur tum (log) baat poshida kaho ya zaahir woh dil ke bhedon tak se waaqif hai
+أَلَا يَعْلَمُ مَنْ خَلَقَ وَهُوَ اللَّطِيفُ الْخَبِيرُ | Ala ya'lamu man khalaq wa huwal latiful khabir | Does He who created not know, while He is the Subtle, the Acquainted? | Bhala jisne paida kiya woh be-khabar hai woh to poshida baaton ka jaanne wala aur (har cheez se) aagah hai
+هُوَ الَّذِي جَعَلَ لَكُمُ الْأَرْضَ ذَلُولًا فَامْشُوا فِي مَنَاكِبِهَا وَكُلُوا مِنْ رِزْقِهِ ۖ وَإِلَيْهِ النُّشُورُ | Huwal ladhi ja'ala lakumul arda dhalulan famshu fi manakibiha wa kulu min rizqih wa ilayhin nushur | It is He who made the earth tame for you - so walk among its slopes and eat of His provision - and to Him is the resurrection. | Wohi to hai jisne tumhare liye zameen ko narm kiya to uski raahon mein chalo phiro aur Khuda ka (diya hua) rizq khao aur tumko usi ke paas (qabron se) nikal kar jana hai
+أَأَمِنْتُمْ مَنْ فِي السَّمَاءِ أَنْ يَخْسِفَ بِكُمُ الْأَرْضَ فَإِذَا هِيَ تَمُورُ | A'amintum man fis sama'i ay yakhsifa bikumul arda fa idha hiya tamur | Do you feel secure that He who [holds authority] in the heaven would not cause the earth to swallow you and suddenly it would sway? | Kya tum us se jo aasman mein hai be-khauf ho ke tumko zameen mein dhansa de aur woh us waqt harkat karne lage
+أَمْ أَمِنْتُمْ مَنْ فِي السَّمَاءِ أَنْ يُرْسِلَ عَلَيْكُمْ حَاصِبًا ۖ فَسَتَعْلَمُونَ كَيْفَ نَذِيرِ | Am amintum man fis sama'i ay yursila 'alaykum hasiba fasata'lamuna kayfa nadhir | Or do you feel secure that He who [holds authority] in the heaven would not send against you a storm of stones? Then you would know how [severe] was My warning. | Kya tum us se jo aasman mein hai nidar ho ke tum par kankar bhari hawa chhod de so tum anqareeb jaan loge ke mera darana kaisa hai
+وَلَقَدْ كَذَّبَ الَّذِينَ مِنْ قَبْلِهِمْ فَكَيْفَ كَانَ نَكِيرِ | Wa laqad kadhdhabal ladhina min qablihim fakayfa kana nakir | And already had those before them denied, and how [terrible] was My reproach. | Aur jo log unse pehle the unhone bhi jhutlaya tha so (dekh lo ke) mera kaisa azaab hua
+أَوَلَمْ يَرَوْا إِلَى الطَّيْرِ فَوْقَهُمْ صَافَّاتٍ وَيَقْبِضْنَ ۚ مَا يُمْسِكُهُنَّ إِلَّا الرَّحْمَٰنُ ۚ إِنَّهُ بِكُلِّ شَيْءٍ بَصِيرٌ | Awalam yaraw ilat tayri fawqahum saffatin wa yaqbidn ma yumsikuhunna illar Rahman innahu bikulli shay'in basir | Do they not see the birds above them with wings outspread and [sometimes] folded in? None holds them up except the Most Merciful. Indeed He is, of all things, Seeing. | Kya unhone apne saron par udte hue janwaron ko nahin dekha jo paron ko phailaye rehte hain aur unko sikod bhi lete hain Khuda ke siwa unhein koi thaam nahin sakta beshak woh har cheez ko dekh raha hai
+أَمَّنْ هَٰذَا الَّذِي هُوَ جُنْدٌ لَكُمْ يَنْصُرُكُمْ مِنْ دُونِ الرَّحْمَٰنِ ۚ إِنِ الْكَافِرُونَ إِلَّا فِي غُرُورٍ | Amman hadhal ladhi huwa jundul lakum yansurukum min dunir Rahman inil kafiruna illa fi ghurur | Or who is it that could be an army for you to aid you other than the Most Merciful? The disbelievers are only in delusion. | Bhala aisa kaun hai jo tumhari fauj ho kar Khuda ke siwa tumhari madad kar sake kaafir to dhoke mein hain
+أَمَّنْ هَٰذَا الَّذِي يَرْزُقُكُمْ إِنْ أَمْسَكَ رِزْقَهُ ۚ بَلْ لَجُّوا فِي عُتُوٍّ وَنُفُورٍ | Amman hadhal ladhi yarzuqukum in amsaka rizqah bal lajju fi 'utuwwiw wa nufur | Or who is it that could provide for you if He withheld His provision? But they have persisted in insolence and aversion. | Bhala agar woh apna rizq band kar le to kaun hai jo tumko rizq de lekin ye sarkashi aur nafrat mein phanse hue hain
+أَفَمَنْ يَمْشِي مُكِبًّا عَلَىٰ وَجْهِهِ أَهْدَىٰ أَمَّنْ يَمْشِي سَوِيًّا عَلَىٰ صِرَاطٍ مُسْتَقِيمٍ | Afaman yamshi mukibban 'ala wajhihi ahda amman yamshi sawiyyan 'ala siratim mustaqim | Then is one who walks fallen on his face better guided or one who walks erect on a straight path? | Bhala jo shakhs chalta hua munh ke bal gir padta hai woh seedhe raste par hai ya woh jo seedhe raste par barabar chal raha ho
+قُلْ هُوَ الَّذِي أَنْشَأَكُمْ وَجَعَلَ لَكُمُ السَّمْعَ وَالْأَبْصَارَ وَالْأَفْئِدَةَ ۖ قَلِيلًا مَا تَشْكُرُونَ | Qul huwal ladhi ansha'akum wa ja'ala lakumus sam'a wal absara wal af'idah qalilam ma tashkurun | Say, "It is He who has produced you and made for you hearing and vision and hearts; little are you grateful." | Kaho woh Khuda hi to hai jisne tumko paida kiya aur tumhare kaan aur aankhein aur dil banaye (magar) tum kam ehsaan mante ho
+قُلْ هُوَ الَّذِي ذَرَأَكُمْ فِي الْأَرْضِ وَإِلَيْهِ تُحْشَرُونَ | Qul huwal ladhi dhara'akum fil ardi wa ilayhi tuhsharun | Say, "It is He who multiplied you throughout the earth, and to Him you will be gathered." | Keh do ke wohi hai jisne tumko zameen mein phailaya aur usi ke roobaru tum jama kiye jaoge
+وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ إِنْ كُنْتُمْ صَادِقِينَ | Wa yaquluna mata hadhal wa'du in kuntum sadiqin | And they say, "When is this promise, if you should be truthful?" | Aur kaafir kehte hain ke agar tum sachche ho to ye waeed kab (poora) hoga
+قُلْ إِنَّمَا الْعِلْمُ عِنْدَ اللَّهِ وَإِنَّمَا أَنَا نَذِيرٌ مُبِينٌ | Qul innamal 'ilmu 'indallahi wa innama ana nadhirum mubin | Say, "The knowledge [of its time] is only with Allah, and I am only a clear warner." | Keh do uska ilm Khuda hi ko hai aur main to khol khol kar dar sunane wala hoon
+فَلَمَّا رَأَوْهُ زُلْفَةً سِيئَتْ وُجُوهُ الَّذِينَ كَفَرُوا وَقِيلَ هَٰذَا الَّذِي كُنْتُمْ بِهِ تَدَّعُونَ | Falamma ra'awhu zulfatan si'at wujuhul ladhina kafaru wa qila hadhal ladhi kuntum bihi tadda'un | But when they see it approaching, the faces of those who disbelieved will be distressed, and it will be said, "This is that for which you used to call." | So jab woh dekh lenge ke woh (wada) qareeb aa gaya to kaafiron ke munh bure ho jayenge aur (unse) kaha jayega ke ye wohi hai jiske tum khwastgaar the
+قُلْ أَرَأَيْتُمْ إِنْ أَهْلَكَنِيَ اللَّهُ وَمَنْ مَعِيَ أَوْ رَحِمَنَا فَمَنْ يُجِيرُ الْكَافِرِينَ مِنْ عَذَابٍ أَلِيمٍ | Qul ara'aytum in ahlakaniyallahu wa mam ma'iya aw rahimana faman yujirul kafirina min 'adhabin alim | Say, "Have you considered: whether Allah should destroy me and those with me or have mercy upon us, who will protect the disbelievers from a painful punishment?" | Kaho ke bhala dekho to agar Khuda mujhko aur mere saathiyon ko halaak kar de ya hum par meherbani kare to kaun hai kaafiron ko dukh dene wale azaab se panah de
+قُلْ هُوَ الرَّحْمَٰنُ آمَنَّا بِهِ وَعَلَيْهِ تَوَكَّلْنَا ۖ فَسَتَعْلَمُونَ مَنْ هُوَ فِي ضَلَالٍ مُبِينٍ | Qul huwar Rahmanu amanna bihi wa 'alayhi tawakkalna fasata'lamuna man huwa fi dalalim mubin | Say, "He is the Most Merciful; we have believed in Him, and upon Him we have relied. So you will [come to] know who it is that is in clear error." | Keh do ke woh jo (Khuda-e-)Rahman (hai) hum usi par imaan laye aur usi par bharosa rakhte hain tumko jald maloom ho jayega ke sareeh gumrahi mein kaun pad raha tha
+قُلْ أَرَأَيْتُمْ إِنْ أَصْبَحَ مَاؤُكُمْ غَوْرًا فَمَنْ يَأْتِيكُمْ بِمَاءٍ مَعِينٍ | Qul ara'aytum in asbaha ma'ukum ghawran faman ya'tikum bima'im ma'in | Say, "Have you considered: if your water was to become sunken [into the earth], then who could bring you flowing water?" | Kaho ke bhala dekho to agar tumhara paani (jo tum peete aur bartate ho) khushk ho jaye to (Khuda ke) siwa kaun hai jo tumhare liye sheerin paani ka chashma baha laye` },
 ];
 const sur = (id) => { const s = SURAHS.find((x) => x.id === id); return { n: s.n, t: s.t, ar: s.ar, ph: s.ph }; };
 const POOL = Object.fromEntries([
@@ -604,7 +849,8 @@ const POOL = Object.fromEntries([
   sur("kawthar"), sur("asr"), sur("nasr"), sur("kafirun"),
   ...NEW_SURAHS,
 ].map((x) => [x.n, x]));
-export const HIFZ = ["1", "112", "113", "114", "108", "103", "110", "109", "106", "111", "105", "107", "97", "102", "104", "95", "94", "99"].map((n) => POOL[n]);
+export const HIFZ = ["1", "112", "113", "114", "108", "103", "110", "109", "106", "111", "105", "107", "97", "102", "104", "95", "94", "99",
+  "93", "101", "100", "96", "98", "92", "91", "90", "86", "87", "88", "67"].map((n) => POOL[n]);
 
 // Today's Quran checklist. k = the tick it shares with a routine list, so it is counted once. days: "all" or weekday numbers (0 = Sunday ... 5 = Friday).
 export const QURAN_DAILY = [
@@ -663,3 +909,39 @@ export const TAWBAH_HOPE = [
 
 // Learn tab topic chips: Business first, then the rest in the order they first appear.
 export const hadithTopics = (H) => { const t = [...new Set(H.map((h) => h.topic))]; return ["Business", ...t.filter((x) => x !== "Business")].filter((x) => t.includes(x)); };
+
+// The Prophet's ﷺ sunnah in daily life: small practices with their source. when: the part of the day.
+export const SUNNAH = [
+  { when: "Eating", t: "Bismillah and the right hand", en: "Say Bismillah, eat with your right hand, and eat from what is in front of you.", ur: "Bismillah kahein, daayen haath se khaayen, aur apne saamne se khaayen.", s: "Bukhari 5376, Muslim 2022" },
+  { when: "Eating", t: "If you forget Bismillah", en: "Say: Bismillahi awwalahu wa akhirah (in the name of Allah, at its start and its end).", ur: "Bhool jayen to kahein: Bismillahi awwalahu wa akhirah.", s: "Abu Dawud 3767, Tirmidhi 1858" },
+  { when: "Eating", t: "Never criticise food", en: "The Prophet ﷺ never found fault with food: if he liked it he ate it, if not he left it.", ur: "Nabi ﷺ ne kabhi khaane mein aib nahin nikaala: pasand aaya to khaaya, warna chhod diya.", s: "Bukhari 3563, Muslim 2064" },
+  { when: "Eating", t: "Sit and drink in three breaths", en: "Drink sitting, with the right hand, in three breaths, breathing outside the cup.", ur: "Baith kar, daayen haath se, teen saans mein piyen, aur bartan ke bahar saans lein.", s: "Right hand: Muslim 2020 · sitting: Muslim 2024 · three breaths: Muslim 2028" },
+  { when: "Eating", t: "Do not waste food", en: "Pick up a fallen morsel, clean it and eat it, and wipe the plate clean: you do not know where the barakah is.", ur: "Gira hua luqma saaf karke kha lein aur plate saaf karein: pata nahin barkat kis hisse mein hai.", s: "Muslim 2033" },
+  { when: "Eating", t: "Eat together", en: "Eat together and mention Allah's name over your food: it will be blessed for you.", ur: "Mil kar khaayen aur Allah ka naam lein, khaane mein barkat hogi.", s: "Abu Dawud 3764 (hasan)" },
+  { when: "Sleeping", t: "Wudu and the right side", en: "Make wudu before sleep and lie on your right side.", ur: "Sone se pehle wuzu karein aur daayen karwat lein.", s: "Bukhari 247" },
+  { when: "Sleeping", t: "Never leave witr", en: "Witr is wajib in the Hanafi school: pray it after Isha. If you are sure to wake for tahajjud, you may pray it at the end of the night.", ur: "Hanafi mazhab mein witr wajib hai: Isha ke baad padhein. Tahajjud ke liye uthne ka yaqeen ho to raat ke aakhir mein bhi padh sakte hain.", s: "Muslim 755" },
+  { when: "Sleeping", t: "Sleep early after Isha", en: "The Prophet ﷺ disliked sleeping before Isha and talking after it.", ur: "Nabi ﷺ Isha se pehle sona aur Isha ke baad baatein karna napasand karte the.", s: "Bukhari 568" },
+  { when: "Masjid and prayer", t: "Miswak", en: "Use the miswak, especially before prayer and on waking.", ur: "Miswak karein, khaas kar namaz se pehle aur neend se uth kar.", s: "Bukhari 887, Muslim 255" },
+  { when: "Masjid and prayer", t: "Start with the right", en: "The Prophet ﷺ loved to start with the right in wudu, combing his hair and putting on shoes, and in all his affairs.", ur: "Nabi ﷺ wuzu, kanghi karne, joota pehnne aur har kaam mein daayen se shuru karna pasand karte the.", s: "Bukhari 168" },
+  { when: "Masjid and prayer", t: "Right foot into the masjid", en: "Anas said: it is from the sunnah to enter the masjid with the right foot and leave with the left.", ur: "Anas farmate hain: masjid mein daayan pair pehle rakhna aur nikalte waqt baayan pair pehle nikaalna sunnat hai.", s: "Hakim, al-Mustadrak (hasan) · Bukhari reports Ibn Umar did this" },
+  { when: "Masjid and prayer", t: "Two rakat on entering the masjid", en: "When you enter the masjid, pray two rakat before you sit.", ur: "Masjid mein daakhil hon to baithne se pehle do rakat padhein.", s: "Bukhari 444" },
+  { when: "Masjid and prayer", t: "12 sunnah rakat a day", en: "Whoever prays twelve sunnah rakat a day, Allah builds for him a house in Jannah.", ur: "Jo roz baarah rakat sunnat padhe, Allah us ke liye jannat mein ghar banata hai.", s: "Muslim 728, Tirmidhi 415" },
+  { when: "Masjid and prayer", t: "Duha prayer", en: "Two rakat of Duha in the morning count as charity for every joint of your body.", ur: "Chaasht ki do rakat jism ke har jod ki taraf se sadqa hain.", s: "Muslim 720" },
+  { when: "Masjid and prayer", t: "Walk to the masjid", en: "Every step to the masjid raises you a degree and wipes away a sin.", ur: "Masjid ki taraf har qadam par ek darja buland aur ek gunaah maaf hota hai.", s: "Muslim 666" },
+  { when: "Friday", t: "Ghusl, perfume, best clothes", en: "On Friday take a bath, use perfume, wear your best clothes and go early.", ur: "Jumme ko ghusl karein, khushbu lagayen, achhe kapde pehnein aur jaldi jayen.", s: "Bukhari 880, 883" },
+  { when: "Friday", t: "Much durood on Friday", en: "Send much durood on Friday: it is shown to the Prophet ﷺ.", ur: "Jumme ko zyada durood bhejein, woh Nabi ﷺ par pesh kiya jaata hai.", s: "Abu Dawud 1047 (sahih)" },
+  { when: "People", t: "Salam first", en: "Give salam to those you know and those you do not. The one who starts the salam is closest to Allah.", ur: "Har kisi ko salaam karein, jaane anjaane. Pehle salaam karne wala Allah ke zyada qareeb hai.", s: "Bukhari 12 · Abu Dawud 5197" },
+  { when: "People", t: "Smile", en: "Your smile in your brother's face is charity.", ur: "Apne bhai ke saamne muskurana bhi sadqa hai.", s: "Tirmidhi 1956" },
+  { when: "People", t: "Shake hands", en: "Two Muslims who meet and shake hands are forgiven before they part.", ur: "Do musalmaan mil kar haath milayen to judaa hone se pehle maaf kar diye jaate hain.", s: "Abu Dawud 5212, Tirmidhi 2727" },
+  { when: "People", t: "Good word or silence", en: "Whoever believes in Allah and the Last Day, let him speak good or stay silent.", ur: "Jo Allah aur aakhirat par imaan rakhta hai woh achhi baat kahe ya chup rahe.", s: "Bukhari 6018, Muslim 47" },
+  { when: "People", t: "Do not get angry", en: "A man asked for advice and the Prophet ﷺ said again and again: do not get angry. When angry and standing, sit down; if it does not go, lie down.", ur: "Ghussa na karo. Ghussa aaye to baith jao, phir bhi na jaye to let jao.", s: "Bukhari 6116 · Abu Dawud 4782" },
+  { when: "People", t: "Visit the sick", en: "Whoever visits a sick Muslim is in the gardens of Jannah until he returns.", ur: "Jo beemaar musalmaan ki iyaadat kare woh lautne tak jannat ke baagh mein rehta hai.", s: "Muslim 2568" },
+  { when: "People", t: "Give gifts", en: "Give gifts to one another and you will love one another.", ur: "Ek doosre ko tohfe do, aapas mein mohabbat badhegi.", s: "Al-Adab al-Mufrad 594 (hasan)" },
+  { when: "People", t: "Help at home", en: "At home the Prophet ﷺ served his family, and when the prayer came he went out to pray.", ur: "Nabi ﷺ ghar mein ghar walon ke kaam mein haath bataate, aur namaz ka waqt hota to namaz ke liye chale jaate.", s: "Bukhari 676" },
+  { when: "People", t: "Kind to the young, respect to the old", en: "He is not of us who does not show mercy to our young and respect to our elders.", ur: "Jo chhoton par reham aur badon ki izzat na kare woh hum mein se nahin.", s: "Tirmidhi 1919 (sahih)" },
+  { when: "Daily", t: "Remove harm from the road", en: "Removing something harmful from the road is a branch of faith.", ur: "Raaste se takleef deh cheez hatana imaan ka hissa hai.", s: "Muslim 35" },
+  { when: "Daily", t: "Shoes: right on first, left off first", en: "Put on the right shoe first, and take off the left first.", ur: "Joota pehle daayan pehnein aur utaarte waqt pehle baayan.", s: "Bukhari 5855" },
+  { when: "Daily", t: "Cover the mouth when yawning", en: "When you yawn, hold it back as much as you can and cover your mouth.", ur: "Jamaai aaye to jitna ho sake roken aur munh dhak lein.", s: "Muslim 2995" },
+  { when: "Daily", t: "Keep clean: the fitrah", en: "Trim the moustache, cut the nails, and remove armpit and pubic hair: do not leave it more than forty days.", ur: "Moonchh chhoti, naakhun kaatna, bagal aur zer-e-naaf ke baal saaf karna: chaalees din se zyada na chhodein.", s: "Bukhari 5889 · Muslim 258" },
+  { when: "Daily", t: "Fast Monday and Thursday", en: "Deeds are shown to Allah on Monday and Thursday, and the Prophet ﷺ liked to be fasting then.", ur: "Peer aur Jumeraat ko aamaal pesh hote hain, Nabi ﷺ in dinon roza rakhna pasand karte the.", s: "Tirmidhi 747 (hasan)" },
+];
