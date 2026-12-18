@@ -1,6 +1,7 @@
 import { D, R, PR } from "./data.js";
 import { DUA_CATS, DUAS, HADITH, KIDS, SURAHS, JUZ, QURAN_DAILY, HIFZ, DUA_HOW, DUA_TIMES, TAWBAH_HOPE, hadithTopics, SUNNAH } from "./library.js";
 import { SUBAH, SHOP_QURAN, KAHF, audioUrl, MASJID, TRADE_VERSES } from "./guide.js";
+import { SEERAH, ERAS, SEERAH_MORE } from "./seerah.js";
 import { STEPS, BEFORE, RAKAT, KINDS, LATER, WITR, SAHW, WOMEN, REFS, JANAZAH } from "./namaz.js";
 import { items, key, dayTally, surahPlan, SLOTS, tasbih, TASBIH_GOALS } from "./today.js";
 import { prayerTimes, dayPlan, hm, icsReminders, planStatus, planLabel } from "./times.js";
@@ -28,7 +29,7 @@ let DAY=obj(ld("ad3:day",{}));DAY.c=obj(DAY.c);
 let MEM=obj(ld("ad3:mem",{}));
 let HIST=obj(ld("ad3:hist",{}));
 let QR=obj(ld("ad3:quran",{}));QR={juz:obj(QR.juz),log:obj(QR.log),khatm:Math.max(0,Math.floor(+QR.khatm)||0)};
-let LRN=obj(ld("ad3:learn",{}));LRN={h:obj(LRN.h),k:obj(LRN.k)};
+let LRN=obj(ld("ad3:learn",{}));LRN={h:obj(LRN.h),k:obj(LRN.k),s:obj(LRN.s)};
 let HZ=obj(ld("ad3:hifz",{}));
 let TB=tasbih(ld("ad3:tasbih",{}),today());
 let SLOT="Fajr";let FI=0;
@@ -543,9 +544,10 @@ function kidCard(k,i){
      </section>`;
 }
 function learnView(sub){
-  const kids=sub==="kids",sun=sub==="sunnah";
-  const seg=`<div class="seg"><a class="chip ${kids||sun?"":"on"}" href="#learn">Hadith</a><a class="chip ${sun?"on":""}" href="#learn/sunnah">Sunnah of daily life</a><a class="chip ${kids?"on":
+  const kids=sub==="kids",sun=sub==="sunnah",sir=sub==="seerah";
+  const seg=`<div class="seg"><a class="chip ${kids||sun||sir?"":"on"}" href="#learn">Hadith</a><a class="chip ${sir?"on":""}" href="#learn/seerah">Seerah</a><a class="chip ${sun?"on":""}" href="#learn/sunnah">Sunnah of daily life</a><a class="chip ${kids?"on":
     ""}" href="#learn/kids">Teach your kids</a></div>`;
+  if(sir)return seg+seerahView();
   if(sun){const groups=[...new Set(SUNNAH.map(x=>x.when))];
     return `${seg}<p class="lead">Nabi ﷺ ki chhoti chhoti sunnatein, roz ki zindagi ke liye. Ek ek karke apnayen: har sunnat par amal karne ka sawaab hai.</p>
     ${groups.map(g=>`<div class="h2">${H(g)}</div>${SUNNAH.filter(x=>x.when===g).map(x=>`<section class="card gd"><div class="ct">${H(x.t)}</div><p class="ur">${H(x.ur)}</p><p class="e">${H(x.en)}</p><p class="src">${H(x.s)}</p></section>`).join("")}`).join("")}`}
@@ -554,6 +556,26 @@ function learnView(sub){
   const list=cur?HADITH.filter(h=>h.topic===cur):HADITH;
   const chips=`<div class="seg wrap"><a class="chip ${cur?"":"on"}" href="#learn">All ${HADITH.length}</a>${tops.map(x=>`<a class="chip ${x===cur?"on":""}" href="#learn/${slug(x)}">${H(topicName(x))}</a>`).join("")}</div>`;
   return `${seg}<p class="lead">Short authentic hadith with one thing to do today. Learn one, live it, then teach it to someone: whoever points to good gets the same reward (Muslim 1893). ${Object.keys(LRN.h).length} of ${HADITH.length} learned.</p>${chips}${list.map(h=>hadithCard(h)).join("")}`;
+}
+
+/* ---------- SEERAH: the life of the Prophet ﷺ, one chapter a day ---------- */
+function seerahCh(c,i,open){
+  const on=!!LRN.s[c.id];
+  return `<details class="card sc" ${open?"open":""} id="s-${H(c.id)}"><summary><b>${i+1}. ${H(c.t)}</b><span>${H(c.yr)}${on?" · ✓ read":""}</span></summary>
+  <p class="ur">${H(c.ur)}</p><p class="e">${H(c.en)}</p>
+  <div class="note"><b>Aap ke liye:</b> ${H(c.lessonUr)}<span class="e"><br>${H(c.lesson)}</span></div>
+  <p class="src">${H(c.s)}</p>
+  <div class="links"><button class="sm ${on?"on":""}" style="min-height:40px" data-a="sr" data-id="${H(c.id)}">${on?"✓ Read":"Mark as read"}</button></div></details>`;
+}
+function seerahView(){
+  const read=SEERAH.filter(c=>LRN.s[c.id]).length,ni=SEERAH.findIndex(c=>!LRN.s[c.id]);
+  return `<p class="lead">Nabi ﷺ ki zindagi, paidaish se wafaat tak, ${SEERAH.length} hisson mein. Roz ek hissa padhein: har hisse ke aakhir mein aap ki zindagi (dukaan, ghar, namaz) ke liye sabaq hai.</p>
+  <div class="bar"><i style="width:${Math.round(read/SEERAH.length*100)}%"></i></div>
+  <div class="meta"><span>${read} of ${SEERAH.length} read</span><span>${ni<0?"All read, Alhamdulillah":"Today: chapter "+(ni+1)}</span></div>
+  ${ni<0?"":`<div class="h2">Today</div>${seerahCh(SEERAH[ni],ni,true)}`}
+  ${ERAS.map(e=>`<div class="h2">${H(e)}</div>${SEERAH.map((c,i)=>c.era===e&&i!==ni?seerahCh(c,i,false):"").join("")}`).join("")}
+  <div class="h2">Go deeper</div>
+  ${SEERAH_MORE.map(x=>`<section class="card gd"><div class="ct">${H(x.t)}</div><p class="ur">${H(x.ur)}</p><p class="e">${H(x.en)}</p>${x.url?`<div class="links"><a class="yt" target="_blank" rel="noopener" href="${H(x.url)}">Open</a></div>`:""}</section>`).join("")}`;
 }
 
 /* ---------- FRAME ---------- */
@@ -573,7 +595,7 @@ function topBar(p){
     if(p.main==="duas"&&p.sub){const c=DUA_CATS.find(c=>c.id===p.sub);if(c){t=c.t;s="Duas"}}
     if(p.main==="quran"&&p.sub){const x=SURAHS.find(x=>x.id===p.sub);if(x){t=x.t;s="Quran"}if(p.sub==="hifz"){t="Learn a surah";
       s="For your prayers · one at a time"}}
-    if(p.main==="learn")s=p.sub==="kids"?"Teach your kids":p.sub==="sunnah"?"Sunnah of daily life":p.sub?(()=>{const x=hadithTopics(HADITH).find(x=>x.toLowerCase().replace(/[^a-z]+/g,"-")===p.sub);return x?topicName(x):"Hadith"})():"Hadith for daily life";
+    if(p.main==="learn")s=p.sub==="kids"?"Teach your kids":p.sub==="sunnah"?"Sunnah of daily life":p.sub==="seerah"?"Seerah: the life of the Prophet ﷺ":p.sub?(()=>{const x=hadithTopics(HADITH).find(x=>x.toLowerCase().replace(/[^a-z]+/g,"-")===p.sub);return x?topicName(x):"Hadith"})():"Hadith for daily life";
     if(p.main==="cal")s=hijriText(hijriToday());
     if(p.main==="tasbih")s="Count any dhikr";
     if(p.main==="plan")s=planSub();
@@ -700,6 +722,7 @@ document.addEventListener("click",e=>{
   if(a==="khatm"){QR.khatm=(QR.khatm||0)+1;QR.juz={};saveQ();render(true);return}
   if(a==="hadj"){CFG.hadj=pick(+b.dataset.n,ADJ,0);sv("ad3:cfg",CFG);render(true);return}
   if(a==="lh"){const id=b.dataset.id;if(LRN.h[id])delete LRN.h[id];else LRN.h[id]=1;sv("ad3:learn",LRN);render(true);return}
+  if(a==="sr"){const id=b.dataset.id;if(LRN.s[id])delete LRN.s[id];else LRN.s[id]=1;sv("ad3:learn",LRN);render(true);return}
   if(a==="lk"){const i=b.dataset.i;if(LRN.k[i])delete LRN.k[i];else LRN.k[i]=1;sv("ad3:learn",LRN);render(true);return}
   if(a==="share"){const h=HADITH.find(x=>x.id===b.dataset.id);if(h)share(h).then(t=>{b.textContent=t});return}
 });

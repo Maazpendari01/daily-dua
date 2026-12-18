@@ -210,3 +210,5 @@ a.chip{text-decoration:none}
 .tk:not(.on)>i{color:var(--br)}
 .dayl{display:block;margin:8px 0 2px;padding:9px 12px;border-radius:12px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:14px}.dayl b{color:var(--br)}
 .ib{font-size:15px}
+.sc summary{cursor:pointer;list-style:none}.sc summary::-webkit-details-marker{display:none}.sc summary b{display:block;font-size:16.5px}.sc summary span{font-size:13px;color:var(--mut)}
+.sc[open] summary{margin-bottom:6px}.sc p.ur{text-align:left;font-size:15.5px;line-height:1.6}.sc p.e{font-size:15px;line-height:1.55;color:var(--mut)}
