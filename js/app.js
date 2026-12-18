@@ -1,10 +1,10 @@
 import { D, R, PR } from "./data.js";
 import { DUA_CATS, DUAS, HADITH, KIDS, SURAHS, JUZ, QURAN_DAILY, HIFZ, DUA_HOW, DUA_TIMES, TAWBAH_HOPE, hadithTopics, SUNNAH } from "./library.js";
 import { SUBAH, SHOP_QURAN, KAHF, audioUrl, MASJID, TRADE_VERSES } from "./guide.js";
-import { SEERAH, ERAS, SEERAH_MORE } from "./seerah.js";
+import { SEERAH, ERAS, SEERAH_MORE, seerahToday } from "./seerah.js";
 import { STEPS, BEFORE, RAKAT, KINDS, LATER, WITR, SAHW, WOMEN, REFS, JANAZAH } from "./namaz.js";
 import { items, key, dayTally, surahPlan, SLOTS, tasbih, TASBIH_GOALS } from "./today.js";
-import { prayerTimes, dayPlan, hm, icsReminders, planStatus, planLabel } from "./times.js";
+import { prayerTimes, dayPlan, hm, icsReminders, planStatus, planLabel, kahfTime } from "./times.js";
 import { hijriOf, upcomingEvents, nextWeekday, addDays, MONTHS, MONTHS_AR, WEEKLY } from "./hijri.js";
 
 /* ---------- STATE (every key starts with "ad3:"; other apps share this website's storage) ---------- */
@@ -29,7 +29,7 @@ let DAY=obj(ld("ad3:day",{}));DAY.c=obj(DAY.c);
 let MEM=obj(ld("ad3:mem",{}));
 let HIST=obj(ld("ad3:hist",{}));
 let QR=obj(ld("ad3:quran",{}));QR={juz:obj(QR.juz),log:obj(QR.log),khatm:Math.max(0,Math.floor(+QR.khatm)||0)};
-let LRN=obj(ld("ad3:learn",{}));LRN={h:obj(LRN.h),k:obj(LRN.k),s:obj(LRN.s)};
+let LRN=obj(ld("ad3:learn",{}));LRN={h:obj(LRN.h),k:obj(LRN.k),s:obj(LRN.s),sd:obj(LRN.sd)};
 let HZ=obj(ld("ad3:hifz",{}));
 let TB=tasbih(ld("ad3:tasbih",{}),today());
 let SLOT="Fajr";let FI=0;
@@ -43,6 +43,9 @@ applyCfg();
 const $=s=>document.querySelector(s);
 const H=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const isFri=()=>new Date().getDay()===5;
+// Al-Kahf: from Thursday Maghrib to Friday Maghrib (Maghrib from your city, or about 6:30 pm).
+function kahfNow(){const d=new Date();let mg=null;if(CFG.loc){mg=prayerTimes(d.getFullYear(),d.getMonth()+1,d.getDate(),CFG.loc.lat,CFG.loc.lng,-d.getTimezoneOffset()/60,CFG.asr).maghrib}
+  return kahfTime(d.getDay(),d.getHours()*60+d.getMinutes(),mg)}
 const list=(r,slot)=>items(R,r,slot,{core:CFG.core,fri:isFri()});
 const cnt=(r,slot,x)=>DAY.c[key(r,slot,x.id)]||0;
 const isDone=(r,slot,x)=>cnt(r,slot,x)>=x.n;
@@ -264,7 +267,7 @@ function homeView(){
   const rr=r=>{const x=rowsBy[r];if(!x)return "";const L=R[r];return tkRow("#"+r,L.ic,L.t,`${x.done} of ${x.items}${x.dt?` · ${fmt(x.dz)} / ${fmt(
     x.dt)} dhikr`:""}`,x.full,x.pct)};
   const prz=t.pray.reduce((s,x)=>s+x.dz,0),prt=t.pray.reduce((s,x)=>s+x.dt,0),prd=t.pray.filter(x=>x.full).length;
-  return `${isFri()?`<div class="note" style="margin:0 0 12px">It is Friday: read Surah Al-Kahf and send extra durood.</div>`:""}
+  return `${kahfNow()?`<div class="note" style="margin:0 0 12px">${isFri()?"It is Friday":"It is the night of Friday"}: read Surah Al-Kahf and send extra durood. Its time lasts until Friday Maghrib.</div>`:""}
   <a class="now" href="#${nr}"><div><b>Now: ${def.t}</b><span>${def.when}</span></div><span class="go">Start</span>
     </a>
   <div class="quick">
@@ -421,7 +424,7 @@ function quranView(sub){
    <div class="meta"><span>${qStreak()} day streak</span><span>${pg>=g?"Goal done ✓":""}</span></div>
    <div class="h3">Daily goal</div>
    <div class="seg wrap">${goals.map(([n,t])=>`<button class="chip ${g===n?"on":""}" data-a="qgoal" data-n="${n}">${t}</button>`).join("")}</div>
-   <p class="src">Al-Mulk, the end of Al-Baqarah and Al-Kahf share one tick with the Before sleep and Through the day lists, so they count once. About 20 pages make one para. 4 pages after each of the 5 prayers is 1 para a day: the whole Quran in a month (a good Ramadan plan). 2 pages a day finishes it in about 10 months.</p>
+   <p class="src">Al-Mulk, As-Sajdah, the end of Al-Baqarah and Al-Kahf share one tick with the Before sleep and Through the day lists, so they count once. About 20 pages make one para. 4 pages after each of the 5 prayers is 1 para a day: the whole Quran in a month (a good Ramadan plan). 2 pages a day finishes it in about 10 months.</p>
   </div>
   <div class="h2">Learn a surah for your prayers</div>
   ${(()=>{const p=hz();return p.cur?`<a class="now" href="#quran/hifz"><div><b>${H(p.cur.t)} · day ${p.day}</b>
@@ -568,11 +571,11 @@ function seerahCh(c,i,open){
   <div class="links"><button class="sm ${on?"on":""}" style="min-height:40px" data-a="sr" data-id="${H(c.id)}">${on?"✓ Read":"Mark as read"}</button></div></details>`;
 }
 function seerahView(){
-  const read=SEERAH.filter(c=>LRN.s[c.id]).length,ni=SEERAH.findIndex(c=>!LRN.s[c.id]);
-  return `<p class="lead">Nabi ﷺ ki zindagi, paidaish se wafaat tak, ${SEERAH.length} hisson mein. Roz ek hissa padhein: har hisse ke aakhir mein aap ki zindagi (dukaan, ghar, namaz) ke liye sabaq hai.</p>
+  const read=SEERAH.filter(c=>LRN.s[c.id]).length,T=seerahToday(SEERAH,LRN.s,LRN.sd,today()),ni=T.idx;
+  return `<p class="lead">Nabi ﷺ ki zindagi, paidaish se wafaat tak, ${SEERAH.length} hisson mein. Roz ek hissa padhein (aage padhna chahein to padh sakte hain): har hisse ke aakhir mein aap ki zindagi (dukaan, ghar, namaz) ke liye sabaq hai.</p>
   <div class="bar"><i style="width:${Math.round(read/SEERAH.length*100)}%"></i></div>
-  <div class="meta"><span>${read} of ${SEERAH.length} read</span><span>${ni<0?"All read, Alhamdulillah":"Today: chapter "+(ni+1)}</span></div>
-  ${ni<0?"":`<div class="h2">Today</div>${seerahCh(SEERAH[ni],ni,true)}`}
+  <div class="meta"><span>${read} of ${SEERAH.length} read</span><span>${ni<0?"All read, Alhamdulillah":T.doneToday?"Today's chapter done · next one tomorrow":"Today: chapter "+(ni+1)}</span></div>
+  ${ni<0?"":`<div class="h2">Today</div>${seerahCh(SEERAH[ni],ni,!T.doneToday)}${T.doneToday?`<p class="lead">Done for today, Alhamdulillah. Kal agla hissa. Aage padhna chahein to neeche se padh sakte hain.</p>`:""}`}
   ${ERAS.map(e=>`<div class="h2">${H(e)}</div>${SEERAH.map((c,i)=>c.era===e&&i!==ni?seerahCh(c,i,false):"").join("")}`).join("")}
   <div class="h2">Go deeper</div>
   ${SEERAH_MORE.map(x=>`<section class="card gd"><div class="ct">${H(x.t)}</div><p class="ur">${H(x.ur)}</p><p class="e">${H(x.en)}</p>${x.url?`<div class="links"><a class="yt" target="_blank" rel="noopener" href="${H(x.url)}">Open</a></div>`:""}</section>`).join("")}`;
@@ -722,7 +725,7 @@ document.addEventListener("click",e=>{
   if(a==="khatm"){QR.khatm=(QR.khatm||0)+1;QR.juz={};saveQ();render(true);return}
   if(a==="hadj"){CFG.hadj=pick(+b.dataset.n,ADJ,0);sv("ad3:cfg",CFG);render(true);return}
   if(a==="lh"){const id=b.dataset.id;if(LRN.h[id])delete LRN.h[id];else LRN.h[id]=1;sv("ad3:learn",LRN);render(true);return}
-  if(a==="sr"){const id=b.dataset.id;if(LRN.s[id])delete LRN.s[id];else LRN.s[id]=1;sv("ad3:learn",LRN);render(true);return}
+  if(a==="sr"){const id=b.dataset.id;if(LRN.s[id]){delete LRN.s[id];if(LRN.sd.id===id)LRN.sd={}}else{LRN.s[id]=1;if(LRN.sd.d!==today())LRN.sd={d:today(),id}}sv("ad3:learn",LRN);render(true);return}
   if(a==="lk"){const i=b.dataset.i;if(LRN.k[i])delete LRN.k[i];else LRN.k[i]=1;sv("ad3:learn",LRN);render(true);return}
   if(a==="share"){const h=HADITH.find(x=>x.id===b.dataset.id);if(h)share(h).then(t=>{b.textContent=t});return}
 });

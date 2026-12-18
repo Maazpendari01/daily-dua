@@ -110,3 +110,10 @@ export function planStatus(rows, st, now) {
   return { next, done, total: real.length, over: !next && !!last && now > last.at };
 }
 export const planLabel = (s) => s.done === s.total ? "All done ✓" : s.next ? "Next " + hm(s.next.at) : s.over ? `Day over · ${s.done} of ${s.total} done` : `${s.done} of ${s.total} done`;
+
+// Al-Kahf's time: the night and day of Friday, from Thursday's Maghrib until Friday's Maghrib.
+// wd: 0 = Sunday ... 4 = Thursday, 5 = Friday; mins: minutes after midnight; maghrib: minutes, or null when no city is set.
+export function kahfTime(wd, mins, maghrib) {
+  const m = Number.isFinite(maghrib) ? maghrib : 18 * 60 + 30;
+  return (wd === 4 && mins >= m) || (wd === 5 && mins < m);
+}

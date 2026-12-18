@@ -417,3 +417,12 @@ export const SEERAH_MORE = [
     en: "Imam Tirmidhi's collection on how the Prophet ﷺ looked, ate, dressed, slept, laughed and worshipped. Read it to picture him.",
     ur: "Imam Tirmidhi ki kitaab: Nabi ﷺ ka huliya, khaana, libaas, sona, muskurana aur ibaadat. Padhein taake aap ﷺ ki tasweer dil mein bane." },
 ];
+
+// One chapter a day: today's chapter is the next unread one, unless a chapter was already read today.
+// read: { id: 1 }; last: { d: date (YYYY-MM-DD) and id of the chapter last marked read }; today: today's date.
+export function seerahToday(S, read, last, today) {
+  const l = last && typeof last === "object" ? last : {};
+  const i = l.d === today && read[l.id] ? S.findIndex((c) => c.id === l.id) : -1;
+  if (i >= 0) return { idx: i, doneToday: true };
+  return { idx: S.findIndex((c) => !read[c.id]), doneToday: false };
+}
