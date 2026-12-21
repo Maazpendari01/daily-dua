@@ -1,4 +1,5 @@
 import { D, R, PR } from "./data.js";
+import { HAUSLA, HAUSLA_TOPICS } from "./hausla.js";
 import { DUA_CATS, DUAS, HADITH, KIDS, SURAHS, JUZ, QURAN_DAILY, HIFZ, DUA_HOW, DUA_TIMES, TAWBAH_HOPE, hadithTopics, SUNNAH } from "./library.js";
 import { SUBAH, SHOP_QURAN, KAHF, audioUrl, MASJID, TRADE_VERSES } from "./guide.js";
 import { SEERAH, ERAS, SEERAH_MORE, seerahToday } from "./seerah.js";
@@ -276,6 +277,7 @@ function homeView(){
      ""}</small></a>
    <a class="qb" href="#tasbih"><b>Tasbih</b><small>${fmt(tbx.total)} today</small></a>
   </div>
+  ${hauslaToday()}
   <section class="card tl" aria-label="Today's list">
    <div class="tsum"><div><b>${t.done} of ${t.total}</b><span>done today</span></div><div><b>${fmt(t.dz)}</b><span>of ${fmt(t.dt)} dhikr${tbx.total?
      ` · +${fmt(tbx.total)} tasbih`:""}</span></div></div>
@@ -546,10 +548,47 @@ function kidCard(k,i){
    <div class="links"><button class="sm ${on?"on":""}" style="min-height:36px" data-a="lk" data-i="${i}">${on?"✓ Taught":"Mark taught"}</button></div>
      </section>`;
 }
+// Hausla (motivation): one card at a time per topic, from js/hausla.js
+const hzItem=it=>it.from?Object.assign({},HADITH.find(h=>h.id===it.from),it):it;
+const hTopic=id=>HAUSLA_TOPICS.find(x=>x.id===id);
+let HZ_T="",HZ_I=0;
+function hauslaCard(it){
+  const x=hzItem(it),tp=hTopic(x.topic);
+  return `<section class="card hsl">
+   <div class="bd"><span class="b">${H(tp.t)}</span>${gradeBadge(x.g)}</div>
+   <div class="ph"><div class="ar" lang="ar" dir="rtl">${H(x.ar)}</div><div class="ro">${H(x.ro)}</div><div class="ur">${H(x.ur)}</div>
+    <div class="en">${H(x.en)}</div></div>
+   <div class="note"><b>Dil ke liye:</b> ${H(x.dil)}</div>
+   <p class="src">${H(x.s)}</p>
+   <div class="links"><button class="sm" style="min-height:36px" data-a="hshare" data-id="${H(x.id)}">Share</button></div></section>`;
+}
+const hauslaPick=()=>HAUSLA[(dayNo()*7+3)%HAUSLA.length];
+function hauslaToday(){
+  const x=hzItem(hauslaPick());
+  return `<a class="hq" href="#hausla"><div><b>Hausla</b><span>${H(x.ur)}</span></div><span class="go">Padhein</span></a>`;
+}
+function hauslaView(sub){
+  const tp=hTopic(sub);
+  if(!tp){
+    return `<p class="lead">Jab dil chhota ho ya himmat kam ho, ek button dabaiye. Har baat Quran ya sahih hadith se hai, Urdu matlab ke saath.</p>
+    <div class="h2">Aaj ki baat</div>${hauslaCard(hauslaPick())}
+    <div class="h2">Kya padhna hai?</div>
+    <div class="grid">${HAUSLA_TOPICS.map(t=>`<a class="tile" href="#hausla/${t.id}"><div><b>${H(t.t)}</b><span>${H(t.en)} · ${
+      HAUSLA.filter(x=>x.topic===t.id).length}</span></div></a>`).join("")}</div>
+    <button class="sm wide" data-a="hrand">Koi bhi ek baat dikhaiye</button>`;
+  }
+  const l=HAUSLA.filter(x=>x.topic===tp.id);
+  if(HZ_T!==tp.id){HZ_T=tp.id;HZ_I=0}
+  HZ_I=(HZ_I%l.length+l.length)%l.length;
+  return `<div class="seg">${HAUSLA_TOPICS.map(t=>`<a class="chip ${t.id===tp.id?"on":""}" href="#hausla/${t.id}">${H(t.t)}</a>`).join("")}</div>
+   <div class="meta"><span>${HZ_I+1} of ${l.length}</span><span>${H(tp.en)}</span></div>
+   ${hauslaCard(l[HZ_I])}
+   <div class="nav"><button class="ib" data-a="hprev">← Pichhla</button><button class="ib" data-a="hnext">Agla →</button></div>`;
+}
 function learnView(sub){
   const kids=sub==="kids",sun=sub==="sunnah",sir=sub==="seerah";
   const seg=`<div class="seg"><a class="chip ${kids||sun||sir?"":"on"}" href="#learn">Hadith</a><a class="chip ${sir?"on":""}" href="#learn/seerah">Seerah</a><a class="chip ${sun?"on":""}" href="#learn/sunnah">Sunnah of daily life</a><a class="chip ${kids?"on":
-    ""}" href="#learn/kids">Teach your kids</a></div>`;
+    ""}" href="#learn/kids">Teach your kids</a><a class="chip" href="#hausla">Hausla</a></div>`;
   if(sir)return seg+seerahView();
   if(sun){const groups=[...new Set(SUNNAH.map(x=>x.when))];
     return `${seg}<p class="lead">Nabi ﷺ ki chhoti chhoti sunnatein, roz ki zindagi ke liye. Ek ek karke apnayen: har sunnat par amal karne ka sawaab hai.</p>
@@ -584,8 +623,8 @@ function seerahView(){
 /* ---------- FRAME ---------- */
 const TABS=[["home","","Today"],["duas","","Duas"],["quran","","Quran"],["cal","","Calendar"],["learn","","Learn"]];
 const TITLES={duas:"Duas",quran:"Quran",cal:"Islamic calendar",learn:"Learn",tasbih:"Tasbih counter",plan:"My day",namaz:"How to pray",subah:
-  "Fajr to shop",masjid:"Dua in the masjid"};
-const SOLO=["tasbih","plan","namaz","subah","masjid"]; // pages opened from Today, with a back arrow
+  "Fajr to shop",masjid:"Dua in the masjid",hausla:"Hausla"};
+const SOLO=["tasbih","plan","namaz","subah","masjid","hausla"]; // pages opened from Today, with a back arrow
 const isR=r=>Object.hasOwn(R,r);
 function parse(){const h=location.hash.slice(1)||"home";const [main,sub]=h.split("/");const [r,f]=main.split("-");return{h,main,sub,r,f}}
 function parentOf(p){if(isR(p.r))return p.f?"#"+p.r+(p.sub?"/"+p.sub:""):"#home";if(p.sub)return "#"+p.main;return "#home"}
@@ -605,6 +644,7 @@ function topBar(p){
     if(p.main==="namaz")s="Namaz step by step · Hanafi";
     if(p.main==="subah")s="The morning in order";
     if(p.main==="masjid")s="Allah se kaise maangein";
+    if(p.main==="hausla"){const tp=HAUSLA_TOPICS.find(x=>x.id===p.sub);s=tp?tp.t+" · "+tp.en:"Himmat aur sukoon · Motivation"}
     return `${p.sub||SOLO.includes(p.main)?`<button class="ib" data-a="back" aria-label="Back">←</button>`:""}<h1>${H(t)}<small>${H(s)}</small>
       </h1>${set}`;
   }
@@ -628,9 +668,10 @@ function render(keepScroll){
   app.className="w"+(CFG.prac?" prac":"")+(CFG.ro?"":" hide-ro")+(CFG.en||!CFG.ur?"":" hide-en")+(CFG.ur?"":" hide-ur");
   app.innerHTML=isR(p.r)?(p.f==="focus"?focusView(p.r):routineView(p.r))
     :p.main==="duas"?duasView(p.sub):p.main==="quran"?quranView(p.sub):p.main==="cal"?calView():p.main==="learn"?learnView(p.sub):p.main==="tasbih"?
-      tasbihView():p.main==="plan"?planView():p.main==="namaz"?namazView(p.sub):p.main==="subah"?subahView():p.main==="masjid"?masjidView():homeView(
+      tasbihView():p.main==="plan"?planView():p.main==="namaz"?namazView(p.sub):p.main==="subah"?subahView():p.main==="masjid"?masjidView():p.main==="hausla"?hauslaView(p.sub):homeView(
       );
   app.insertAdjacentHTML("afterbegin",miniPlayer(p));
+  if(p.main==="hausla"){const c=app.querySelector(".seg .chip.on");if(c)c.parentElement.scrollLeft=c.offsetLeft-c.parentElement.offsetLeft-14}
   if(keepScroll){
     app.querySelectorAll("details").forEach((d,i)=>{if(open[i])d.open=true});
     app.querySelectorAll(".ph").forEach((x,i)=>{if(shown[i])x.classList.add("rv")});
@@ -727,6 +768,11 @@ document.addEventListener("click",e=>{
   if(a==="lh"){const id=b.dataset.id;if(LRN.h[id])delete LRN.h[id];else LRN.h[id]=1;sv("ad3:learn",LRN);render(true);return}
   if(a==="sr"){const id=b.dataset.id;if(LRN.s[id]){delete LRN.s[id];if(LRN.sd.id===id)LRN.sd={}}else{LRN.s[id]=1;if(LRN.sd.d!==today())LRN.sd={d:today(),id}}sv("ad3:learn",LRN);render(true);return}
   if(a==="lk"){const i=b.dataset.i;if(LRN.k[i])delete LRN.k[i];else LRN.k[i]=1;sv("ad3:learn",LRN);render(true);return}
+  if(a==="hnext"||a==="hprev"){HZ_I+=a==="hnext"?1:-1;render();scrollTo(0,0);return}
+  if(a==="hrand"){const x=HAUSLA[Math.floor(Math.random()*HAUSLA.length)];HZ_T=x.topic;HZ_I=HAUSLA.filter(y=>y.topic===x.topic).indexOf(x);
+    if(location.hash==="#hausla/"+x.topic){render();scrollTo(0,0)}else location.hash="#hausla/"+x.topic;return}
+  if(a==="hshare"){const it=HAUSLA.find(x=>x.id===b.dataset.id);if(it){const x=hzItem(it);share({en:x.ur+"\n\n"+x.en,ro:x.ro,s:x.s}).then(t=>{
+    b.textContent=t})}return}
   if(a==="share"){const h=HADITH.find(x=>x.id===b.dataset.id);if(h)share(h).then(t=>{b.textContent=t});return}
 });
 $("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
