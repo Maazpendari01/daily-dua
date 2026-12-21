@@ -1,5 +1,5 @@
 import { D, R, PR } from "./data.js";
-import { HAUSLA, HAUSLA_TOPICS } from "./hausla.js";
+import { HAUSLA, HAUSLA_TOPICS, SOCHO } from "./hausla.js";
 import { DUA_CATS, DUAS, HADITH, KIDS, SURAHS, JUZ, QURAN_DAILY, HIFZ, DUA_HOW, DUA_TIMES, TAWBAH_HOPE, hadithTopics, SUNNAH } from "./library.js";
 import { SUBAH, SHOP_QURAN, KAHF, audioUrl, MASJID, TRADE_VERSES } from "./guide.js";
 import { SEERAH, ERAS, SEERAH_MORE, seerahToday } from "./seerah.js";
@@ -551,7 +551,7 @@ function kidCard(k,i){
 // Hausla (motivation): one card at a time per topic, from js/hausla.js
 const hzItem=it=>it.from?Object.assign({},HADITH.find(h=>h.id===it.from),it):it;
 const hTopic=id=>HAUSLA_TOPICS.find(x=>x.id===id);
-let HZ_T="",HZ_I=0;
+let HZ_T="",HZ_I=0,SO_I=null;
 function hauslaCard(it){
   const x=hzItem(it),tp=hTopic(x.topic);
   return `<section class="card hsl">
@@ -563,14 +563,33 @@ function hauslaCard(it){
    <div class="links"><button class="sm" style="min-height:36px" data-a="hshare" data-id="${H(x.id)}">Share</button></div></section>`;
 }
 const hauslaPick=()=>HAUSLA[(dayNo()*7+3)%HAUSLA.length];
+const sochoDay=()=>(dayNo()*11+5)%SOCHO.length;
 function hauslaToday(){
-  const x=hzItem(hauslaPick());
-  return `<a class="hq" href="#hausla"><div><b>Hausla</b><span>${H(x.ur)}</span></div><span class="go">Padhein</span></a>`;
+  const r=SOCHO[sochoDay()];
+  return `<a class="hq" href="#hausla/socho" data-a="sday"><div><b>Socho</b><span>${H(r.ur)}</span></div><span class="go">Padhein</span></a>`;
+}
+function sochoCard(r){
+  const x=hzItem(HAUSLA.find(h=>h.id===r.ref)),tp=hTopic(x.topic);
+  return `<section class="card sch">
+   <div class="bd"><span class="b">Socho</span><span class="b n">Reflection, not a quote</span></div>
+   <p class="big ur">${H(r.ur)}</p><p class="big en">${H(r.en)}</p>
+   <div class="proof"><div class="lbl">Daleel · proof</div>
+    <div class="ar" lang="ar" dir="rtl">${H(x.ar)}</div><div class="ur">${H(x.ur)}</div><div class="en">${H(x.en)}</div>
+    <p class="src">${H(x.s)}${x.g==="Quran"?"":" · "+H(x.g)}</p><button class="yt" data-a="hgo" data-id="${H(x.id)}">${H(tp.t)} →</button></div>
+   <div class="links"><button class="sm" style="min-height:36px" data-a="sshare" data-id="${H(r.id)}">Share</button></div></section>`;
 }
 function hauslaView(sub){
-  const tp=hTopic(sub);
+  const tp=hTopic(sub),chips=`<div class="seg"><a class="chip ${sub==="socho"?"on":""}" href="#hausla/socho">Socho</a>${HAUSLA_TOPICS.map(t=>
+    `<a class="chip ${tp&&t.id===tp.id?"on":""}" href="#hausla/${t.id}">${H(t.t)}</a>`).join("")}</div>`;
+  if(sub==="socho"){
+    if(SO_I===null)SO_I=sochoDay();
+    SO_I=(SO_I%SOCHO.length+SOCHO.length)%SOCHO.length;
+    return `${chips}<div class="meta"><span>${SO_I+1} of ${SOCHO.length}</span><span>Ek baat jo dil ko lage</span></div>${sochoCard(SOCHO[SO_I])}
+     <div class="nav"><button class="ib" data-a="hprev">← Pichhla</button><button class="ib" data-a="hnext">Agla →</button></div>`;
+  }
   if(!tp){
     return `<p class="lead">Jab dil chhota ho ya himmat kam ho, ek button dabaiye. Har baat Quran ya sahih hadith se hai, Urdu matlab ke saath.</p>
+    <a class="now" href="#hausla/socho"><div><b>Socho</b><span>${SOCHO.length} chhoti baatein jo dil ko lagti hain, har ek ke saath Quran ya hadith ki daleel</span></div><span class="go">Kholein</span></a>
     <div class="h2">Aaj ki baat</div>${hauslaCard(hauslaPick())}
     <div class="h2">Kya padhna hai?</div>
     <div class="grid">${HAUSLA_TOPICS.map(t=>`<a class="tile" href="#hausla/${t.id}"><div><b>${H(t.t)}</b><span>${H(t.en)} · ${
@@ -580,7 +599,7 @@ function hauslaView(sub){
   const l=HAUSLA.filter(x=>x.topic===tp.id);
   if(HZ_T!==tp.id){HZ_T=tp.id;HZ_I=0}
   HZ_I=(HZ_I%l.length+l.length)%l.length;
-  return `<div class="seg">${HAUSLA_TOPICS.map(t=>`<a class="chip ${t.id===tp.id?"on":""}" href="#hausla/${t.id}">${H(t.t)}</a>`).join("")}</div>
+  return `${chips}
    <div class="meta"><span>${HZ_I+1} of ${l.length}</span><span>${H(tp.en)}</span></div>
    ${hauslaCard(l[HZ_I])}
    <div class="nav"><button class="ib" data-a="hprev">← Pichhla</button><button class="ib" data-a="hnext">Agla →</button></div>`;
@@ -644,7 +663,7 @@ function topBar(p){
     if(p.main==="namaz")s="Namaz step by step · Hanafi";
     if(p.main==="subah")s="The morning in order";
     if(p.main==="masjid")s="Allah se kaise maangein";
-    if(p.main==="hausla"){const tp=HAUSLA_TOPICS.find(x=>x.id===p.sub);s=tp?tp.t+" · "+tp.en:"Himmat aur sukoon · Motivation"}
+    if(p.main==="hausla"){const tp=HAUSLA_TOPICS.find(x=>x.id===p.sub);s=p.sub==="socho"?"Socho · Ek baat jo dil ko lage":tp?tp.t+" · "+tp.en:"Himmat aur sukoon · Motivation"}
     return `${p.sub||SOLO.includes(p.main)?`<button class="ib" data-a="back" aria-label="Back">←</button>`:""}<h1>${H(t)}<small>${H(s)}</small>
       </h1>${set}`;
   }
@@ -768,9 +787,14 @@ document.addEventListener("click",e=>{
   if(a==="lh"){const id=b.dataset.id;if(LRN.h[id])delete LRN.h[id];else LRN.h[id]=1;sv("ad3:learn",LRN);render(true);return}
   if(a==="sr"){const id=b.dataset.id;if(LRN.s[id]){delete LRN.s[id];if(LRN.sd.id===id)LRN.sd={}}else{LRN.s[id]=1;if(LRN.sd.d!==today())LRN.sd={d:today(),id}}sv("ad3:learn",LRN);render(true);return}
   if(a==="lk"){const i=b.dataset.i;if(LRN.k[i])delete LRN.k[i];else LRN.k[i]=1;sv("ad3:learn",LRN);render(true);return}
-  if(a==="hnext"||a==="hprev"){HZ_I+=a==="hnext"?1:-1;render();scrollTo(0,0);return}
+  if(a==="hnext"||a==="hprev"){const d=a==="hnext"?1:-1;if(p.sub==="socho")SO_I+=d;else HZ_I+=d;render();scrollTo(0,0);return}
+  if(a==="hgo"){const x=HAUSLA.find(y=>y.id===b.dataset.id);if(x){HZ_T=x.topic;HZ_I=HAUSLA.filter(y=>y.topic===x.topic).indexOf(x);location.hash="#hausla/"+x.topic}
+    return}
   if(a==="hrand"){const x=HAUSLA[Math.floor(Math.random()*HAUSLA.length)];HZ_T=x.topic;HZ_I=HAUSLA.filter(y=>y.topic===x.topic).indexOf(x);
     if(location.hash==="#hausla/"+x.topic){render();scrollTo(0,0)}else location.hash="#hausla/"+x.topic;return}
+  if(a==="sday"){SO_I=sochoDay();return}
+  if(a==="sshare"){const r=SOCHO.find(x=>x.id===b.dataset.id);if(r){const x=hzItem(HAUSLA.find(h=>h.id===r.ref));share({en:r.ur+"\n"+r.en+"\n\nDaleel: "+x.ur,
+    ro:x.ro,s:x.s}).then(t=>{b.textContent=t})}return}
   if(a==="hshare"){const it=HAUSLA.find(x=>x.id===b.dataset.id);if(it){const x=hzItem(it);share({en:x.ur+"\n\n"+x.en,ro:x.ro,s:x.s}).then(t=>{
     b.textContent=t})}return}
   if(a==="share"){const h=HADITH.find(x=>x.id===b.dataset.id);if(h)share(h).then(t=>{b.textContent=t});return}

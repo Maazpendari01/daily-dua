@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { HAUSLA, HAUSLA_TOPICS } from "../js/hausla.js";
+import { HAUSLA, HAUSLA_TOPICS, SOCHO } from "../js/hausla.js";
 import { HADITH } from "../js/library.js";
 
 const fx = JSON.parse(readFileSync(new URL("./fixtures/tanzil.json", import.meta.url), "utf8"));
@@ -39,4 +39,15 @@ test("hausla: Quran verses match the Quran text word for word", () => {
     assert.ok(it.s.startsWith("Quran"), it.id + " source");
   }
   assert.ok(HAUSLA.filter((x) => x.qv).length >= 20);
+});
+
+test("socho: reflections in English letters, each with a proof from the checked Hausla items", () => {
+  assert.ok(SOCHO.length >= 25);
+  assert.equal(new Set(SOCHO.map((x) => x.id)).size, SOCHO.length);
+  for (const r of SOCHO) {
+    assert.ok(r.ur && r.en && !AR.test(r.ur) && !AR.test(r.en), r.id + " Urdu and English in English letters");
+    assert.ok(r.ur.length <= 140 && r.en.length <= 140, r.id + " stays one short line");
+    assert.ok(HAUSLA.find((x) => x.id === r.ref), r.id + " proof " + r.ref + " exists");
+  }
+  assert.equal(SOCHO.find((r) => r.id === "snow").ref, "q67_3", "the snowflake line rests on Quran 67:3");
 });
